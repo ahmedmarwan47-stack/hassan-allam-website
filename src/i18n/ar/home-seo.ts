@@ -25,13 +25,13 @@ const ar: Record<string, string> = {
   "25 Strategic Mixed Use Developments with a Nationwide Footprint.":
     "25 مشروعاً استراتيجياً متعدداً ومتكاملاً في جميع أنحاء مصر",
   "With 25 developments and sub-developments across Egypt, Hassan Allam Properties leaves a thoughtful mark, spanning vibrant cities and coastal escapes, each shaped by vision, design integrity, and long-term value.":
-    "تضم محفظة حسن علام للعقارات 25 مشروعاً وتطويراً فرعياً ممتداً عبر المدن الحيوية والوجهات الساحلية، تجسد رؤية واضحة والتزاماً بالدقة الهندسية وتحقيق قيمة طويلة الأمد.",
+    "تضم مجموعة مشروعات حسن علام للعقارات 25 مشروعاً وتطويراً فرعياً ممتداً عبر المدن الحيوية والوجهات الساحلية، تجسد رؤية واضحة والتزاماً بالدقة الهندسية وتحقيق قيمة طويلة الأمد.",
 
   // 5. Projects gallery — heading (city tab), tabs and card names
   "Explore our {group} projects@In The City": "استكشف مشروعاتنا في قلب المدن المصرية",
   "In The City@gallery": "مشروعات المدن",
   "By The Sea@gallery": "المشروعات الساحلية",
-  "Haptown Mostakbal City@gallery": "كمبوند هاب تاون المستقبل سيتي",
+  "Haptown Mostakbal City@gallery": "كمبوند حسن علام تاون المستقبل سيتي",
   "KEYS 52@gallery": "مشروع كيز 52",
   "Park Central Mostakbal City@gallery": "كمبوند بارك سنترال المستقبل سيتي",
   "Parkview Katameya@gallery": "كمبوند بارك فيو القطامية",
@@ -45,7 +45,7 @@ const ar: Record<string, string> = {
   "XCHANGE @gallery": "مشروع إكس تشينج",
 
   // 6. Interactive map
-  "Discover a portfolio that moves with the nation.": "محفظة عقارية استثنائية تواكب نمو مصر وتطورها",
+  "Discover a portfolio that moves with the nation.": "مجموعة مشروعات عقارية استثنائية تواكب نمو مصر وتطورها",
   "Navigate our portfolio with ease. Filter by “In the City” or “By the Sea” to find developments that reflect your way of living.":
     "تصفح مشروعاتنا بسهولة وصنف الوجهات بحسب رغبتك؛ سواء كنت تبحث عن سكن عصري في المدينة أو ملاذ هادئ على شاطئ البحر.",
   "All projects ({count})@home-map": "جميع مشروعات حسن علام",

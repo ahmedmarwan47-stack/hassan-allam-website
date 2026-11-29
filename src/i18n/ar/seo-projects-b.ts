@@ -89,9 +89,9 @@ const ar: Record<string, string> = {
 
   // XCHANGE — /projects/xchange-mostakbal-city
   "META_TITLE@/projects/xchange-mostakbal-city": "مشروع xchange مستقبل سيتي: مكاتب ومحلات من حسن علام",
-  "META_DESC@/projects/xchange-mostakbal-city": "اكتشف مشروع xchange مستقبل سيتي من حسن علام؛ وجهة متكاملة تضم مكاتب ومحلات راقية في هاب تاون. سجّل اهتمامك لمعرفة الأسعار وخطط السداد.",
+  "META_DESC@/projects/xchange-mostakbal-city": "اكتشف مشروع xchange مستقبل سيتي من حسن علام؛ وجهة متكاملة تضم مكاتب ومحلات راقية في حسن علام تاون. سجّل اهتمامك لمعرفة الأسعار وخطط السداد.",
   "Request interest@/projects/xchange-mostakbal-city": "سجّل اهتمامك بالمشروع",
-  "Strategically located in Mostakbal City, Haptown offers seamless connectivity to New Cairo, the New Administrative Capital@/projects/xchange-mostakbal-city": "يقع المشروع في قلب هاب تاون بمستقبل سيتي ليوفر اتصالاً سهلاً ومباشراً بكل من القاهرة الجديدة والعاصمة الإدارية الجديدة، مقدماً مساحات مكتبية متكاملة وتجارب تسوق وضيافة مدروسة بعناية.",
+  "Strategically located in Mostakbal City, Haptown offers seamless connectivity to New Cairo, the New Administrative Capital@/projects/xchange-mostakbal-city": "يقع المشروع في قلب حسن علام تاون بمستقبل سيتي ليوفر اتصالاً سهلاً ومباشراً بكل من القاهرة الجديدة والعاصمة الإدارية الجديدة، مقدماً مساحات مكتبية متكاملة وتجارب تسوق وضيافة مدروسة بعناية.",
   "A new chapter in Mostakbal City’s evolution begins with Hassan Allam Properties’ first commercial destination, a vibrant mixed-use hub designed to bring together business, retail, dining, wellness, and social experiences in one connected environment.@/projects/xchange-mostakbal-city": "يبدأ فصل جديد في تطور مستقبل سيتي مع أول وجهة تجارية متكاملة من حسن علام؛ بيئة متعددة الاستخدامات صُممت لتجمع مساحات الأعمال ومتاجر التجزئة والمطاعم ومرافق العافية والتواصل الاجتماعي في وجهة واحدة.",
   "THE INVISIBLE TRADE THAT SHAPES HUMAN CONNECTION:<br />A SMILE FOR COMFORT, A LESSON FOR GROWTH, A MOMENT FOR A MEMORY.@/projects/xchange-mostakbal-city": "تبادل إنساني يصنع الروابط: ابتسامة تمنح الراحة، وفكرة تدفع النمو، ولحظة تصنع ذكرى حقيقية.",
   "Download our brochure@/projects/xchange-mostakbal-city": "حمّل كتيب المشروع",
@@ -192,20 +192,5 @@ const ar: Record<string, string> = {
   "By sending, you agree to be contacted by Hassan Allam Properties about this project.@/projects/swanlake-north-coast": "بإرسال هذا النموذج، فإنك توافق على تواصل فريق حسن علام العقارية معك بشأن هذا المشروع ومستجداته.",
   // Hero H1 of every project page (its own key, so the footer link and
   // form messages keep the plain project name).
-  "Encore SwanLake El Gouna@hero-h1@/projects/encore-swanlake-elgouna": "انكور سوان ليك الجونة: ملاذ ساحلي فاخر على اللاجون",
-  "Haptown Mostakbal City@hero-h1@/projects/haptown-mostakbal-city": "كمبوند هاب تاون مستقبل سيتي: مجتمع حسن علام المتكامل",
-  "KEYS 52@hero-h1@/projects/keys-52": "مشروع كيز 52 حسن علام: شقق فندقية فاخرة بخدمات متكاملة",
-  "Little Venice Ain Sokhna@hero-h1@/projects/little-venice-ain-sokhna": "ليتل فينيس العين السخنة: منتجع الجولف الساحلي من حسن علام",
-  "Park Central Mostakbal City@hero-h1@/projects/park-central-mostakbal-city": "بارك سنترال مستقبل سيتي من حسن علام",
-  "Parkview Katameya@hero-h1@/projects/parkview-katameya": "كمبوند بارك فيو القطامية",
-  "Seasons Residence@hero-h1@/projects/seasons-residence": "كمبوند سيزونز حسن علام: سيزونز ريزيدنس القطامية",
-  "SwanLake El Gouna@hero-h1@/projects/swanlake-el-gouna": "سوان ليك الجونة",
-  "SwanLake Katameya@hero-h1@/projects/swanlake-katameya": "كمبوند سوان ليك القطامية: مجتمع راقٍ من حسن علام",
-  "SwanLake North Coast@hero-h1@/projects/swanlake-north-coast": "سوان ليك الساحل الشمالي من حسن علام",
-  "SwanLake October@hero-h1@/projects/swanlake-october": "كمبوند سوان ليك 6 اكتوبر",
-  "SwanLake Residences New Cairo@hero-h1@/projects/swanlake-residences-new-cairo": "سوان ليك ريزيدنس القاهرة الجديدة",
-  "SwanLake West@hero-h1@/projects/swanlake-west": "كمبوند سوان ليك ويست",
-  "The Valleys Mostakbal City@hero-h1@/projects/the-valleys-mostakbal-city": "كمبوند ذا فاليز مدينة المستقبل من حسن علام",
-  "XCHANGE@hero-h1@/projects/xchange-mostakbal-city": "مشروع xchange مستقبل سيتي: وجهة الأعمال والتسوق من حسن علام",
 };
 export default ar;

@@ -2,7 +2,7 @@
 // so these win over any location-only entries elsewhere.
 const ar: Record<string, string> = {
   "Encore SwanLake El Gouna": "إنكور سوان ليك الجونة",
-  "Haptown Mostakbal City": "هاب تاون مستقبل سيتي",
+  "Haptown Mostakbal City": "حسن علام تاون مستقبل سيتي",
   "KEYS 52": "كيز 52",
   "Little Venice Ain Sokhna": "ليتل فينيس العين السخنة",
   "Park Central Mostakbal City": "بارك سنترال مستقبل سيتي",

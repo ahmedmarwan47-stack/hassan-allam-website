@@ -21,7 +21,7 @@ const ar: Record<string, string> = {
   "“We build as if we build for our own. There is no greater pleasure than crafting family-centric destinations where harmony and exclusivity translate into everyday life.”":
     "«نبني وكأننا نبني لأنفسنا. لا متعة تضاهي صناعة وجهات تتمحور حول العائلة، يتحوّل فيها الانسجام والخصوصية إلى أسلوب حياة يومي.»",
   "Hassan Allam Properties offers a diverse portfolio of high-end mixed-use city and coastal developments, featuring residential communities designed for families seeking exclusivity, comfort, and exceptional living experiences, all in Egypt’s most prime addresses.":
-    "تقدّم حسن علام العقارية محفظة متنوعة من المشروعات الراقية متعددة الاستخدامات في المدينة وعلى الساحل، تضم مجتمعات سكنية مصممة للعائلات الباحثة عن الخصوصية والراحة وتجارب معيشة استثنائية، وكلها في أرقى العناوين في مصر.",
+    "تقدّم حسن علام العقارية مجموعة متنوعة من المشروعات الراقية متعددة الاستخدامات في المدينة وعلى الساحل، تضم مجتمعات سكنية مصممة للعائلات الباحثة عن الخصوصية والراحة وتجارب معيشة استثنائية، وكلها في أرقى العناوين في مصر.",
   "Mohamed Allam": "محمد علام",
   "CEO and Vice Chairman": "الرئيس التنفيذي ونائب رئيس مجلس الإدارة",
   "Mohamed Allam, CEO and Vice Chairman": "محمد علام، الرئيس التنفيذي ونائب رئيس مجلس الإدارة",
@@ -31,7 +31,7 @@ const ar: Record<string, string> = {
   "Driven by a community-centric vision and a passion for individuality":
     "تقودنا رؤية تضع المجتمع في قلبها وشغف بالتفرّد",
   "The company boasts a wide diversified portfolio of first-class residential communities and vacation homes catering to families in search of exclusive experiences and private seaside getaways throughout prime locations in Egypt.":
-    "تمتلك الشركة محفظة واسعة ومتنوعة من المجتمعات السكنية الفاخرة ومنازل العطلات، تلبي تطلعات العائلات الباحثة عن تجارب حصرية وملاذات ساحلية خاصة في أرقى المواقع في مصر.",
+    "تمتلك الشركة مجموعة واسعة ومتنوعة من المجتمعات السكنية الفاخرة ومنازل العطلات، تلبي تطلعات العائلات الباحثة عن تجارب حصرية وملاذات ساحلية خاصة في أرقى المواقع في مصر.",
   "First-class residential communities set across Egypt's most desirable addresses.":
     "مجتمعات سكنية فاخرة في أكثر العناوين تميزًا في مصر.",
   "Vacation homes and seaside getaways built for exclusive, everyday living.":
@@ -190,7 +190,7 @@ const ar: Record<string, string> = {
   "Handover & Living": "الاستلام والمعيشة",
   "What types of properties does Hassan Allam Properties offer?": "ما أنواع العقارات التي تقدّمها حسن علام العقارية؟",
   "Our portfolio spans residential communities, office spaces, retail, hospitality & leisure and sports & wellness — 30+ developments across 10 governorates. Residential offerings range from apartments and townhouses to standalone villas, both in the city and by the sea.":
-    "تشمل محفظتنا المجتمعات السكنية والمساحات المكتبية والتجارية والضيافة والترفيه والرياضة والعافية — أكثر من 30 مشروعًا في 10 محافظات. وتتنوع الوحدات السكنية بين الشقق والتاون هاوس والفيلات المستقلة، في المدينة وعلى البحر.",
+    "تشمل مجموعة مشروعاتنا المجتمعات السكنية والمساحات المكتبية والتجارية والضيافة والترفيه والرياضة والعافية — أكثر من 30 مشروعًا في 10 محافظات. وتتنوع الوحدات السكنية بين الشقق والتاون هاوس والفيلات المستقلة، في المدينة وعلى البحر.",
   "Where are HAP projects located?": "أين تقع مشروعات HAP؟",
   "Our communities are split between two collections: In The City — New Cairo, Mostakbal City and West Cairo — and By The Sea, with destinations on the North Coast, El Gouna and the Red Sea. Explore them all on the interactive map on our Projects page.":
     "تنقسم مجتمعاتنا إلى مجموعتين: في المدينة — القاهرة الجديدة ومستقبل سيتي وغرب القاهرة — وعلى البحر، بوجهات في الساحل الشمالي والجونة والبحر الأحمر. اكتشفها جميعًا على الخريطة التفاعلية في صفحة المشروعات.",

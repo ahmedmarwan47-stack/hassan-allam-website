@@ -28,7 +28,7 @@ const ar: Record<string, string> = {
   "With 25 developments and sub-developments across Egypt, Hassan Allam Properties leaves a thoughtful mark, spanning vibrant cities and coastal escapes, each shaped by vision, design integrity, and long-term value.":
     "بـ25 مشروعًا ومشروعًا فرعيًا في أنحاء مصر، تترك حسن علام العقارية بصمة مدروسة تمتد من المدن النابضة بالحياة إلى الملاذات الساحلية، يشكّل كلًّا منها الرؤية وأصالة التصميم والقيمة طويلة الأمد.",
   "Who we are": "من نحن",
-  "Nationwide portfolio of developments": "محفظة مشروعات على مستوى الجمهورية",
+  "Nationwide portfolio of developments": "مجموعة مشروعات على مستوى الجمهورية",
   "From the New Administrative Capital to the North Coast, Hassan Allam Properties builds integrated communities that bring residential, commercial and leisure living together — engineered to endure and designed to feel like home.":
     "من العاصمة الإدارية الجديدة إلى الساحل الشمالي، تبني حسن علام العقارية مجتمعات متكاملة تجمع بين السكن والأعمال والترفيه — مشيّدة لتدوم ومصممة لتشعر فيها بأنك في بيتك.",
   Founded: "سنة التأسيس",
@@ -44,9 +44,9 @@ const ar: Record<string, string> = {
   "Next projects": "المشروعات التالية",
 
   // Discover projects map / Projects hero
-  "Discover a portfolio that moves with the nation.": "اكتشف محفظة مشروعات تتحرك مع الوطن.",
+  "Discover a portfolio that moves with the nation.": "اكتشف مجموعة مشروعات تتحرك مع الوطن.",
   "Navigate our portfolio with ease. Filter by “In the City” or “By the Sea” to find developments that reflect your way of living.":
-    "تصفّح محفظتنا بسهولة. اختر «في المدينة» أو «على البحر» لتجد المشروعات التي تعكس أسلوب حياتك.",
+    "تصفّح مجموعة مشروعاتنا بسهولة. اختر «في المدينة» أو «على البحر» لتجد المشروعات التي تعكس أسلوب حياتك.",
   Filters: "التصفية",
   "In the City": "في المدينة",
   "By the Sea": "على البحر",
