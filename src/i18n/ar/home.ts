@@ -67,9 +67,9 @@ const ar: Record<string, string> = {
   "Hassan Allam Properties delivers dynamic, professional environments that empower productivity and inspire success. From corporate headquarters to creative campuses and flexible workspaces, our office destinations are designed with accessibility, sustainability, and innovation in mind. We provide the infrastructure businesses need to grow and lead with confidence in today’s fast-paced, ever-evolving economic landscape.":
     "تقدّم حسن علام العقارية بيئات عمل احترافية وديناميكية تعزز الإنتاجية وتُلهم النجاح. من المقرات الرئيسية للشركات إلى المجمعات الإبداعية ومساحات العمل المرنة، صُمّمت وجهاتنا المكتبية مع مراعاة سهولة الوصول والاستدامة والابتكار. نوفّر البنية التي تحتاجها الشركات لتنمو وتقود بثقة في مشهد اقتصادي سريع ومتغيّر.",
   "Our Communities": "مجتمعاتنا",
-  Grid: "شبكة",
+  Grid: "متعدد",
   List: "قائمة",
-  "Grid view": "عرض الشبكة",
+  "Grid view": "عرض متعدد",
   "List view": "عرض القائمة",
 
   // Facts & figures / story teaser

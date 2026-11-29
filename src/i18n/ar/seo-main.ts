@@ -12,8 +12,8 @@ const ar: Record<string, string> = {
   "In The City@/projects": "السكنية في المدن",
   "By The Sea@/projects": "الساحلية على البحر",
   "All projects ({count})@/projects": "عرض جميع المشاريع ({count})",
-  "Grid@/projects": "عرض شبكي للمشاريع",
-  "List@/projects": "عرض قائمة المشاريع",
+  "Grid@/projects": "متعدد", // client: one word, "متعدد" for Grid site-wide (document: "عرض شبكي للمشاريع")
+  "List@/projects": "قائمة", // one word at the client's request (document: "عرض قائمة المشاريع")
 
   // /story
   "META_TITLE@/story": "تاريخ شركة حسن علام | مسيرة عريقة في التطوير العقاري",

@@ -135,7 +135,7 @@ export default function AllProjects({
         <p className="font-sans text-xl font-medium leading-[1.3] text-brand-black md:text-[1.625rem]">
           {filterLabel}
         </p>
-        <p className="mt-10 max-w-[857px] font-serif font-light uppercase leading-[1.2] tracking-[-0.02em] [font-size:clamp(1.5rem,3vw,2.625rem)] md:mt-14">
+        <p className="mt-10 max-w-[1040px] font-serif font-light uppercase leading-[1.2] tracking-[-0.02em] [font-size:clamp(1.5rem,3vw,2.625rem)] md:mt-14">
           {t(PROJECTS_INTRO)}
         </p>
         {categoryText && (

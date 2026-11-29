@@ -5,10 +5,9 @@
 // Keys ending in "@<ctx>" apply only where a homepage component asks for that
 // context, so shared words elsewhere on the site keep their own Arabic.
 const ar: Record<string, string> = {
-  // 1. Hero — the H1, split over the hero's two designed lines
-  "The Luxury": "حسن علام للعقارات:",
+  // 1. Hero — the H1 without "حسن علام للعقارات:" (removed at the client's request)
   "of Certainty.": "رفاهية مبنية على الثقة والاستقرار",
-  "The Luxury of Certainty.": "حسن علام للعقارات: رفاهية مبنية على الثقة والاستقرار",
+  "The Luxury of Certainty.": "رفاهية مبنية على الثقة والاستقرار",
   "See the Showreel": "شاهد الفيديو التعريفي للشركة",
 
   // 2. Asset classes — heading (phones: one block; desktop: three lines) and cards
@@ -30,8 +29,8 @@ const ar: Record<string, string> = {
 
   // 5. Projects gallery — heading (city tab), tabs and card names
   "Explore our {group} projects@In The City": "استكشف مشروعاتنا في قلب المدن المصرية",
-  "In The City@gallery": "استعرض مشروعات المدن",
-  "By The Sea@gallery": "استعرض المشروعات الساحلية",
+  "In The City@gallery": "مشروعات المدن",
+  "By The Sea@gallery": "المشروعات الساحلية",
   "Haptown Mostakbal City@gallery": "كمبوند هاب تاون المستقبل سيتي",
   "KEYS 52@gallery": "مشروع كيز 52",
   "Park Central Mostakbal City@gallery": "كمبوند بارك سنترال المستقبل سيتي",
@@ -49,7 +48,7 @@ const ar: Record<string, string> = {
   "Discover a portfolio that moves with the nation.": "محفظة عقارية استثنائية تواكب نمو مصر وتطورها",
   "Navigate our portfolio with ease. Filter by “In the City” or “By the Sea” to find developments that reflect your way of living.":
     "تصفح مشروعاتنا بسهولة وصنف الوجهات بحسب رغبتك؛ سواء كنت تبحث عن سكن عصري في المدينة أو ملاذ هادئ على شاطئ البحر.",
-  "All projects ({count})@home-map": "تصفح جميع مشروعات حسن علام",
+  "All projects ({count})@home-map": "جميع مشروعات حسن علام",
 
   // 8. Leadership quote and history
   "“There is no greater pleasure than crafting {a} communities where harmony and {b} translate into everyday life.”":

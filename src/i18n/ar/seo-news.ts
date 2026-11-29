@@ -7,7 +7,7 @@ const ar: Record<string, string> = {
   "Event@/news/hap-partners-park-central": "فعالية",
   "A monumental gathering for an epic success ahead.@/news/hap-partners-park-central": "تجمع استثنائي يمهد لمستقبل حافل بالنجاحات المشتركة.",
   "We united more than 4,000 of our valued brokers and partners for an exclusive orientation session. From the first handshake at registration to the final standing ovation, we celebrated partnership, unveiled our vision, and the details of the happening mega launch of Park Central at Mostakbal City.@/news/hap-partners-park-central": "اجتمع أكثر من 4,000 من وسطائنا وشركائنا العقاريين في جلسة تعريفية حصرية. احتفينا بروابط الشراكة واستعرضنا رؤيتنا المشتركة، مع الكشف عن التفاصيل الكاملة للطرح الضخم لمشروع بارك سنترال في مستقبل سيتي من حسن علام.",
-  "Download PDF@/news/hap-partners-park-central": "حمّل بروشور بارك سنترال PDF",
+  "Download PDF@/news/hap-partners-park-central": "حمّل كتيب بارك سنترال PDF",
   // /news/investgate-ace-awards-the-second-edition
   "META_TITLE@/news/investgate-ace-awards-the-second-edition": "أخبار حسن علام العقارية | ريادة التطوير والمؤتمرات",
   "META_DESC@/news/investgate-ace-awards-the-second-edition": "اطّلع على آخر أخبار حسن علام العقارية ومشاركتها راعياً بلاتينياً في مؤتمر غرفة التجارة الأمريكية السنوي لتعزيز ريادة القطاع العقاري في مصر والمنطقة.",
@@ -72,7 +72,7 @@ const ar: Record<string, string> = {
   "Download PDF@/news/cityscape-awards": "تحميل البيان الصحفي PDF",
   // /news/park-central-mostakbal
   "META_TITLE@/news/park-central-mostakbal": "بارك سنترال مستقبل سيتي: مجتمع أخضر من حسن علام",
-  "META_DESC@/news/park-central-mostakbal": "اكتشف بارك سنترال مستقبل سيتي من حسن علام، مجتمع سكني تحيط به المساحات الخضراء وممرات المشي مع خدمات متكاملة. حمّل البروشور واطّلع على تفاصيل الحجز.",
+  "META_DESC@/news/park-central-mostakbal": "اكتشف بارك سنترال مستقبل سيتي من حسن علام، مجتمع سكني تحيط به المساحات الخضراء وممرات المشي مع خدمات متكاملة. حمّل الكتيب واطّلع على تفاصيل الحجز.",
   "Hassan Allam Properties launches Park Central, a new park-side community at the heart of Mostakbal City.@/news/park-central-mostakbal": "إطلاق بارك سنترال مستقبل سيتي: مجتمع سكني بطابع الطبيعة من حسن علام",
   "Blog@/news/park-central-mostakbal": "أخبار ومستجدات",
   "Hassan Allam Properties has launched Park Central, a new residential community in Mostakbal City built around a central park and a network of green walkways.@/news/park-central-mostakbal": "أعلنت شركة حسن علام العقارية عن إطلاق مشروع بارك سنترال، أحدث مجتمعاتها السكنية في قلب مدينة المستقبل، والمصمم حول حديقة مركزية وشبكة متصلة من الممرات الخضراء ومسارات المشي.",
@@ -80,6 +80,6 @@ const ar: Record<string, string> = {
   "Park Central brings HAP's community-first approach to Mostakbal City: homes set around open green space, with everyday essentials a short walk away.@/news/park-central-mostakbal": "يجسد بارك سنترال نهج حسن علام المرتكز على تلبية متطلبات المجتمع السكني؛ حيث تلتف المنازل حول مساحات مفتوحة وطبيعة نقية، مع توفير جميع الخدمات اليومية الضرورية على بُعد خطوات معدودة.",
   "The first phase is now open for reservations, with flexible payment plans and delivery scheduled in stages.@/news/park-central-mostakbal": "بدأت الشركة رسمياً استقبال طلبات الحجز للمرحلة الأولى، مع تقديم خطط سداد مرنة ومواعيد تسليم مجدولة على مراحل مدروسة.",
   "Park Central joins HAP's growing presence in Mostakbal City alongside Haptown and The Valleys.@/news/park-central-mostakbal": "ينضم كمبوند بارك سنترال إلى المحفظة المتنامية لمشاريع حسن علام في مدينة المستقبل، بجوار مشروعي هاب تاون وذا فاليز.",
-  "Download PDF@/news/park-central-mostakbal": "حمّل بروشور بارك سنترال PDF",
+  "Download PDF@/news/park-central-mostakbal": "حمّل كتيب بارك سنترال PDF",
 };
 export default ar;

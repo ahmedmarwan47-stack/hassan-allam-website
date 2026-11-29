@@ -18,7 +18,7 @@ const ar: Record<string, string> = {
   "Watch the fly-through": "شاهد الجولة الجوية",
   "Play the fly-through video": "شغّل فيديو الجولة الجوية",
   Video: "الفيديو",
-  "Please send me the project brochure.": "أرجو إرسال كتيّب المشروع إليّ.",
+  "Please send me the project brochure.": "أرجو إرسال كتيب المشروع إليّ.",
 
   // Master plan + drawer
   "{name} master plan": "المخطط العام لمشروع {name}",

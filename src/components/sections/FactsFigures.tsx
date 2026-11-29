@@ -62,7 +62,8 @@ export function FactRow({
     >
       <div className="h-px w-full bg-grey-300" />
 
-      {/* Phones */}
+      {/* Phones. On /ar the unit ("متر مربع") stays on one line and sits on
+          the figure's baseline (bottom) instead of its top. */}
       <div className="flex items-center gap-5 py-5 md:hidden">
         <GrowReveal axis="height" className="relative size-[76px] shrink-0 overflow-hidden rounded-[2px]">
           <Image src={image} alt="" fill sizes="76px" className="object-cover" />
@@ -70,7 +71,7 @@ export function FactRow({
         <div className="flex min-w-0 flex-col gap-1.5">
           <p className="flex items-start gap-1.5 font-serif text-[2.25rem] font-light leading-none tracking-[-0.02em] text-brand-black">
             {value}
-            {unit && <span className="pt-1 font-sans text-xs font-medium tracking-normal">{t(unit, { _ctx: ctx ?? "" })}</span>}
+            {unit && <span className="whitespace-nowrap pt-1 font-sans text-xs font-medium tracking-normal rtl:self-end rtl:pb-1 rtl:pt-0">{t(unit, { _ctx: ctx ?? "" })}</span>}
           </p>
           <p className="font-sans text-sm font-medium leading-[1.3] text-brand-black/70">{t(label, { _ctx: ctx ?? "" })}</p>
         </div>
@@ -102,7 +103,7 @@ export function FactRow({
             style={{ color: hovered ? "#fff" : "#000" }}
           >
             {value}
-            {unit && <span className="pt-3 font-sans text-xl font-medium tracking-normal">{t(unit, { _ctx: ctx ?? "" })}</span>}
+            {unit && <span className="whitespace-nowrap pt-3 font-sans text-xl font-medium tracking-normal rtl:self-end rtl:pb-3 rtl:pt-0">{t(unit, { _ctx: ctx ?? "" })}</span>}
           </p>
         </div>
       </div>

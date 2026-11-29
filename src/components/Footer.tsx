@@ -241,12 +241,15 @@ export default function Footer() {
             {NAV_LINKS.map((link) => {
               const active = isActive(link.href);
               return (
-                // Hover: the dim → white lift.
+                // Hover: the grey → white lift. A solid grey (= white at 30%
+                // on the black footer) rather than see-through white, so
+                // joined Arabic letters don't show darker seams where the
+                // glyphs overlap.
                 <Link
                   key={link.label}
                   href={link.href}
                   className={`group self-start transition-colors duration-300 hover:text-white ${
-                    active ? "text-white" : "text-white/30"
+                    active ? "text-white" : "text-[#4d4d4d]"
                   }`}
                 >
                   <RollText>{t(link.label)}</RollText>

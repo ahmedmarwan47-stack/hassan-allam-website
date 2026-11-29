@@ -58,7 +58,6 @@ const LOOP_CARDS = [...CARDS, ...CARDS];
 const STEP_PERCENT = 100 / LOOP_CARDS.length;
 const SLIDE_SPRING = { type: "spring", stiffness: 140, damping: 24 } as const;
 const CARD_GAP = 20;
-const CARD_RATIO = 3 / 2;
 const GROW_RANGE = [0.15, 0.65] as const;
 
 const growProgress = (v: number) =>
@@ -83,9 +82,9 @@ export default function AssetClasses() {
   // +40px: two sets' worth of the trailing card padding (see below).
   const cardsWidth = useMotionTemplate`calc(${cardsScaleNum}% + ${2 * CARD_GAP}px)`;
 
-  /* ─── Desktop card height (px), measured from the layout: it ends at the
-     expanded card width / CARD_RATIO, or tall enough to fill the screen,
-     and starts at 75% of that (capped so the start state fits on screen).
+  /* ─── Desktop card height (px), measured from the layout: it ends exactly
+     filling the screen under the heading (never taller, so the heading
+     always stays in view) and starts at 75% of that.
      `fixedH` is everything in the stage except the card image. ─── */
   const stageRef = useRef<HTMLDivElement>(null);
   const rowBoxRef = useRef<HTMLDivElement>(null);
@@ -111,8 +110,9 @@ export default function AssetClasses() {
       lastKey = `${rowW}x${vh}`;
       const fixed = stage.offsetHeight - frame.offsetHeight;
       const fill = vh - fixed;
-      const expandedW = (rowW + CARD_GAP) / VISIBLE_CARDS - CARD_GAP;
-      const end = Math.max(expandedW / CARD_RATIO, fill);
+      // Grow to fill exactly the space left under the heading, never past it — so the heading always stays in view, however
+      // short the screen or tall the heading (Arabic sets it taller).
+      const end = Math.max(fill, 150);
       fixedH.set(fixed);
       viewportH.set(vh);
       endH.set(end);

@@ -43,7 +43,8 @@ export default function ProjectIntro({ id, data }: { id?: string; data: ProjectD
           </Reveal>
           <Reveal delay={0.1}>
             <p className="max-w-[284px] font-sans text-base leading-[1.4] text-brand-black">
-              {t(data.tagline)}
+              {/* Each asset class on its own, so the page's document wording applies. */}
+              {data.tagline.split(" · ").map((c) => t(c)).join(" · ")}
             </p>
           </Reveal>
         </div>

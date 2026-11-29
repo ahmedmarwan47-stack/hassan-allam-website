@@ -31,7 +31,7 @@ const ar: Record<string, string> = {
   "F&B": "المطاعم والمقاهي",
   "Clarity in Every Beat!": "صفاء في كل نبضة!",
   "A well-choreographed orientation of waterfront archetypes massing promising crystal lagoon views stretching to infinity & beyond.": "توزيع مدروس بعناية لنماذج الوحدات على الواجهة المائية، يعد بإطلالات على البحيرة الكريستالية تمتد إلى ما لا نهاية.",
-  "Download our brochure": "حمّل الكتيّب التعريفي",
+  "Download our brochure": "حمّل الكتيب التعريفي",
   "Office Space": "مساحات مكتبية",
   "Retail": "تجزئة",
   "Building on the legacy of HAP’s flagship developments, HAPTOWN combines contemporary living with vibrant design in one landmark address. The town neighborhoods (Parkview - Seasons and Park 226) offer standalone villas, twin villas, townhomes, and apartments, alongside commercial spaces including office park, retail, and F&B.": "انطلاقًا من إرث مشروعات HAP الرائدة، يجمع HAPTOWN بين العيش المعاصر والتصميم النابض بالحياة في عنوان واحد مميز. تقدّم أحياء المدينة (Parkview وSeasons وPark 226) فيلات مستقلة وتوين فيلات وتاون هاوس وشققًا، إلى جانب مساحات تجارية تشمل مجمع مكاتب ومحلات تجزئة ومطاعم ومقاهي.",

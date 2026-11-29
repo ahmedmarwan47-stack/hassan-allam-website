@@ -244,3 +244,32 @@ html[lang="ar"] [lang="en"] .font-serif {
   font-size-adjust: 0.45;
   line-height: revert-layer !important;
 }
+
+/* Arabic: see-through text colours (text-white/70, text-brand-black/50…)
+   show darker seams where joined Arabic letters overlap. On /ar each one
+   is the solid grey it looks like on its background instead (dark ink on
+   light sections, white ink on dark ones). Same specificity as the
+   utility, so hover/active colours still win. */
+@layer utilities {
+  :where(html[lang="ar"]) .text-black\/40 { color: #999999; }
+  :where(html[lang="ar"]) .text-black\/45 { color: #8c8c8c; }
+  :where(html[lang="ar"]) .text-black\/70 { color: #4d4d4d; }
+  :where(html[lang="ar"]) .text-brand-black\/40 { color: #999999; }
+  :where(html[lang="ar"]) .text-brand-black\/50 { color: #808080; }
+  :where(html[lang="ar"]) .text-brand-black\/55 { color: #737373; }
+  :where(html[lang="ar"]) .text-brand-black\/60 { color: #666666; }
+  :where(html[lang="ar"]) .text-brand-black\/65 { color: #595959; }
+  :where(html[lang="ar"]) .text-brand-black\/70 { color: #4d4d4d; }
+  :where(html[lang="ar"]) .text-brand-black\/75 { color: #404040; }
+  :where(html[lang="ar"]) .text-brand-black\/80 { color: #333333; }
+  :where(html[lang="ar"]) .text-brand-black\/85 { color: #262626; }
+  :where(html[lang="ar"]) .text-brand-white\/80 { color: #cccccc; }
+  :where(html[lang="ar"]) .text-white\/50 { color: #808080; }
+  :where(html[lang="ar"]) .text-white\/55 { color: #8c8c8c; }
+  :where(html[lang="ar"]) .text-white\/60 { color: #999999; }
+  :where(html[lang="ar"]) .text-white\/70 { color: #b2b2b2; }
+  :where(html[lang="ar"]) .text-white\/75 { color: #bfbfbf; }
+  :where(html[lang="ar"]) .text-white\/80 { color: #cccccc; }
+  :where(html[lang="ar"]) .text-white\/85 { color: #d9d9d9; }
+  :where(html[lang="ar"]) .placeholder\:text-white\/50::placeholder { color: #808080; }
+}

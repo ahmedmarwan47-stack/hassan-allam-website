@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Reveal } from "@/components/Reveal";
 import RollText from "@/components/RollText";
-import { useT } from "@/i18n/LocaleProvider";
+import { useRtl, useT } from "@/i18n/LocaleProvider";
 
 // hap.com.eg's homepage film (from its CDN, as the live site serves it): the
 // 1080p cut on tablets and up, the lighter 400×700 cut on phones. It plays
@@ -130,6 +130,7 @@ function ShowreelModal({ onClose }: { onClose: () => void }) {
  */
 export default function Hero() {
   const t = useT();
+  const rtl = useRtl();
   const videoRef = useRef<HTMLVideoElement>(null);
   const [canPlay, setCanPlay] = useState(false);
   const [reelOpen, setReelOpen] = useState(false);
@@ -184,8 +185,13 @@ export default function Hero() {
         <div className="mt-auto flex w-full flex-col items-start gap-6 px-6 pb-12 md:flex-row md:items-end md:justify-between md:px-12 md:pb-16 lg:px-16">
           <Reveal delay={0.3}>
             <h1 className="max-w-[20ch] font-serif text-[clamp(2.5rem,4.2vw,3.5rem)] font-normal uppercase leading-none tracking-[-0.02em] text-white">
-              {t("The Luxury")}
-              <br />
+              {/* On /ar the headline is only the second line's text. */}
+              {!rtl && (
+                <>
+                  {t("The Luxury")}
+                  <br />
+                </>
+              )}
               {t("of Certainty.")}
             </h1>
           </Reveal>
