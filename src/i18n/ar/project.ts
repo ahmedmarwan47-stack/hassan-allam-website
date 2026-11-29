@@ -7,6 +7,8 @@ const ar: Record<string, string> = {
   Gallery: "معرض الصور",
   Amenities: "المرافق",
   "The Story": "الحكاية",
+  "The Story@section-nav": "قصة المشروع",
+  "Homes@section-nav": "الوحدات",
   Homes: "المنازل",
   "Construction Updates": "مستجدات الإنشاء",
   "Request Interest": "سجّل اهتمامك",

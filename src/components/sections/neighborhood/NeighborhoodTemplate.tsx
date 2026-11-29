@@ -33,7 +33,7 @@ export default function NeighborhoodTemplate({ n }: { n: Neighborhood }) {
     { id: "amenities", label: "Amenities" },
     { id: "construction-updates", label: "Construction Updates" },
     { id: "request-interest", label: "Request Interest" },
-  ].map((s) => ({ ...s, label: t(s.label) }));
+  ].map((s) => ({ ...s, label: t(s.label, { _ctx: "section-nav" }) }));
 
   return (
     <main>
@@ -66,7 +66,7 @@ export default function NeighborhoodTemplate({ n }: { n: Neighborhood }) {
       {/* Overview — the drawer's blurb as the lead, then a wide photo. */}
       <section id="overview" data-nav-theme="light" className="flex flex-col gap-10 bg-brand-white px-6 py-16 md:gap-16 md:px-16 md:py-20">
         <Reveal className="md:ms-auto md:w-[66.16%]">
-          <p className="font-serif font-light leading-[1.2] tracking-[-0.02em] [font-size:clamp(1.5rem,3.2vw,3rem)]">
+          <p className="font-serif font-light rtl:max-w-[88%] leading-[1.2] tracking-[-0.02em] [font-size:clamp(1.5rem,3.2vw,3rem)]">
             {t(item.blurb)}
           </p>
         </Reveal>

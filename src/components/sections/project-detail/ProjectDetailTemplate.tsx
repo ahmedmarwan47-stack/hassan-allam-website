@@ -40,7 +40,7 @@ export default function ProjectDetailTemplate({ data }: { data: ProjectDetailDat
     ...(hasHomes ? [{ id: "homes", label: "Homes" }] : []),
     { id: "construction-updates", label: "Construction Updates" },
     { id: "request-interest", label: "Request Interest" },
-  ].map((s) => ({ ...s, label: t(s.label) }));
+  ].map((s) => ({ ...s, label: t(s.label, { _ctx: "section-nav" }) }));
 
   return (
     <main>

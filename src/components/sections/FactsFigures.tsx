@@ -89,7 +89,7 @@ export function FactRow({
           </div>
           <div className="transition-all duration-500 ease-in-out" style={{ paddingInlineStart: hovered ? 60 : 0 }}>
             <p
-              className="w-[280px] whitespace-pre-line font-sans text-[1.25rem] font-medium leading-[1.25] transition-colors duration-500"
+              className="w-[280px] rtl:w-[380px] whitespace-pre-line font-sans text-[1.25rem] font-medium leading-[1.25] transition-colors duration-500"
               style={{ color: hovered ? "#fff" : "#000" }}
             >
               {t(label, { _ctx: ctx ?? "" })}
@@ -97,7 +97,7 @@ export function FactRow({
           </div>
         </div>
 
-        <div className="flex h-[112px] w-[645px] flex-col justify-center">
+        <div className="flex h-[112px] min-w-[645px] shrink-0 flex-col justify-center">
           <p
             className="flex items-start gap-4 font-serif text-[7rem] font-light leading-none tracking-[-0.02em] transition-colors duration-500"
             style={{ color: hovered ? "#fff" : "#000" }}
@@ -122,7 +122,7 @@ export default function FactsFigures() {
       <div className="flex flex-col items-center gap-20 px-6 py-20 md:gap-[200px] md:px-16 md:py-[180px]">
         {/* ── CEO Quote ── */}
         <Reveal className="flex w-full max-w-[1110px] flex-col items-start gap-6 text-start md:items-center md:gap-[58px] md:text-center">
-          <p className="font-serif font-normal leading-[1.1] tracking-[-0.02em] [font-size:clamp(1.75rem,4.3vw,3.875rem)]">
+          <p className="font-serif font-normal leading-[1.1] tracking-[-0.02em] [font-size:clamp(1.75rem,4.3vw,3.875rem)] rtl:[font-size:clamp(1.375rem,3.6vw,3.25rem)]">
             {t("“There is no greater pleasure than crafting {a} communities where harmony and {b} translate into everyday life.”")
               .split(/(\{a\}|\{b\})/)
               .map((part, i) =>
@@ -144,7 +144,7 @@ export default function FactsFigures() {
         <div className="flex w-full max-w-[1211px] flex-col items-start gap-8 md:items-center md:gap-14">
           <div className="flex w-full flex-col items-start gap-5 md:items-center">
             <Reveal>
-              <h2 className="font-serif font-light uppercase leading-none tracking-[-0.02em] [font-size:clamp(3rem,14vw,12.625rem)]">
+              <h2 className="font-serif font-light uppercase leading-none tracking-[-0.02em] [font-size:clamp(3rem,14vw,12.625rem)] rtl:whitespace-nowrap rtl:text-center rtl:[font-size:clamp(2.5rem,10vw,8rem)]">
                 {t("The Story", { _ctx: "home" })}
               </h2>
             </Reveal>

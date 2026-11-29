@@ -74,7 +74,7 @@ function WrittenQuote() {
     <h2
       ref={ref}
       aria-label={label}
-      className="font-serif font-light leading-[1.05] tracking-[-0.02em] [font-size:clamp(2rem,3.8vw,4.5rem)]"
+      className="font-serif font-light leading-[1.05] tracking-[-0.02em] [font-size:clamp(2rem,3.8vw,4.5rem)] rtl:[font-size:clamp(1.75rem,2.9vw,3.5rem)]"
     >
       {tokens.map((line, l) => (
         <span key={l} aria-hidden className="md:block">
@@ -195,7 +195,7 @@ export default function CeoQuote({ id }: { id?: string }) {
             fill
             sizes="(min-width: 768px) 36vw, 64vw"
             quality={90}
-            className="object-contain object-bottom grayscale"
+            className="object-contain object-bottom grayscale rtl:-scale-x-100"
           />
         </motion.div>
       </div>

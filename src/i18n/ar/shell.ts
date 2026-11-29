@@ -21,7 +21,7 @@ const ar: Record<string, string> = {
   "In the City": "في المدينة",
   "By the Sea": "على البحر",
   "Get In Touch": "تواصل معنا",
-  "HAP Head Office": "المقر الرئيسي لـ HAP",
+  "HAP Head Office": "المقر الرئيسي لحسن علام",
   "Building 67 - Southern Road 90 - New Cairo - Egypt": "مبنى 67 - شارع التسعين الجنوبي - القاهرة الجديدة - مصر",
   "Join our Newsletter": "اشترك في نشرتنا البريدية",
   "Stay in the know of all the HAP properties": "ابقَ على اطّلاع بكل جديد مشروعات HAP",

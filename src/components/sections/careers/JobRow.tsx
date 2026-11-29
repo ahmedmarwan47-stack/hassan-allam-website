@@ -18,7 +18,7 @@ export default function JobRow({ job }: { job: Job }) {
       className="group flex items-center justify-between gap-6 border-b border-brand-black py-6 md:py-7"
     >
       <div className="flex min-w-0 flex-col gap-3">
-        <h3 className="font-serif text-xl font-medium leading-[1.2] tracking-[-0.01em] text-brand-black md:text-[1.75rem]">
+        <h3 className="font-serif text-xl font-medium leading-[1.2] tracking-[-0.01em] text-brand-black md:text-[1.75rem] rtl:text-lg rtl:leading-[1.6]! rtl:md:text-2xl">
           {t(job.title)}
         </h3>
         <ul className="flex flex-wrap gap-x-6 gap-y-2 font-sans text-sm leading-[1.5] text-brand-black/80 md:text-base">

@@ -55,7 +55,7 @@ const ar: Record<string, string> = {
     "«لا سعادة تضاهي بناء مجتمعات تحتفي بالعائلة، حيث تلتقي الألفة والخصوصية في تفاصيل الحياة اليومية.»",
   "Mohamed Allam — CEO & Vice Chairman": "محمد علام — الرئيس التنفيذي ونائب رئيس مجلس الإدارة",
   "Mohamed Allam — CEO & Vice Chairman ": "محمد علام — الرئيس التنفيذي ونائب رئيس مجلس الإدارة",
-  "The Story@home": "قصة نجاح حسن علام",
+  "The Story@home": "قصة حسن علام",
   "Since the 1990s, Hassan Allam Properties has shaped a distinguished presence in Egypt’s real estate landscape, known for crafting intimate, high-quality communities where families come first.":
     "منذ تسعينيات القرن الماضي، أرست شركة حسن علام للعقارات مكانة رائدة في المشهد العقاري المصري عبر تشييد مجتمعات راقية تضع احتياجات الأسرة في صميم أولوياتها.",
   "Discover the story": "اقرأ قصة شركة حسن علام",

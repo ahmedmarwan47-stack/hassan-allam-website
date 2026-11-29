@@ -70,7 +70,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   const t = useT();
   return (
     <Reveal y={16} className="flex flex-col gap-5 border-t border-brand-black/20 pt-5">
-      <h2 className="font-serif text-2xl font-medium leading-[1.2] tracking-[-0.01em] md:text-[1.75rem]">
+      <h2 className="font-serif text-2xl font-medium leading-[1.2] tracking-[-0.01em] md:text-[1.75rem] rtl:text-lg rtl:leading-[1.6]! rtl:md:text-2xl">
         {t(title)}
       </h2>
       {children}
@@ -108,7 +108,7 @@ function CareerBody({ job }: { job: Job }) {
         {/* Sidebar — sticks beside the description on desktop. On phones,
             once its Apply button scrolls past, the compact bar takes over. */}
         <aside className="flex w-full flex-col gap-5 md:sticky md:top-28 md:w-[313px] md:shrink-0">
-          <h2 className="font-serif text-2xl font-medium leading-[1.2] tracking-[-0.01em] md:text-[1.75rem]">
+          <h2 className="font-serif text-2xl font-medium leading-[1.2] tracking-[-0.01em] md:text-[1.75rem] rtl:text-lg rtl:leading-[1.6]! rtl:md:text-2xl">
             {t("Job overview")}
           </h2>
           <dl className="flex flex-col gap-3">

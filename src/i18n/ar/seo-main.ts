@@ -18,8 +18,8 @@ const ar: Record<string, string> = {
   // /story
   "META_TITLE@/story": "تاريخ شركة حسن علام | مسيرة عريقة في التطوير العقاري",
   "META_DESC@/story": "تعرّف على تاريخ شركة حسن علام وإرثها الممتد عبر ثلاثة أجيال في بناء مجتمعات سكنية راقية ومشاريع متكاملة تصنع فارقاً حقيقياً في مصر.",
-  "INSIDE THE@/story": "تاريخ شركة",
-  "WORLD OF@/story": "حسن علام: إرث عريق ومجتمعات تنبض بالحياة",
+  "INSIDE THE@/story": "إرث عريق", // "تاريخ شركة حسن علام:" removed at the client's request
+  "WORLD OF@/story": "ومجتمعات تنبض بالحياة",
   "Our story began in the 2000s with a vision to create more than buildings, to craft purposeful places and destinations where life unfolds with care, quality, and enduring value.@/story": "بدأت حكايتنا في مطلع الألفية برؤية تتجاوز تشييد المباني، لتركز على ابتكار وجهات ذات مغزى تنبض بالجودة والاهتمام وتخلق قيمة تدوم للأجيال.",
   "Anchored by a trusted, family-rooted legacy spanning three generations, HAP draws on over 80 years of development expertise. We blend private luxury with warm hospitality, shaping communities that go far beyond simply building homes.@/story": "انطلاقاً من إرث عائلي موثوق يمتد لثلاثة أجيال وخبرة تتجاوز 80 عاماً، تدمج حسن علام العقارية بين الخصوصية الراقية والضيافة الأصيلة، لنرتقي بتجربة السكن إلى أفق جديد يتخطى مجرد بناء المنازل.",
   "The Birth of Hassan Allam Construction in Egypt@/story": "انطلاقة شركة حسن علام للمقاولات في مصر عام 1936",
@@ -39,7 +39,7 @@ const ar: Record<string, string> = {
   "Sqm@/story": "متر مربع",
   "Commercial and Hospitality asset classes@/story": "من المساحات التجارية ومرافق الضيافة الفاخرة",
   "Citizens@/story": "ساكن يتمتعون بحياة متكاملة في مجتمعاتنا",
-  "Crystal Lagoons@/story": "من البحيرات الكريستالية البديعة (Crystal Lagoons)",
+  "Crystal Lagoons@/story": "من البحيرات الكريستالية (Crystal Lagoons)",
 
   // /news
   "META_TITLE@/news": "أخبار حسن علام | أحدث المستجدات والمشروعات",
@@ -52,8 +52,8 @@ const ar: Record<string, string> = {
   "Swanlake Residences El Gouna welcomes its first wave of homeowners.@/news": "سوان ليك ريزيدنسز الجونة تستقبل أولى دفعات ملاك الوحدات السكنية",
   "Hassan Allam Properties recognized among Egypt's top developers at Cityscape 2024.@/news": "اختيار حسن علام العقارية ضمن كبرى شركات التطوير العقاري في معرض سيتي سكيب 2024",
   "Hassan Allam Properties launches Park Central at Mostakbal City.@/news": "إطلاق مشروع بارك سنترال في مستقبل سيتي من حسن علام العقارية",
-  "All@/news": "استعرض كافة الأخبار",
-  "Events@/news": "اطلع على الفعاليات",
+  "All@/news": "الجميع",
+  "Events@/news": "الفعاليات",
 
   // /contact
   "META_TITLE@/contact": "تواصل مع شركة حسن علام | الخط الساخن والمبيعات",
@@ -90,9 +90,9 @@ const ar: Record<string, string> = {
   "Delivery dates are specific to each project and phase and are stated clearly in your contract. Your consultant and our customer-care team will keep you updated on construction milestones until handover day.@/faqs": "تحدد مواعيد التسليم بدقة وفقاً لكل مشروع ومرحلة، وتُدرج بوضوح داخل عقدك. يحرص مستشارك العقاري وفريق خدمة العملاء على إطلاعك دورياً على تطورات الإنشاءات حتى موعد التسليم النهائي.",
   "What is the HAP Family App?@/faqs": "ما هو تطبيق HAP Family؟",
   "The HAP Family App lets homeowners manage their property from their phone — explore the community, request home services and pay utility bills anytime, anywhere. It's available on the App Store and Google Play.@/faqs": "يتيح تطبيق HAP Family للملاك إدارة شؤون وحداتهم مباشرة من هواتفهم المحمولة، مثل استكشاف مرافق المجتمع السكني، وطلب الخدمات المنزلية، وسداد الفواتير الشهرية في أي وقت ومن أي مكان. التطبيق متاح للتحميل على متجري App Store وGoogle Play.",
-  "Does HAP help with resales?@/faqs": "هل توفر شركة حسن علام دعماً في خدمات إعادة البيع (الريسيل)؟",
+  "Does HAP help with resales?@/faqs": "هل توفر شركة حسن علام دعماً في خدمات إعادة البيع (Resale)؟",
   "Yes — our resale experts can help you list, value and sell your HAP property, or find a resale unit in a sold-out community. Reach out through the Contact page and a resale specialist will get back to you.@/faqs": "نعم، يساعدك خبراؤنا المتخصصون في تقييم وحدتك وعرضها للبيع بنجاح، أو توفير وحدة مناسبة لك في إحدى مجتمعاتنا التي اكتمل بيعها بالكامل. تواصل معنا عبر صفحة الاتصال ليتابع معك مستشار إعادة البيع على الفور.",
-  "All FAQs@/faqs": "عرض جميع الأسئلة",
+  "All FAQs@/faqs": "جميع الأسئلة",
   "General@/faqs": "الأسئلة العامة",
   "Buying & Payment@/faqs": "الشراء وأنظمة السداد",
   "Handover & Living@/faqs": "الاستلام والمعيشة",

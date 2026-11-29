@@ -56,7 +56,7 @@ export default function ProjectIntro({ id, data }: { id?: string; data: ProjectD
             </p>
           </Reveal>
           <Reveal delay={0.1}>
-            <p className="font-serif font-light leading-[1.1] tracking-[-0.02em] text-brand-black [font-size:clamp(1.5rem,4.3vw,3.875rem)]">
+            <p className="font-serif font-light leading-[1.1] tracking-[-0.02em] text-brand-black [font-size:clamp(1.5rem,4.3vw,3.875rem)] rtl:[font-size:clamp(1.375rem,3.6vw,3.25rem)]">
             {data.communityHeading.map((segment, i, all) => {
               // Names link to their master plan drawer when the project has one.
               const linked = segment.link && data.masterPlan?.items.some((it) => it.name === segment.text);

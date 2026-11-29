@@ -203,7 +203,7 @@ export default function Hero() {
                 setReelOpen(true);
               }}
               // Rests at 85% and lights up to full on hover.
-              className="group flex items-center gap-2 font-sans text-base font-medium uppercase text-white opacity-85 transition-opacity duration-500 ease-out hover:opacity-100 focus-visible:opacity-100"
+              className="group flex items-center gap-2 whitespace-nowrap font-sans text-base font-medium uppercase text-white opacity-85 rtl:max-md:text-sm transition-opacity duration-500 ease-out hover:opacity-100 focus-visible:opacity-100"
             >
               {/* Play icon: on hover it slides out to the right while a
                   second one enters from the left. */}

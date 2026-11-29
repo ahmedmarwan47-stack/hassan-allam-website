@@ -42,7 +42,7 @@ export default function StoryIntro({ id }: { id?: string }) {
           </GrowReveal>
         </div>
 
-        <div className="flex w-full flex-col gap-10 font-serif font-light leading-[1.1] tracking-[-0.02em] text-brand-black [font-size:clamp(1.5rem,4.3vw,3.875rem)] md:w-[66.16%] md:gap-14">
+        <div className="flex w-full flex-col gap-10 font-serif font-light leading-[1.1] tracking-[-0.02em] text-brand-black [font-size:clamp(1.5rem,4.3vw,3.875rem)] rtl:[font-size:clamp(1.375rem,3.6vw,3.25rem)] md:w-[66.16%] md:gap-14">
           {LIVE_STORY.intro.map((text, i) => (
             <Reveal key={i} delay={i * 0.08}>
               <p>{t(text)}</p>

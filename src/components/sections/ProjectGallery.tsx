@@ -97,14 +97,14 @@ export default function ProjectGallery() {
           <p className="whitespace-nowrap font-sans text-sm font-medium md:text-2xl">
             {t("All Projects")}
           </p>
-          <div className="flex items-center gap-5 md:gap-16">
+          <div className="flex items-center gap-3 sm:gap-5 md:gap-8 lg:gap-16">
             {FILTERS.map((filter, i) => (
               <button
                 key={filter}
                 type="button"
                 onClick={() => handleFilter(i)}
                 className={[
-                  "relative whitespace-nowrap py-4 font-sans text-sm font-medium transition-colors duration-200 sm:py-7 md:text-2xl",
+                  "relative whitespace-nowrap py-4 font-sans text-xs font-medium sm:text-sm transition-colors duration-200 sm:py-7 md:text-lg lg:text-2xl",
                   activeFilter === i
                     ? `after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 ${FILTER_ACCENT[filter]}`
                     : "text-brand-white",

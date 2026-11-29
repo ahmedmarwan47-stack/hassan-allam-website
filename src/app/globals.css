@@ -232,6 +232,14 @@ html[lang="ar"] .font-serif,
 html[lang="ar"] :is(h1, h2, h3) {
   line-height: 1.45 !important;
 }
+/* Alexandria is drawn large for its size (x-height ≈ 0.53 of the em), so
+   Arabic display text reads bigger than the English at the same size.
+   Scale its glyphs down ~11% everywhere (boxes and leading keep their
+   size). Latin bits marked lang="en" keep their own setting below. */
+html[lang="ar"] .font-serif,
+html[lang="ar"] :is(h1, h2, h3) {
+  font-size-adjust: 0.47;
+}
 /* …and a little more air in running Arabic text too. */
 html[lang="ar"] p:not(.font-serif),
 html[lang="ar"] li {

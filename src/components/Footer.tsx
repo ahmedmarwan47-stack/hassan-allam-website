@@ -162,7 +162,7 @@ function NewsletterField() {
 function ProjectLinks({ items }: { items: FooterProject[] }) {
   const t = useT();
   return (
-    <div className="flex flex-col gap-3 text-base leading-[1.4]">
+    <div className="flex flex-col gap-3 text-base leading-[1.4] rtl:text-sm">
       {items.map((project) => (
         <Link
           key={project.id}
@@ -237,7 +237,7 @@ export default function Footer() {
               78px display serif, one line per link from lg up. Both scale down
               below 1440. Below lg the nav stacks above the columns so tablets
               don't overflow; phones may wrap a long link. */}
-          <nav className="flex w-full flex-col font-serif font-light uppercase leading-none tracking-[-0.02em] text-[2.5rem] lg:w-auto lg:shrink-0 md:[font-size:clamp(2.75rem,5.42vw,4.875rem)] lg:whitespace-nowrap">
+          <nav className="flex w-full flex-col font-serif font-light uppercase leading-none tracking-[-0.02em] text-[2.5rem] lg:w-auto lg:shrink-0 md:[font-size:clamp(2.75rem,5.42vw,4.875rem)] rtl:text-[2rem] rtl:md:[font-size:clamp(2.25rem,3.8vw,3.5rem)] lg:whitespace-nowrap">
             {NAV_LINKS.map((link) => {
               const active = isActive(link.href);
               return (
@@ -261,7 +261,7 @@ export default function Footer() {
           {/* Right column: Projects + Get In Touch, then Newsletter below */}
           <div className="flex w-full min-w-0 flex-col gap-12 md:gap-[52px] lg:flex-1">
             {/* Project listings — accordions on mobile, three columns on desktop */}
-            <div className="font-sans font-medium">
+            <div className="font-sans font-medium rtl:text-sm">
               <div className="flex flex-col md:hidden">
                 <FooterAccordion title={t("In the City", { _ctx: "footer" })} items={IN_THE_CITY} />
                 <FooterAccordion title={t("By the Sea", { _ctx: "footer" })} items={BY_THE_SEA} />
@@ -280,11 +280,11 @@ export default function Footer() {
                 <div className="flex flex-1 flex-col gap-7 pt-10 md:pt-0">
                   <p className="text-[1.375rem] leading-[1.3] md:text-[1.625rem]">{t("Get In Touch")}</p>
                   <div className="flex flex-col gap-3">
-                    <a href="mailto:info@hap.com.eg" className="flex items-center gap-3 text-base leading-[1.4] text-white/75 transition-colors duration-300 hover:text-white">
+                    <a href="mailto:info@hap.com.eg" className="flex items-center gap-3 text-base rtl:text-sm leading-[1.4] text-white/75 transition-colors duration-300 hover:text-white">
                       <MailIcon />
                       info@hap.com.eg
                     </a>
-                    <a href="tel:19172" className="flex items-center gap-3 text-base leading-[1.4] text-white/75 transition-colors duration-300 hover:text-white">
+                    <a href="tel:19172" className="flex items-center gap-3 text-base rtl:text-sm leading-[1.4] text-white/75 transition-colors duration-300 hover:text-white">
                       <CallIcon />
                       19172
                     </a>
@@ -293,10 +293,10 @@ export default function Footer() {
                       href="https://www.google.com/maps/search/?api=1&query=Hassan+Allam+Properties+Head+Office%2C+Building+67%2C+Southern+Road+90%2C+New+Cairo%2C+Egypt"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group/map flex items-start gap-3 text-base leading-[1.4]"
+                      className="group/map flex items-start gap-3 text-base rtl:text-sm leading-[1.4]"
                     >
                       <span className="mt-px shrink-0"><LocationIcon /></span>
-                      <span className="flex flex-col gap-0.5">
+                      <span className="flex flex-col gap-0.5 rtl:gap-1.5">
                         <span className="decoration-1 underline-offset-4 group-hover/map:underline">{t("HAP Head Office")}</span>
                         <span className="text-white/75 transition-colors duration-300 group-hover/map:text-white">{t("Building 67 - Southern Road 90 - New Cairo - Egypt")}</span>
                       </span>

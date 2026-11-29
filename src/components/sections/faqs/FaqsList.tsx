@@ -115,7 +115,7 @@ function FaqRow({ item, delay }: { item: FaqItem; delay: number }) {
         aria-expanded={open}
         className="flex w-full items-start justify-between gap-6 py-6 text-start md:items-center md:py-7"
       >
-        <span className="font-serif text-xl font-medium leading-[1.2] tracking-[-0.01em] text-brand-black md:text-[1.75rem]">
+        <span className="font-serif text-xl font-medium leading-[1.2] tracking-[-0.01em] text-brand-black md:text-[1.75rem] rtl:text-lg rtl:leading-[1.6]! rtl:md:text-2xl">
           {t(item.question)}
         </span>
         {/* Container flips to dark when the row is open; icon crossfades

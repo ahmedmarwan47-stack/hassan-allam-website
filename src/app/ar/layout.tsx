@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import HydrationMark from "@/components/HydrationMark";
 import ScrollEffects from "@/components/ScrollEffects";
 import { LocaleProvider } from "@/i18n/LocaleProvider";
+import { withBasePath } from "@/lib/basePath";
 
 // Arabic site: right-to-left, set in Alexandria (headlines and body). Manrope
 // stays loaded for Latin bits such as the "English" switch.
@@ -30,6 +31,11 @@ export const metadata: Metadata = {
 export default function ArabicLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="ar" dir="rtl" className={`${alexandria.variable} ${manrope.variable} antialiased`}>
+      <head>
+        {/* Eirlys Light for the Latin display bits kept in English (e.g. the
+            Story page years), same vendor stylesheet as the English site. */}
+        <link rel="stylesheet" href={withBasePath("/fonts/eirlys/eirlys-light.css")} />
+      </head>
       <body>
         <LocaleProvider locale="ar">
           <HydrationMark />
