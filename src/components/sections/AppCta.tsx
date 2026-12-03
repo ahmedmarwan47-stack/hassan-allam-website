@@ -66,19 +66,19 @@ function KeyBenefits({ desktop = false }: { desktop?: boolean }) {
   // app"): its heading as the title and its paragraph under it.
   const docBlock = desktop && rtl;
   return (
-    <div className="flex w-full flex-col gap-5">
-      <p className="font-sans text-[1.25rem] font-medium uppercase leading-[1.1] text-brand-black rtl:normal-case">
+    <div className={`flex w-full flex-col gap-5 ${docBlock ? "max-xl:gap-3" : ""}`}>
+      <p className={`font-sans text-[1.25rem] font-medium uppercase leading-[1.1] text-brand-black rtl:normal-case ${docBlock ? "max-xl:text-base" : ""}`}>
         {docBlock ? t("Stay connected with HAP Family App.", { _ctx: "app-mobile" }) : t("Key Benefits")}
       </p>
       {docBlock && (
-        <p className="font-sans text-base leading-[1.5] text-brand-black/75">
+        <p className="font-sans text-base leading-[1.5] text-brand-black/75 max-xl:text-sm">
           {t("Manage your property seamlessly, anytime, from your phone.", { _ctx: "app-mobile" })}
         </p>
       )}
       <div className="h-px w-full bg-black/10" />
       {KEY_BENEFITS.map((benefit) => (
-        <div key={benefit} className="flex flex-col gap-5">
-          <p className="font-sans text-[1.25rem] font-medium leading-[1.1] text-brand-black">
+        <div key={benefit} className={`flex flex-col gap-5 ${docBlock ? "max-xl:gap-3" : ""}`}>
+          <p className={`font-sans text-[1.25rem] font-medium leading-[1.1] text-brand-black ${docBlock ? "max-xl:text-base" : ""}`}>
             {t(benefit)}
           </p>
           <div className="h-px w-full bg-black/10" />
@@ -164,10 +164,10 @@ export default function AppCta() {
         {/* Description — left side */}
         <Reveal
           delay={0.1}
-          className="absolute"
-          style={{ left: "4rem", top: "38.73%", width: "27.85%" }}
+          className="absolute top-[38.73%] rtl:max-xl:top-[24%] rtl:max-lg:top-[20%]"
+          style={{ left: "4rem", width: "27.85%" }}
         >
-          <p className="font-serif text-[1.625rem] font-medium capitalize leading-[1.2] rtl:normal-case tracking-[-0.02em] text-brand-black">
+          <p className="font-serif text-[1.625rem] font-medium capitalize leading-[1.2] rtl:normal-case rtl:max-lg:text-xl tracking-[-0.02em] text-brand-black">
             {intro("app-desktop")}
           </p>
         </Reveal>
@@ -181,10 +181,12 @@ export default function AppCta() {
 
         {/* Bottom row — key benefits on the left and "Scan to download" on
             the right, bottom-aligned with each other. The photo isn't
-            mirrored, so on /ar the QR stays on the dark bottom-right corner. */}
+            mirrored, so on /ar the QR stays on the dark bottom-right corner.
+            The Arabic benefits run longer, so on /ar the row sits on the
+            section's bottom edge and grows upward instead of being cut off;
+            below 1280px the description above moves up to make room. */}
         <div
-          className="absolute flex items-end justify-between rtl:flex-row-reverse"
-          style={{ left: "4rem", right: "4rem", top: "79.23%" }}
+          className="absolute inset-x-16 top-[79.23%] flex items-end justify-between rtl:top-auto rtl:bottom-[4%] rtl:flex-row-reverse"
         >
           <Reveal delay={0.15} style={{ width: "30.9vw" }}>
             <KeyBenefits desktop />

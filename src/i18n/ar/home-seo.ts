@@ -30,8 +30,8 @@ const ar: Record<string, string> = {
   // 5. Projects gallery — heading (city tab), tabs and card names
   "Explore our {group} projects@In The City": "استكشف مشروعاتنا في قلب المدن المصرية",
   "In The City@gallery": "مشروعات المدن",
-  "By The Sea@gallery": "المشروعات الساحلية",
-  "Haptown Mostakbal City@gallery": "كمبوند حسن علام تاون المستقبل سيتي",
+  "By The Sea@gallery": "مشروعات ساحلية",
+  "Haptown Mostakbal City@gallery": "كمبوند تاون المستقبل سيتي",
   "KEYS 52@gallery": "مشروع كيز 52",
   "Park Central Mostakbal City@gallery": "كمبوند بارك سنترال المستقبل سيتي",
   "Parkview Katameya@gallery": "كمبوند بارك فيو القطامية",
@@ -70,7 +70,7 @@ const ar: Record<string, string> = {
   "Sqm@home": "متر مربع",
 
   // 10. Media center — heading, the three card titles, button
-  "Stay Updated": "المركز الإعلامي: تابع أحدث الأخبار والفعاليات",
+  "Stay Updated": "تابع أحدث الأخبار والفعاليات",
   "HAP X Partners Park Central Exclusive Orientation Session@home": "جلسة تعريفية حصرية لشركاء مشروع بارك سنترال",
   "Investgate ACE Awards - The second edition@home": "حفل جوائز إنفستجيت للتميز العقاري - النسخة الثانية",
   "Eden Facility Management has been awarded the facility management works for the Embassy of Denmark in Egypt.@home":

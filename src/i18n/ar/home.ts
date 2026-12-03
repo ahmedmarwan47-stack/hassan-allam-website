@@ -16,7 +16,7 @@ const ar: Record<string, string> = {
   Residential: "سكني",
   "Office Spaces": "مساحات مكتبية",
   "Hospitality & Leisure": "الضيافة والترفيه",
-  "Sports & Wellness": "الرياضة والعافية",
+  "Sports & Wellness": "الرياضة والصحة",
   Retail: "تجاري",
   "asset class": "فئات الأصول",
   "Previous asset classes": "فئات الأصول السابقة",
@@ -63,7 +63,7 @@ const ar: Record<string, string> = {
   "Our retail and dining spaces are more than amenities, they’re destinations. Thoughtfully curated with a handpicked mix of premium brands, signature restaurants, fine diners and local favorites, they offer convenience wrapped in experience. Designed to bring life, flavor, and style together, these vibrant hubs elevate everyday living and foster meaningful connections within our communities.":
     "مساحاتنا للتسوق والمطاعم أكثر من مجرد مرافق؛ إنها وجهات. مختارة بعناية بمزيج منتقى من العلامات المميزة والمطاعم الشهيرة والمطاعم الراقية والمفضّلة محليًا، تقدّم السهولة في إطار من التجربة. صُمّمت لتجمع الحياة والمذاق والأناقة معًا، فترتقي بالحياة اليومية وتعزز الروابط داخل مجتمعاتنا.",
   "At Hassan Allam Properties, wellbeing is not an add-on, it’s at the heart of our communities. Through world-class sports clubs, wellness amenities, and expansive green spaces, we create environments designed to enrich body, mind, and soul. Every detail is thoughtfully curated to inspire movement, connection, and a lifestyle rooted in vitality and balance.":
-    "في حسن علام العقارية، العافية ليست إضافة، بل هي في قلب مجتمعاتنا. من خلال أندية رياضية عالمية المستوى ومرافق للعافية ومساحات خضراء واسعة، نصنع بيئات تثري الجسد والعقل والروح. كل تفصيل مختار بعناية ليُلهم الحركة والتواصل وأسلوب حياة قوامه الحيوية والتوازن.",
+    "في حسن علام العقارية، الصحة ليست إضافة، بل هي في قلب مجتمعاتنا. من خلال أندية رياضية عالمية المستوى ومرافق للصحة ومساحات خضراء واسعة، نصنع بيئات تثري الجسد والعقل والروح. كل تفصيل مختار بعناية ليُلهم الحركة والتواصل وأسلوب حياة قوامه الحيوية والتوازن.",
   "Hassan Allam Properties delivers dynamic, professional environments that empower productivity and inspire success. From corporate headquarters to creative campuses and flexible workspaces, our office destinations are designed with accessibility, sustainability, and innovation in mind. We provide the infrastructure businesses need to grow and lead with confidence in today’s fast-paced, ever-evolving economic landscape.":
     "تقدّم حسن علام العقارية بيئات عمل احترافية وديناميكية تعزز الإنتاجية وتُلهم النجاح. من المقرات الرئيسية للشركات إلى المجمعات الإبداعية ومساحات العمل المرنة، صُمّمت وجهاتنا المكتبية مع مراعاة سهولة الوصول والاستدامة والابتكار. نوفّر البنية التي تحتاجها الشركات لتنمو وتقود بثقة في مشهد اقتصادي سريع ومتغيّر.",
   "Our Communities": "مجتمعاتنا",

@@ -79,7 +79,7 @@ const ar: Record<string, string> = {
   "The community offers apartments, duplexes and townhouses designed for families, with schools, retail and leisure within walking distance.@/news/park-central-mostakbal": "يوفر المشروع باقة متنوعة من الشقق السكنية، والدوبلكس، والتاون هاوس المصممة لتناسب احتياجات العائلات، مع توافر المدارس والمتاجر والمرافق الترفيهية على مسافة خطوات من الوحدات.",
   "Park Central brings HAP's community-first approach to Mostakbal City: homes set around open green space, with everyday essentials a short walk away.@/news/park-central-mostakbal": "يجسد بارك سنترال نهج حسن علام المرتكز على تلبية متطلبات المجتمع السكني؛ حيث تلتف المنازل حول مساحات مفتوحة وطبيعة نقية، مع توفير جميع الخدمات اليومية الضرورية على بُعد خطوات معدودة.",
   "The first phase is now open for reservations, with flexible payment plans and delivery scheduled in stages.@/news/park-central-mostakbal": "بدأت الشركة رسمياً استقبال طلبات الحجز للمرحلة الأولى، مع تقديم خطط سداد مرنة ومواعيد تسليم مجدولة على مراحل مدروسة.",
-  "Park Central joins HAP's growing presence in Mostakbal City alongside Haptown and The Valleys.@/news/park-central-mostakbal": "ينضم كمبوند بارك سنترال إلى مجموعة مشروعات حسن علام المتنامية في مدينة المستقبل، بجوار مشروعي حسن علام تاون وذا فاليز.",
+  "Park Central joins HAP's growing presence in Mostakbal City alongside Haptown and The Valleys.@/news/park-central-mostakbal": "ينضم كمبوند بارك سنترال إلى مجموعة مشروعات حسن علام المتنامية في مدينة المستقبل، بجوار مشروعي تاون وذا فاليز.",
   "Download PDF@/news/park-central-mostakbal": "حمّل كتيب بارك سنترال PDF",
 };
 export default ar;

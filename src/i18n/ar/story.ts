@@ -190,7 +190,7 @@ const ar: Record<string, string> = {
   "Handover & Living": "الاستلام والمعيشة",
   "What types of properties does Hassan Allam Properties offer?": "ما أنواع العقارات التي تقدّمها حسن علام العقارية؟",
   "Our portfolio spans residential communities, office spaces, retail, hospitality & leisure and sports & wellness — 30+ developments across 10 governorates. Residential offerings range from apartments and townhouses to standalone villas, both in the city and by the sea.":
-    "تشمل مجموعة مشروعاتنا المجتمعات السكنية والمساحات المكتبية والتجارية والضيافة والترفيه والرياضة والعافية — أكثر من 30 مشروعًا في 10 محافظات. وتتنوع الوحدات السكنية بين الشقق والتاون هاوس والفيلات المستقلة، في المدينة وعلى البحر.",
+    "تشمل مجموعة مشروعاتنا المجتمعات السكنية والمساحات المكتبية والتجارية والضيافة والترفيه والرياضة والصحة — أكثر من 30 مشروعًا في 10 محافظات. وتتنوع الوحدات السكنية بين الشقق والتاون هاوس والفيلات المستقلة، في المدينة وعلى البحر.",
   "Where are HAP projects located?": "أين تقع مشروعات HAP؟",
   "Our communities are split between two collections: In The City — New Cairo, Mostakbal City and West Cairo — and By The Sea, with destinations on the North Coast, El Gouna and the Red Sea. Explore them all on the interactive map on our Projects page.":
     "تنقسم مجتمعاتنا إلى مجموعتين: في المدينة — القاهرة الجديدة ومستقبل سيتي وغرب القاهرة — وعلى البحر، بوجهات في الساحل الشمالي والجونة والبحر الأحمر. اكتشفها جميعًا على الخريطة التفاعلية في صفحة المشروعات.",
