@@ -1,6 +1,6 @@
 1:"$Sreact.fragment"
-2:I[96917,["/hassan-allam-website/_next/static/chunks/04u73vgc-0hqo.js","/hassan-allam-website/_next/static/chunks/2ip-mq77baaxc.js","/hassan-allam-website/_next/static/chunks/05c0x8epueyg3.js","/hassan-allam-website/_next/static/chunks/2gq3_srzy0kiy.js"],"default"]
+2:I[96917,["/hassan-allam-website/_next/static/chunks/2go-av1ggn-q2.js","/hassan-allam-website/_next/static/chunks/1u1tc1ato7c40.js","/hassan-allam-website/_next/static/chunks/0tjg9_mi4tiyn.js","/hassan-allam-website/_next/static/chunks/41g3ostlkl_4b.js"],"default"]
 3:I[97367,["/hassan-allam-website/_next/static/chunks/05-c3ty_6dwfk.js","/hassan-allam-website/_next/static/chunks/14mrh2-p_w84d.js"],"OutletBoundary"]
 4:"$Sreact.suspense"
-0:{"rsc":["$","$1","c",{"children":[["$","$L2",null,{}],[["$","script","script-0",{"src":"/hassan-allam-website/_next/static/chunks/05c0x8epueyg3.js","async":true}],["$","script","script-1",{"src":"/hassan-allam-website/_next/static/chunks/2gq3_srzy0kiy.js","async":true}]],["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"oomaQqVVIuAsrffPHTGyz"}
+0:{"rsc":["$","$1","c",{"children":[["$","$L2",null,{}],[["$","script","script-0",{"src":"/hassan-allam-website/_next/static/chunks/0tjg9_mi4tiyn.js","async":true}],["$","script","script-1",{"src":"/hassan-allam-website/_next/static/chunks/41g3ostlkl_4b.js","async":true}]],["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"yB5EWkkQsYPlqnJ3-3n4o"}
 5:null
