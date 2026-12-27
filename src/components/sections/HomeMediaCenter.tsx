@@ -10,8 +10,7 @@ import { useT } from "@/i18n/LocaleProvider";
 
 /**
  * Homepage media teaser ("Media Center" eyebrow, "Stay Updated") — Figma
- * 17127:2334. The three latest
- * articles in third-width cards (the Figma placeholder headlines are swapped
+ * 17127:2334. The latest articles (up to three, one column each) (the Figma placeholder headlines are swapped
  * for the real NEWS entries, same as the /news page), then "Read all".
  */
 export default function HomeMediaCenter() {
@@ -39,7 +38,7 @@ export default function HomeMediaCenter() {
             <NewsCard key={article.id} article={article} />
           ))}
         </MobileCarousel>
-        <div className="hidden w-full grid-cols-3 gap-x-5 gap-y-10 md:grid">
+        <div className={`hidden w-full gap-x-5 gap-y-10 md:grid ${latest.length < 3 ? "md:grid-cols-2" : "md:grid-cols-3"}`}>
           {latest.map((article) => (
             <NewsCard key={article.id} article={article} compact />
           ))}

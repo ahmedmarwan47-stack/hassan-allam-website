@@ -6,10 +6,15 @@ import ActionButton from "@/components/ActionButton";
 import { withBasePath } from "@/lib/basePath";
 import { useRtl, useT } from "@/i18n/LocaleProvider";
 
-// Where "Scan to download" (desktop QR) and "Download app" (mobile) lead.
-// Placeholder until the store link is ready — regenerate the QR with
+// The HAP app in the stores (as linked on hap.com.eg).
+const APP_STORE_URL = "https://apps.apple.com/us/app/hassan-allam-properties-app/id1511697597";
+const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.moonshot.hap";
+// Where "Scan to download" (desktop QR) leads. Placeholder until there is one
+// link that sends each phone to its store — regenerate the QR with
 // `npm run qr -- "<url>"` when this changes.
 const APP_DOWNLOAD_URL = "https://google.com";
+/** "Download app" on a phone: its own store. */
+const openStore = () => window.open(/android/i.test(navigator.userAgent) ? PLAY_STORE_URL : APP_STORE_URL, "_blank", "noopener");
 
 const KEY_BENEFITS = [
   "Explore Your Community",
@@ -22,7 +27,7 @@ function StoreBadges() {
   return (
     <div className="flex items-center gap-[11px]">
       <a
-        href="https://apps.apple.com/us/app/hassan-allam-properties-app/id1511697597"
+        href={APP_STORE_URL}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={t("Download on the App Store")}
@@ -38,7 +43,7 @@ function StoreBadges() {
         </div>
       </a>
       <a
-        href="https://play.google.com/store/apps/details?id=com.moonshot.hap"
+        href={PLAY_STORE_URL}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={t("Get it on Google Play")}
@@ -127,7 +132,7 @@ export default function AppCta() {
             <p className="font-serif text-[1.375rem] font-medium capitalize leading-[1.2] rtl:normal-case tracking-[-0.02em] text-brand-black">
               {intro("app-mobile")}
             </p>
-            <ActionButton label={t("Download app")} href={APP_DOWNLOAD_URL} variant="solid" look="arrow" className="w-full justify-center" />
+            <ActionButton label={t("Download app")} onClick={openStore} variant="solid" look="arrow" className="w-full justify-center" />
           </Reveal>
           <Reveal delay={0.2}>
             <KeyBenefits />

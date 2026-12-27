@@ -7,7 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { projectHref } from "@/data/projectDetail";
 import GrowReveal from "@/components/GrowReveal";
 import { CATEGORY_INTRO, CATEGORY_LABEL, PROJECTS_INTRO, type Category } from "@/data/mapProjects";
-import { LIVE_PROJECTS } from "@/data/hapLive";
+import { PROJECTS as ALL_PROJECTS } from "@/data/projects";
 import { useT } from "@/i18n/LocaleProvider";
 
 interface ProjectCard {
@@ -44,7 +44,7 @@ function spans(n: number): ProjectCard["span"][] {
 // Every live project (src/data/hapLive.ts, from hap.com.eg), grouped as on
 // the live site, with its real card photo and asset classes.
 const PROJECTS: ProjectCard[] = (["city", "sea"] as const).flatMap((group) => {
-  const list = LIVE_PROJECTS.filter((p) => p.group === group);
+  const list = ALL_PROJECTS.filter((p) => p.group === group);
   const layout = spans(list.length);
   return list.map((p, i) => ({
     id: p.slug,

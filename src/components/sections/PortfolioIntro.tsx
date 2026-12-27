@@ -37,8 +37,7 @@ export default function PortfolioIntro() {
         <div className="mt-16 grid max-w-3xl grid-cols-2 gap-y-10 sm:grid-cols-3">
           {[
             { value: "1936", label: "Founded" },
-            { value: "30+", label: "Active developments" },
-            { value: "10", label: "Governorates" },
+            { value: "25", label: "Developments" },
           ].map((item) => (
             <div key={item.label}>
               <p className="font-serif text-5xl font-light tracking-tight md:text-6xl">

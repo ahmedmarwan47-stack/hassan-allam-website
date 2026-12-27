@@ -12,9 +12,10 @@ import ProjectVideo from "./ProjectVideo";
 import AmenitiesSection from "./AmenitiesSection";
 import ProjectStory from "./ProjectStory";
 import UnitTypesSection from "./UnitTypesSection";
-import { UNIT_TYPES } from "@/data/units";
+import { unitsOf } from "@/data/units";
 import ConstructionTimeline from "./ConstructionTimeline";
 import RequestInterestForm from "./RequestInterestForm";
+import LocationSection from "./LocationSection";
 import { useT } from "@/i18n/LocaleProvider";
 
 /**
@@ -27,7 +28,8 @@ export default function ProjectDetailTemplate({ data }: { data: ProjectDetailDat
   const t = useT();
   const hasAmenities = data.amenities.length > 0;
   const hasStory = data.storyParagraphs.length > 0;
-  const hasHomes = data.hasHomes !== false;
+  const units = unitsOf(data.id);
+  const hasHomes = data.hasHomes !== false && units.length > 0;
   // In-page navigation (same bar as Our Story); Master Plan only when present.
   const sections = [
     { id: "overview", label: "Overview" },
@@ -37,8 +39,9 @@ export default function ProjectDetailTemplate({ data }: { data: ProjectDetailDat
     // Amenities, story and homes only when the project has them.
     ...(hasAmenities ? [{ id: "amenities", label: "Amenities" }] : []),
     ...(hasStory ? [{ id: "the-story", label: "The Story" }] : []),
+    ...(data.location ? [{ id: "location", label: "Location" }] : []),
     ...(hasHomes ? [{ id: "homes", label: "Homes" }] : []),
-    { id: "construction-updates", label: "Construction Updates" },
+    ...(data.construction ? [{ id: "construction-updates", label: "Construction Updates" }] : []),
     { id: "request-interest", label: "Request Interest" },
   ].map((s) => ({ ...s, label: t(s.label, { _ctx: "section-nav" }) }));
 
@@ -68,18 +71,29 @@ export default function ProjectDetailTemplate({ data }: { data: ProjectDetailDat
           paragraphs={data.storyParagraphs}
         />
       )}
+      {data.location && <LocationSection id="location" location={data.location} />}
       {!!data.moreImages?.length && <MoreGallery images={data.moreImages} />}
       {hasHomes && (
         <UnitTypesSection
           id="homes"
           projectId={data.id}
           heading={data.productsHeading}
-          intro={t("From garden apartments to standalone villas — every home is designed around light, privacy and outdoor living.")}
-          units={UNIT_TYPES}
+          units={units}
         />
       )}
-      <ConstructionTimeline data={data.construction} />
-      <RequestInterestForm projectName={data.name.join(" ")} image={data.showcase.full} />
+      {data.construction && <ConstructionTimeline data={data.construction} />}
+      <RequestInterestForm
+        projectName={data.name.join(" ")}
+        image={data.showcase.full}
+        commercial={data.commercial}
+        unitOptions={
+          hasHomes
+            ? [...new Set(units.map((u) => u.category))]
+            : data.commercial
+              ? data.tags.filter((c) => c !== "Residential")
+              : []
+        }
+      />
       <Footer />
       <SectionNav items={sections} />
     </main>

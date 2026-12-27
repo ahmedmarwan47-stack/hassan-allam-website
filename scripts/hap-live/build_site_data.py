@@ -49,8 +49,24 @@ def text(blocks):
     for b in blocks or []:
         t = "".join(c.get("text", "") for c in b.get("children", [])).strip()
         if t:
-            out.append(t)
+            out.append(fixed(t))
     return out
+
+
+# Typos on hap.com.eg that HAP asked us to correct (website fixes, Dec 2026).
+TEXT_FIXES = [
+    ("the place place where clear crystal clear water", "the place where crystal clear water"),
+    ("sinature golf course", "signature golf course"),
+    ("self-sufficed clubhouse", "self-sufficient clubhouse"),
+    ("architecture by Profilzer", "architecture by PROFILERZ"),
+    ("Tracks & Tree as well as fit nest", "Tracks & Trees as well as Fitnest"),
+]
+
+
+def fixed(s):
+    for a, b in TEXT_FIXES:
+        s = s.replace(a, b)
+    return s
 
 
 TYPE = {

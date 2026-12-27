@@ -6,7 +6,7 @@ import CareersList from "@/components/sections/careers/CareersList";
 export const metadata: Metadata = {
   title: "Careers — Hassan Allam Properties",
   description:
-    "Open roles at Hassan Allam Properties across sales, engineering, marketing, finance and customer experience.",
+    "Open positions at Hassan Allam Properties — see every role and apply on our careers portal.",
 };
 
 export default function CareersPage() {

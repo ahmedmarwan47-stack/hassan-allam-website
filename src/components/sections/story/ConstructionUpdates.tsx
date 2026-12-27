@@ -13,67 +13,16 @@ import { useRtl, useT } from "@/i18n/LocaleProvider";
  * the Our Story page (17148:3407). Images cross-fade, captions fade + rise, the
  * timeline fills as you advance; arrows, year labels and a 5s autoplay drive it.
  */
-// 1936–2000: the live site's milestones (hap.com.eg/the-story), titles as
-// published. 2010–2026: generated from the live project content (PLACEHOLDER
-// years and copy, to be confirmed by HAP). Bodies are short supporting copy.
-const STEPS = [
-  {
-    year: "1936",
-    eyebrow: "First Generation",
-    title: "The Birth of Hassan Allam Construction in Egypt",
-    body: "Hassan Allam lays the first stone of a family construction business in Cairo — the start of a legacy that would grow across three generations.",
-    image: "/images/image 386.jpg",
-  },
-  {
-    year: "1961",
-    eyebrow: "First Generation",
-    title: "Nationalization of Hassan Allam Construction",
-    body: "The company is nationalized alongside much of Egypt’s private industry, pausing the family’s work in construction for over a decade.",
-    image: "/images/image 387.jpg",
-  },
-  {
-    year: "1972",
-    eyebrow: "Second Generation",
-    title: "The Re-Birth of Hassan Allam Sons for Construction",
-    body: "Hassan Allam Sons is re-established, rebuilding the business around the same values of quality, integrity and craftsmanship.",
-    image: "/images/image 388.jpg",
-  },
-  {
-    year: "2000",
-    eyebrow: "Third Generation",
-    title: "The Debut of Hassan Allam Properties by Mohamed M. Allam",
-    body: "Mohamed M. Allam launches Hassan Allam Properties, the group’s boutique developer focused on intimate, family-first communities.",
-    image: "/images/image 383.jpg",
-  },
-  {
-    year: "2010",
-    eyebrow: "Third Generation",
-    title: "Gated Communities Across East and West Cairo",
-    body: "SwanLake Katameya, Parkview and Seasons Residence set HAP’s signature of intimate, landscaped gated communities on both sides of the capital.",
-    image: "/images/hap/projects/swanlake-katameya/swanlake-katameya-hero-cover.jpg",
-  },
-  {
-    year: "2015",
-    eyebrow: "Third Generation",
-    title: "A Move Toward the Coast",
-    body: "SwanLake El Gouna and SwanLake North Coast bring HAP’s family-first living to the Red Sea and the Mediterranean, around swimmable crystal lagoons.",
-    image: "/images/hap/projects/swanlake-el-gouna/swanlake-el-gouna-hero-cover.jpg",
-  },
-  {
-    year: "2020",
-    eyebrow: "Third Generation",
-    title: "SwanLake Residences New Cairo",
-    body: "Across 460 acres, twelve gated neighborhoods come together around KODE sports club and am:pm, East Cairo’s retail and commercial promenade.",
-    image: "/images/hap/projects/swanlake-residences-new-cairo/swanlake-residences-new-cairo-hero-cover.jpg",
-  },
-  {
-    year: "2026",
-    eyebrow: "Third Generation",
-    title: "Mostakbal City and the Next Chapter",
-    body: "With HAPTOWN, The Valleys and the launch of Park Central — unveiled to more than 4,000 partners — HAP shapes its next generation of communities in Mostakbal City.",
-    image: "/images/hap/projects/park-central-mostakbal-city/park-central-mostakbal-city-hero-cover.jpg",
-  },
+// The live site's milestones (hap.com.eg/the-story), titles as published —
+// years and titles only, as HAP publishes them (no photos or extra copy
+// until HAP approves some).
+const STEPS: { year: string; eyebrow: string; title: string; body?: string; image?: string }[] = [
+  { year: "1936", eyebrow: "First Generation", title: "The Birth of Hassan Allam Construction in Egypt" },
+  { year: "1961", eyebrow: "First Generation", title: "Nationalization of Hassan Allam Construction" },
+  { year: "1972", eyebrow: "Second Generation", title: "The Re-Birth of Hassan Allam Sons for Construction" },
+  { year: "2000", eyebrow: "Third Generation", title: "The Debut of Hassan Allam Properties by Mohamed M. Allam" },
 ];
+const HAS_IMAGES = STEPS.some((s) => s.image);
 
 const N = STEPS.length;
 const AUTOPLAY_MS = 5000;
@@ -227,7 +176,11 @@ export default function ConstructionUpdates({ id }: { id?: string }) {
           the left and the navbar CTA on the right. */}
       <div className="flex flex-col gap-10">
         {/* Body: year | wipe-reveal image | caption + arrows */}
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-[minmax(0,0.9fr)_minmax(0,2.2fr)_minmax(0,1fr)] md:gap-10 lg:gap-14">
+        <div
+          className={`grid grid-cols-1 gap-5 md:gap-10 lg:gap-14 ${
+            HAS_IMAGES ? "md:grid-cols-[minmax(0,0.9fr)_minmax(0,2.2fr)_minmax(0,1fr)]" : "md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]"
+          }`}
+        >
           {/* Year column — the year as a large display numeral, top-aligned
               with the image, rolling digit by digit. */}
           <div className="flex items-end justify-between gap-4 md:flex-col md:items-start md:justify-start">
@@ -248,6 +201,7 @@ export default function ConstructionUpdates({ id }: { id?: string }) {
             </div>
           </div>
 
+          {HAS_IMAGES && (
           <div
             {...bind}
             className={`relative aspect-[16/10] w-full overflow-hidden rounded-[2px] bg-brand-black ${viewportClass}`}
@@ -265,7 +219,7 @@ export default function ConstructionUpdates({ id }: { id?: string }) {
                   transition={fade}
                 >
                   <Image
-                    src={step.image}
+                    src={step.image!}
                     alt=""
                     fill
                     sizes="(min-width: 768px) 45vw, 100vw"
@@ -280,10 +234,11 @@ export default function ConstructionUpdates({ id }: { id?: string }) {
             {/* Warm the cache for every milestone so wipes never wait. */}
             <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 opacity-0">
               {STEPS.map((s) => (
-                <Image key={s.year} src={s.image} alt="" fill sizes="(min-width: 768px) 45vw, 100vw" quality={90} />
+                <Image key={s.year} src={s.image!} alt="" fill sizes="(min-width: 768px) 45vw, 100vw" quality={90} />
               ))}
             </div>
           </div>
+          )}
 
           {renderTimeline(true)}
 
@@ -314,14 +269,16 @@ export default function ConstructionUpdates({ id }: { id?: string }) {
                       </span>
                     ))}
                   </h3>
-                  <motion.p
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: reduceMotion ? 0 : 0.6, ease: EASE, delay: reduceMotion ? 0 : 0.35 }}
-                    className="font-sans text-base leading-[1.5] text-brand-black/80"
-                  >
-                    {t(step.body)}
-                  </motion.p>
+                  {step.body && (
+                    <motion.p
+                      initial={{ opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: reduceMotion ? 0 : 0.6, ease: EASE, delay: reduceMotion ? 0 : 0.35 }}
+                      className="font-sans text-base leading-[1.5] text-brand-black/80"
+                    >
+                      {t(step.body)}
+                    </motion.p>
+                  )}
                 </motion.div>
               </AnimatePresence>
             </div>

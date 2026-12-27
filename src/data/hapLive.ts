@@ -54,7 +54,7 @@ export const LIVE_PROJECTS: LiveProject[] = [
     "cover": "/images/hap/projects/encore-swanlake-elgouna/encore-swanlake-elgouna-hero-cover.jpg",
     "intro": [
       "Encore - SwanLake El Gouna community celebrates both unity and individuality, crafting a harmonious living experience where natives gather to enjoy heartfelt connections, as well as personal passions. It is simply a floating paradise where water-filled serenity embraces the symphony of El Gouna’s spirited activities, just a stone’s throw away.",
-      "It's the place place where clear crystal clear water shimmers with secrets, calling you to smile harder, enjoy more and worry less."
+      "It's the place where crystal clear water shimmers with secrets, calling you to smile harder, enjoy more and worry less."
     ],
     "overview": [
       "After the success of SwanLake El Gouna, Hassan Allam Properties (HAP) is set to make waves again with Encore – SwanLake El Gouna: a picturesque waterfront lifestyle immersed in shimmering crystal lagoon waters and a pristine sandy beach right at your door. Inspired by Greek design and rooted in creating another timeless community. Encore offers not just exclusive private homes, but a liberating escape for those seeking to unwind where possibilities feel infinite. This radiant destination blends urban convenience with the tranquillity of lagoon-front living, spanning 15,000 sqm of crystal waters."
@@ -174,7 +174,7 @@ export const LIVE_PROJECTS: LiveProject[] = [
       "text": [
         "Within HAPTOWN, a thoughtfully curated collection of neighborhoods comes together to offer a balanced, people-centric way of living. Seasons stands as the flagship enclave, defined by refined villas, expansive landscapes, and a strong sense of privacy, creating a serene family environment inspired by harmony and connection, yet seamlessly linked to HAPTOWN’s vibrant mixed-use core.",
         "Complementing this calm elegance, Parkview brings contemporary suburban living to life through low-rise, multi-family homes surrounded by verdant courtyards, open parks, and pedestrian-friendly trails—designed for modern families who value everyday convenience, natural light, and a grounded sense of community.",
-        "Adding a dynamic new layer to HAPTOWN’s evolution, Park 226 redefines apartment living with a wellness-driven approach, spanning 32.5 feddans of layered elevations, pocket parks, and tranquil lakes, with colorful architecture by Profilzer and direct access to the Sports Club and commercial zone. Together, these neighborhoods form a cohesive urban fabric where greenery, design, and lifestyle experiences align to offer a living environment that feels both vibrant and effortlessly balanced."
+        "Adding a dynamic new layer to HAPTOWN’s evolution, Park 226 redefines apartment living with a wellness-driven approach, spanning 32.5 feddans of layered elevations, pocket parks, and tranquil lakes, with colorful architecture by PROFILERZ and direct access to the Sports Club and commercial zone. Together, these neighborhoods form a cohesive urban fabric where greenery, design, and lifestyle experiences align to offer a living environment that feels both vibrant and effortlessly balanced."
       ]
     },
     "brochure": {
@@ -281,7 +281,7 @@ export const LIVE_PROJECTS: LiveProject[] = [
     "cover": "/images/hap/projects/little-venice-ain-sokhna/little-venice-ain-sokhna-hero-cover.jpg",
     "intro": [
       "Just an hour from Cairo, Little Venice Golf Resort offers a vibrant coastal lifestyle along Ain El Sokhna’s stunning shoreline. Spanning 225 acres of landscaped gardens, tranquil water features, and sweeping sea views, this seaside destination is home to 700 exclusive residences.",
-      "With a 27-hole championship sinature golf course by Sanford Designs and year-round sunshine, Little Venice is where refined leisure meets effortless living, all masterfully developed by Magnum Enterprise for elevated escapes by the Red Sea."
+      "With a 27-hole championship signature golf course by Sanford Designs and year-round sunshine, Little Venice is where refined leisure meets effortless living, all masterfully developed by Magnum Enterprise for elevated escapes by the Red Sea."
     ],
     "overview": [
       "Overlooking the Red Sea’s crystal horizon, Little Venice Golf Resort brings together elegant living and resort-style leisure. Designed by Magnum Enterprise, the development offers villas and chalets surrounded by lush gardens and soothing water features. From  a boutique hotel to Sokhna’s signature 27-hole- golf course, every detail is curated to create an unmatched escape for families, couples, and golf enthusiasts alike."
@@ -420,7 +420,7 @@ export const LIVE_PROJECTS: LiveProject[] = [
       "With refined simplicity, lush surroundings, and family-focused amenities, Park View offers homeowners a seamless, connected lifestyle, just minutes from the American University in Cairo and steps away from El Rehab City."
     ],
     "overview": [
-      "Blending raw textures with contemporary form, Park View Katameya introduces a smart, stylish way of living. Designed with comfort and function in mind. Surrounded by greenery and water features as well as self-sufficed clubhouse with premium offerings, from Cake cafe to  Moca co-working space, STAMINA gym and IM Swim Academy and kids play area, the development is a sanctuary for modern families, with effortless access to the capital’s key destinations."
+      "Blending raw textures with contemporary form, Park View Katameya introduces a smart, stylish way of living. Designed with comfort and function in mind. Surrounded by greenery and water features as well as self-sufficient clubhouse with premium offerings, from Cake cafe to  Moca co-working space, STAMINA gym and IM Swim Academy and kids play area, the development is a sanctuary for modern families, with effortless access to the capital’s key destinations."
     ],
     "galleries": [
       [
@@ -1139,7 +1139,7 @@ export const LIVE_PROJECTS: LiveProject[] = [
     "diptych": {
       "title": "A Low-rise Boutique Community Full of Life",
       "text": [
-        "The Valleys is designed for discovery inviting the outdoor living inside — with tranquil walking trails, layered topography, and elevated homes that overlook green expanses and water features. The lifestyle flows outdoors through inspired experiences and activity nodes like ThrillVille, Grills & Branches, Paw Land pet-friendly neighborhood, and Tracks & Tree as well as fit nest for sports enthusiasts. Whether enjoying quiet moments or active play, residents connect through shared green spaces that bring nature, movement, and community into perfect rhythm."
+        "The Valleys is designed for discovery inviting the outdoor living inside — with tranquil walking trails, layered topography, and elevated homes that overlook green expanses and water features. The lifestyle flows outdoors through inspired experiences and activity nodes like ThrillVille, Grills & Branches, Paw Land pet-friendly neighborhood, and Tracks & Trees as well as Fitnest for sports enthusiasts. Whether enjoying quiet moments or active play, residents connect through shared green spaces that bring nature, movement, and community into perfect rhythm."
       ]
     },
     "brochure": {

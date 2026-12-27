@@ -36,7 +36,8 @@ export default function NewsGrid() {
           Careers); scrolls sideways on mobile so every option fits. */}
       <Reveal delay={0.08} className="mt-8 md:mt-10">
         <div className="flex gap-3 overflow-x-auto pb-1 md:flex-wrap md:justify-center md:gap-4 md:pb-0 [-ms-overflow-style:none] [scrollbar-width:none]">
-          {(["All", ...NEWS_CATEGORIES] as Filter[]).map((f) => (
+          {/* Only the categories that have articles. */}
+          {(["All", ...NEWS_CATEGORIES.filter((c) => NEWS.some((a) => a.category === c))] as Filter[]).map((f) => (
             <FilterButton
               key={f}
               label={t(f === "All" ? "All" : LABELS[f])}

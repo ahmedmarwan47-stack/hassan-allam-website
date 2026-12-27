@@ -11,12 +11,13 @@ import seoMain from "./seo-main";
 import seoProjectsA from "./seo-projects-a";
 import seoProjectsB from "./seo-projects-b";
 import seoNews from "./seo-news";
-import seoUnits from "./seo-units";
+import clientFixes from "./client-fixes";
+import unitsSheet from "./units-sheet";
 
 // My drafts (names inside sentences get Arabic script below)…
-const merged: Record<string, string> = { ...dataLive, ...dataContent, ...home, ...project, ...story, ...shell, ...names };
+const merged: Record<string, string> = { ...unitsSheet, ...clientFixes, ...dataLive, ...dataContent, ...home, ...project, ...story, ...shell, ...names };
 // …and the client's SEO copy, used word for word (never rewritten).
-const fromDocument: Record<string, string> = { ...homeSeo, ...seoMain, ...seoProjectsA, ...seoProjectsB, ...seoNews, ...seoUnits };
+const fromDocument: Record<string, string> = { ...homeSeo, ...seoMain, ...seoProjectsA, ...seoProjectsB, ...seoNews };
 
 // Project and brand names also appear in Latin inside translated sentences
 // ("في قلب SwanLake Residences …") — write them in Arabic script there too.

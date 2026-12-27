@@ -5,7 +5,7 @@ import Link from "@/components/LocaleLink";
 import { useCallback, useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { projectHref } from "@/data/projectDetail";
-import { LIVE_PROJECTS } from "@/data/hapLive";
+import { PROJECTS } from "@/data/projects";
 import { useCarouselDrag } from "@/components/CarouselDrag";
 import { Reveal } from "@/components/Reveal";
 import GrowReveal from "@/components/GrowReveal";
@@ -25,12 +25,12 @@ type GalleryProject = { id: string; name: string; src: string };
 // The two tabs drive the content: the live projects of each group
 // (src/data/hapLive.ts), with their real hero photos.
 const GROUPS: Record<(typeof FILTERS)[number], GalleryProject[]> = {
-  "In The City": LIVE_PROJECTS.filter((p) => p.group === "city").map((p) => ({
+  "In The City": PROJECTS.filter((p) => p.group === "city").map((p) => ({
     id: p.slug,
     name: p.name,
     src: p.cover ?? p.thumbnail ?? "/images/image 385.jpg",
   })),
-  "By The Sea": LIVE_PROJECTS.filter((p) => p.group === "sea").map((p) => ({
+  "By The Sea": PROJECTS.filter((p) => p.group === "sea").map((p) => ({
     id: p.slug,
     name: p.name,
     src: p.cover ?? p.thumbnail ?? "/images/image 385.jpg",

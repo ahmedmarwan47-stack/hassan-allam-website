@@ -1,6 +1,5 @@
 "use client";
 
-import { withBasePath } from "@/lib/basePath";
 import Image from "@/components/ProgressiveImage";
 import { useEffect, useState } from "react";
 import type { MasterPlanItem } from "@/data/projectDetail";
@@ -19,7 +18,8 @@ const CYCLE_MS = 2600;
  * hovering a pin or its list row highlights both and shows the pin's name
  * label. Touch screens have no hover, so there the labels take turns on
  * their own, in a loop. Clicking a pin or row opens the neighborhood's side
- * drawer (image + short description).
+ * drawer (image + its opening paragraph). Plots with no page on hap.com.eg
+ * (the parcels) are a pin and a row only, as on the live site.
  */
 export default function MasterPlan({
   id,
@@ -42,11 +42,16 @@ export default function MasterPlan({
   const t = useT();
   const pins = items.filter((it) => it.left !== undefined && it.top !== undefined);
   const [hovered, setActive] = useState<number | null>(null);
-  const [open, setOpen] = useState<number | null>(null); // index into items
+  // The drawer steps through the neighborhoods that have one.
+  const drawerItems = items.filter((it) => it.interactive);
+  const [open, setOpen] = useState<number | null>(null); // index into drawerItems
   // While the drawer is open its neighborhood's pin stays highlighted, and
   // follows the drawer's prev/next.
-  const active = open !== null ? items[open].number : hovered;
-  const openNumber = (n: number) => setOpen(items.findIndex((it) => it.number === n));
+  const active = open !== null ? drawerItems[open].number : hovered;
+  const openNumber = (n: number) => {
+    const i = drawerItems.findIndex((it) => it.number === n);
+    if (i >= 0) setOpen(i);
+  };
 
   // Phones/tablets (the stacked layout) and touch screens: step through the
   // pins' labels in a loop, since there's no hover. Paused while the drawer
@@ -80,11 +85,12 @@ export default function MasterPlan({
   // Neighborhood names elsewhere on the page (the intro) open their drawer.
   useEffect(() => {
     const onOpen = (e: Event) => {
-      const i = items.findIndex((it) => it.name === (e as CustomEvent<string>).detail);
+      const i = drawerItems.findIndex((it) => it.name === (e as CustomEvent<string>).detail);
       if (i >= 0) setOpen(i);
     };
     window.addEventListener(OPEN_NEIGHBORHOOD, onOpen);
     return () => window.removeEventListener(OPEN_NEIGHBORHOOD, onOpen);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- drawerItems follow items
   }, [items]);
 
   return (
@@ -104,10 +110,11 @@ export default function MasterPlan({
                 <Reveal delay={i * 0.04} y={16}>
                   <button
                     type="button"
-                    onClick={() => setOpen(i)}
+                    disabled={!item.interactive}
+                    onClick={() => openNumber(item.number)}
                     onMouseEnter={() => setActive(item.number)}
                     onMouseLeave={() => setActive(null)}
-                    className={`group flex w-full items-center justify-between border-b border-brand-black/10 px-2 py-3 text-start transition-colors duration-300 ${
+                    className={`group flex w-full items-center justify-between border-b border-brand-black/10 px-2 py-3 text-start transition-colors duration-300 disabled:cursor-default ${
                       isActive ? "bg-warm-100" : "hover:bg-warm-50"
                     }`}
                   >
@@ -121,7 +128,7 @@ export default function MasterPlan({
                       viewBox="0 0 24 24"
                       fill="none"
                       aria-hidden
-                      className={`shrink-0 text-brand-black transition-transform duration-300 rtl:-scale-x-100 ${
+                      className={`shrink-0 text-brand-black transition-transform duration-300 rtl:-scale-x-100 ${item.interactive ? "" : "invisible"} ${
                         isActive ? "translate-x-1 rtl:-translate-x-1" : "group-hover:translate-x-1 rtl:group-hover:-translate-x-1"
                       }`}
                     >
@@ -173,7 +180,7 @@ export default function MasterPlan({
                 onClick={() => openNumber(pin.number)}
                 onMouseEnter={() => setActive(pin.number)}
                 onMouseLeave={() => setActive(null)}
-                aria-label={t("{name} — view details", { name: t(item.name) })}
+                aria-label={item.interactive ? t("{name} — view details", { name: t(item.name) }) : t(item.name)}
                 // Anchored at the stem's foot: the ground dot sits on the spot.
                 className="group absolute flex -translate-x-1/2 -translate-y-full flex-col items-center"
                 style={{ left: `${pin.left}%`, top: `${pin.top}%`, zIndex: isActive ? 20 : 10 }}
@@ -215,16 +222,13 @@ export default function MasterPlan({
       </div>
 
       <NeighborhoodDrawer
-        items={items}
+        items={drawerItems}
         index={open}
         onClose={() => setOpen(null)}
         onIndex={setOpen}
         discoverHref={(number) => neighborhoodHref(projectId, number)}
-        // Each neighborhood's brochure: /public/brochures/<project>--<neighborhood>.pdf
-        // (files to be added when the client supplies them).
-        brochureHref={(number) =>
-          withBasePath(`/brochures/${projectId}--${neighborhoodHref(projectId, number)?.split("/").pop() ?? number}.pdf`)
-        }
+        // The neighborhood's own brochure (live CDN), only when it has one.
+        brochureHref={(number) => drawerItems.find((it) => it.number === number)?.brochureUrl}
       />
     </section>
   );

@@ -1,6 +1,8 @@
 "use client";
 
+import { useId, useState } from "react";
 import ActionButton from "@/components/ActionButton";
+import type { Brochure } from "@/data/brochures";
 import { useT } from "@/i18n/LocaleProvider";
 
 /**
@@ -26,25 +28,38 @@ export function NeighborhoodLink({ name }: { name: string }) {
   );
 }
 
-/** No brochure file yet: request it through the interest form instead. */
-/** Opens the project's brochure (the live hap.com.eg file) when there is
- *  one; otherwise asks for it through the interest form. */
-export function BrochureButton({ label, url }: { label: string; url?: string }) {
+/** The brochure download (render only where there is one). One file opens
+ *  straight away; several (Park Central, SwanLake West, The Iris) open a
+ *  short list under the button to pick from, each with its file size. */
+export function BrochureButton({ label, brochures }: { label: string; brochures: Brochure[] }) {
   const t = useT();
+  const [open, setOpen] = useState(false);
+  const listId = useId();
+  if (brochures.length === 1)
+    return <ActionButton label={t(label)} look="download" onClick={() => window.open(brochures[0].url, "_blank", "noopener")} />;
   return (
-    <ActionButton
-      label={t(label)}
-      look="download"
-      onClick={() => {
-        if (url) {
-          window.open(url, "_blank", "noopener");
-          return;
-        }
-        window.dispatchEvent(
-          new CustomEvent(PREFILL_INTEREST, { detail: t("Please send me the project brochure.") }),
-        );
-        document.getElementById("request-interest")?.scrollIntoView({ behavior: "smooth" });
-      }}
-    />
+    <div className="flex w-full flex-col items-start gap-4">
+      <ActionButton label={t(label)} look="download" expanded={open} onClick={() => setOpen((o) => !o)} />
+      {open && (
+        <ul id={listId} className="w-full max-w-[520px] border-b border-brand-black/10">
+          {brochures.map((b) => (
+            <li key={b.url} className="border-t border-brand-black/10">
+              <a
+                href={b.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group/b flex items-center gap-3 px-2 py-3.5 font-sans text-base text-brand-black/80 transition-colors duration-300 hover:text-brand-black"
+              >
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden className="shrink-0 transition-transform duration-300 group-hover/b:translate-y-0.5">
+                  <path d="M7 1v8m0 0L3.5 5.5M7 9l3.5-3.5M2 12.5h10" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                <span className="font-medium decoration-1 underline-offset-4 group-hover/b:underline">{t(b.label)}</span>
+                {b.size && <span className="ms-auto text-sm tabular-nums text-brand-black/50">{t("{n} MB", { n: b.size })}</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
   );
 }

@@ -2,7 +2,7 @@
 
 import Link from "@/components/LocaleLink";
 import RollText from "@/components/RollText";
-import { LIVE_PROJECTS } from "@/data/hapLive";
+import { PROJECTS } from "@/data/projects";
 import { projectHref } from "@/data/projectDetail";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -21,7 +21,7 @@ const NAV_LINKS: { label: string; href: string }[] = [
 // Every live project (src/data/hapLive.ts), each linking to its own page.
 type FooterProject = { name: string; id: string };
 const byGroup = (group: "city" | "sea"): FooterProject[] =>
-  LIVE_PROJECTS.filter((p) => p.group === group).map((p) => ({ name: p.name, id: p.slug }));
+  PROJECTS.filter((p) => p.group === group).map((p) => ({ name: p.name, id: p.slug }));
 const IN_THE_CITY = byGroup("city");
 const BY_THE_SEA = byGroup("sea");
 

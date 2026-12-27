@@ -3,21 +3,43 @@ import GrowReveal from "@/components/GrowReveal";
 import ImageShowcase from "./ImageShowcase";
 import GrowImagePair from "./GrowImagePair";
 
+/** Splits a gallery into blocks of 3 (showcase), 2 (pair) and 1 (full
+ *  width): 4 → 2 + 2, 5 → 3 + 2, so no photo is ever left out. */
+function chunks(images: string[]): string[][] {
+  const out: string[][] = [];
+  let rest = images;
+  while (rest.length) {
+    const n = rest.length >= 3 && rest.length !== 4 ? 3 : Math.min(2, rest.length);
+    out.push(rest.slice(0, n));
+    rest = rest.slice(n);
+  }
+  return out;
+}
+
 /**
- * The live gallery's remaining photos, after the story: three use the same
- * showcase as the first gallery block, two a pair, one a full-width photo.
+ * A run of photos (the live gallery's remaining photos, or a neighborhood
+ * page's gallery block): three use the showcase, two a pair, one a
+ * full-width photo.
  */
-export default function MoreGallery({ images }: { images: string[] }) {
-  if (images.length >= 3) return <ImageShowcase full={images[0]} half={images[1]} wide={images[2]} />;
+export default function MoreGallery({ id, images }: { id?: string; images: string[] }) {
+  const blocks = chunks(images);
   return (
-    <section data-nav-theme="light" className="bg-brand-white px-6 py-16 md:px-16">
-      {images.length === 2 ? (
-        <GrowImagePair narrow={images[0]} wide={images[1]} />
-      ) : (
-        <GrowReveal axis="width" className="relative aspect-[4/5] w-full overflow-hidden rounded-[2px] md:aspect-[1312/820]">
-          <Image src={images[0]} alt="" fill sizes="100vw" quality={90} className="object-cover" />
-        </GrowReveal>
+    <div id={id}>
+      {blocks.map((b) =>
+        b.length === 3 ? (
+          <ImageShowcase key={b[0]} full={b[0]} half={b[1]} wide={b[2]} />
+        ) : (
+          <section key={b[0]} data-nav-theme="light" className="bg-brand-white px-6 py-16 md:px-16">
+            {b.length === 2 ? (
+              <GrowImagePair narrow={b[0]} wide={b[1]} />
+            ) : (
+              <GrowReveal axis="width" className="relative aspect-[4/5] w-full overflow-hidden rounded-[2px] md:aspect-[1312/820]">
+                <Image src={b[0]} alt="" fill sizes="100vw" quality={90} className="object-cover" />
+              </GrowReveal>
+            )}
+          </section>
+        ),
       )}
-    </section>
+    </div>
   );
 }

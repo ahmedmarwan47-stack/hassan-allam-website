@@ -9,15 +9,16 @@ import ActionButton from "@/components/ActionButton";
 import MobileCarousel from "@/components/MobileCarousel";
 import SectionEyebrow from "@/components/SectionEyebrow";
 import { SelectField } from "@/components/FormField";
-import { unitHref, type UnitType } from "@/data/units";
+import { range, unitHref, type UnitType } from "@/data/units";
 import { PREFILL_UNIT } from "./ProjectActions";
 import { useT } from "@/i18n/LocaleProvider";
 
 const ALL = "all";
 
 /**
- * Unit types — the homes on offer as image cards (type, name, bedrooms and
- * bathrooms, total area), each opening its own unit page; "Inquire now"
+ * Unit types — the homes on offer as image cards (type, name, the bedroom,
+ * bathroom and area ranges from HAP's workbook), each opening its own unit
+ * page; "Inquire now"
  * ticks the unit's type in the interest form and glides to it. Type and
  * Bedrooms filters above (only shown when there's a choice to make).
  * Phones get the cards as the shared swipe carousel.
@@ -42,12 +43,15 @@ export default function UnitTypesSection({
   const [type, setType] = useState(ALL);
   const [beds, setBeds] = useState(ALL);
   const types = [...new Set(units.map((u) => u.category))];
-  const bedCounts = [...new Set(units.map((u) => u.bedrooms))].sort((a, b) => a - b);
+  // Every bedroom count on offer; a type matches when its range covers it.
+  const bedCounts = [...new Set(units.flatMap((u) => Array.from({ length: u.bedrooms[1] - u.bedrooms[0] + 1 }, (_, i) => u.bedrooms[0] + i)))].sort(
+    (a, b) => a - b,
+  );
   const visible = units.filter(
-    (u) => (type === ALL || u.category === type) && (beds === ALL || String(u.bedrooms) === beds),
+    (u) => (type === ALL || u.category === type) && (beds === ALL || (u.bedrooms[0] <= +beds && +beds <= u.bedrooms[1])),
   );
 
-  const cards = visible.map((unit) => <UnitCard key={unit.slug} unit={unit} href={unitHref(projectId, unit.slug) + (from ? `?from=${from}` : "")} />);
+  const cards = visible.map((unit) => <UnitCard key={unit.slug} unit={unit} showWhere={!from} href={unitHref(projectId, unit.slug) + (from ? `?from=${from}` : "")} />);
 
   return (
     <section
@@ -101,7 +105,7 @@ export default function UnitTypesSection({
 
 /** A unit as a compact white card: photo, type, name, one specs line, then
  *  "Request interest" (primary) and a "Discover more" link. */
-function UnitCard({ unit, href }: { unit: UnitType; href: string }) {
+function UnitCard({ unit, href, showWhere }: { unit: UnitType; href: string; showWhere: boolean }) {
   const t = useT();
   const inquire = () => {
     window.dispatchEvent(
@@ -125,8 +129,9 @@ function UnitCard({ unit, href }: { unit: UnitType; href: string }) {
         </GrowReveal>
       </Link>
       <div className="flex flex-1 flex-col gap-1.5 p-4 md:p-5">
+        {/* Where it is (when the project has several neighborhoods) and its type. */}
         <span className="font-sans text-[11px] font-medium uppercase tracking-[0.12em] text-brand-black/50">
-          {t(unit.category)}
+          {showWhere && unit.neighborhoodName ? `${t(unit.neighborhoodName)} · ${t(unit.category)}` : t(unit.category)}
         </span>
         <Link href={href}>
           <h3 className="font-serif text-[1.5rem] font-light uppercase leading-none tracking-[-0.02em] md:text-[1.625rem]">
@@ -134,7 +139,7 @@ function UnitCard({ unit, href }: { unit: UnitType; href: string }) {
           </h3>
         </Link>
         <p className="mt-1 font-sans text-sm text-brand-black/65">
-          {t("{beds} Bedrooms · {baths} Bathrooms · {area} m²", { beds: unit.bedrooms, baths: unit.bathrooms, area: unit.area })}
+          {t("{beds} Bedrooms · {baths} Bathrooms · {area} m²", { beds: range(unit.bedrooms), baths: range(unit.bathrooms), area: range(unit.area) })}
         </p>
         <div className="mt-auto flex items-center gap-2 pt-4 md:gap-5">
           <ActionButton label="Request interest" onClick={inquire} variant="solid" size="sm" className="shrink-0" />

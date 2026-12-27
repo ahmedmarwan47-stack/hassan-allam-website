@@ -60,11 +60,11 @@ export default function NewsDetailHero({
         </div>
       </Reveal>
 
-      {/* 2-column intro on the right-hand column, at the bottom of the hero.
-          Extra breathing room on mobile between the headline and this block. */}
+      {/* 2-column intro on the right-hand column, at the bottom of the hero —
+          always at least this far below the headline, however long it runs. */}
       <Reveal
         delay={0.1}
-        className="relative z-10 mt-28 flex flex-col items-start gap-8 md:mt-0 md:flex-row md:items-start md:justify-end"
+        className="relative z-10 mt-28 flex flex-col items-start gap-8 md:mt-16 md:flex-row md:items-start md:justify-end"
       >
         <div className="grid gap-8 font-sans text-base leading-[1.4] text-brand-white md:w-[66.16%] md:grid-cols-2 md:gap-16">
           <p>{t(detail.intro[0])}</p>

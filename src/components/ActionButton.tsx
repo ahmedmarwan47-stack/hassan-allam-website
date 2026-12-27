@@ -39,6 +39,7 @@ export default function ActionButton({
   size = "md",
   look = "arrow",
   className = "",
+  expanded,
 }: {
   label: string;
   tone?: "dark" | "light";
@@ -49,6 +50,8 @@ export default function ActionButton({
   onClick?: () => void;
   type?: "button" | "submit";
   className?: string;
+  /** For a button that shows/hides something (aria-expanded). */
+  expanded?: boolean;
 }) {
   const t = useT();
   const dark = tone === "dark";
@@ -140,6 +143,13 @@ export default function ActionButton({
   );
 
   if (href) {
+    // Other sites (the careers portal) open in a new tab.
+    if (/^https?:/.test(href))
+      return (
+        <a href={href} target="_blank" rel="noopener noreferrer" className={classes}>
+          {inner}
+        </a>
+      );
     return href.startsWith("#") ? (
       <a href={href} className={classes}>
         {inner}
@@ -151,7 +161,7 @@ export default function ActionButton({
     );
   }
   return (
-    <button type={type} onClick={onClick} className={classes}>
+    <button type={type} onClick={onClick} className={classes} aria-expanded={expanded}>
       {inner}
     </button>
   );

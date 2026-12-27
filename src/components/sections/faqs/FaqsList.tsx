@@ -15,7 +15,7 @@ const FAQS: FaqItem[] = [
     category: "General",
     question: "What types of properties does Hassan Allam Properties offer?",
     answer:
-      "Our portfolio spans residential communities, office spaces, retail, hospitality & leisure and sports & wellness — 30+ developments across 10 governorates. Residential offerings range from apartments and townhouses to standalone villas, both in the city and by the sea.",
+      "Our portfolio spans residential communities, office spaces, retail, hospitality & leisure and sports & wellness — 25 developments. Residential offerings range from apartments and townhouses to standalone villas, both in the city and by the sea.",
   },
   {
     category: "General",

@@ -86,9 +86,12 @@ export default function ProjectIntro({ id, data }: { id?: string; data: ProjectD
               </p>
             </Reveal>
           )}
-          <Reveal delay={0.2} className="flex flex-wrap gap-3">
-            <BrochureButton label={data.brochureLabel} url={data.brochureUrl} />
-          </Reveal>
+          {/* Only when the project has a brochure file. */}
+          {data.brochures.length > 0 && (
+            <Reveal delay={0.2} className="flex flex-wrap gap-3">
+              <BrochureButton label={data.brochureLabel} brochures={data.brochures} />
+            </Reveal>
+          )}
         </div>
       </div>
     </section>

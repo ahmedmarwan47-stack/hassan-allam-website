@@ -6,7 +6,7 @@ import ParallaxImage from "@/components/ParallaxImage";
 import { Reveal } from "@/components/Reveal";
 import ActionButton from "@/components/ActionButton";
 import { MultiSelectField, TextField, TextareaField, type SelectOption, PhoneField } from "@/components/FormField";
-import { FeatureIcon } from "./icons";
+import { FeatureIcon, type FeatureIconName } from "./icons";
 import { PREFILL_INTEREST, PREFILL_UNIT } from "./ProjectActions";
 import { useT } from "@/i18n/LocaleProvider";
 
@@ -16,15 +16,21 @@ import { useT } from "@/i18n/LocaleProvider";
  * (parallax) under a dark wash; the pitch sits on the left and a white form
  * card on the right. No backend yet: a valid submit shows a thank-you state.
  */
-// Home types, each with its line icon (same set as "Homes to Choose From").
-const UNIT_TYPES: SelectOption[] = [
-  { value: "Apartment", label: "Apartment", icon: <FeatureIcon name="apartment" /> },
-  { value: "Duplex", label: "Duplex", icon: <FeatureIcon name="duplex" /> },
-  { value: "Penthouse", label: "Penthouse", icon: <FeatureIcon name="penthouse" /> },
-  { value: "Townhouse", label: "Townhouse", icon: <FeatureIcon name="townhouse" /> },
-  { value: "Twin House", label: "Twin House", icon: <FeatureIcon name="twinhouse" /> },
-  { value: "Villa", label: "Villa", icon: <FeatureIcon name="villa" /> },
-];
+// "Interested in" options, each with its line icon: the home types (as on
+// the unit cards) and, for commercial projects, the asset classes.
+const OPTION_ICON: Record<string, FeatureIconName> = {
+  Apartment: "apartment",
+  Duplex: "duplex",
+  Penthouse: "penthouse",
+  Townhouse: "townhouse",
+  "Twin House": "twinhouse",
+  Villa: "villa",
+  "Office Space": "office",
+  Retail: "retail",
+  Dining: "dining",
+  "Hospitality & Leisure": "hospitality",
+  "Sports & Wellness": "fitness",
+};
 const CONTACT_BY = ["Phone", "WhatsApp", "Email"] as const;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -34,13 +40,25 @@ export default function RequestInterestForm({
   projectName,
   image,
   units = [],
+  unitOptions = [],
+  commercial = false,
 }: {
   projectName: string;
   image: string;
   /** Unit types ticked to start with (e.g. the unit page's own type). */
   units?: string[];
+  /** What the visitor can tick under "Interested in" — the page's own unit
+   *  types (or a commercial project's asset classes); none hides the field. */
+  unitOptions?: string[];
+  /** Offices and shops, not homes: the heading doesn't say "home". */
+  commercial?: boolean;
 }) {
   const t = useT();
+  const options: SelectOption[] = unitOptions.map((o) => ({
+    value: o,
+    label: t(o, { _noPage: 1 }),
+    icon: <FeatureIcon name={OPTION_ICON[o] ?? "leisure"} />,
+  }));
   const [values, setValues] = useState({
     firstName: "",
     lastName: "",
@@ -112,7 +130,9 @@ export default function RequestInterestForm({
             {t("Request Interest")}
           </p>
           <h2 className="font-serif font-light uppercase leading-[1.02] tracking-[-0.02em] [font-size:clamp(2.25rem,4.4vw,4.75rem)]">
-            {t("Find your home at {name}", { name: t(projectName) })}
+            {commercial
+              ? t("Find your space at {name}", { name: t(projectName) })
+              : t("Find your home at {name}", { name: t(projectName) })}
           </h2>
           <p className="max-w-[460px] font-sans text-lg leading-[1.5] text-white/85">
             {t(
@@ -166,13 +186,15 @@ export default function RequestInterestForm({
                     <TextField size="md" wrapperClassName="col-span-2 sm:col-span-1" label={t("Email")} type="email" value={values.email} onChange={set("email")} status={errors.email ? "error" : "idle"} message={errors.email} autoComplete="email" />
                   </div>
 
-                  <MultiSelectField
-                    size="md"
-                    label={t("Interested in")}
-                    value={values.units}
-                    onValueChange={(v) => setValues((s) => ({ ...s, units: v }))}
-                    options={UNIT_TYPES.map((o) => ({ ...o, label: t(o.label, { _noPage: 1 }) }))}
-                  />
+                  {options.length > 0 && (
+                    <MultiSelectField
+                      size="md"
+                      label={t("Interested in")}
+                      value={values.units}
+                      onValueChange={(v) => setValues((s) => ({ ...s, units: v }))}
+                      options={options}
+                    />
+                  )}
 
                   <fieldset className="flex flex-col gap-2 md:gap-3">
                     <legend className="mb-2 font-sans text-sm text-brand-black/60 md:mb-3">{t("Preferred contact")}</legend>

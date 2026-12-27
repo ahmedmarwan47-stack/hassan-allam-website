@@ -1,61 +1,51 @@
 "use client";
 
+import { useState } from "react";
 import Footer from "@/components/Footer";
 import ParallaxImage from "@/components/ParallaxImage";
 import { Reveal } from "@/components/Reveal";
 import { RequestInterest } from "@/components/ActionButton";
 import RequestInterestForm from "@/components/sections/project-detail/RequestInterestForm";
+import ImageShowcase from "@/components/sections/project-detail/ImageShowcase";
+import SectionEyebrow from "@/components/SectionEyebrow";
 import UnitBackLink from "./UnitBackLink";
 import { NEIGHBORHOODS } from "@/data/neighborhoods";
 import { projectHref, type ProjectDetailData } from "@/data/projectDetail";
-import { UNIT_CATEGORY_ICON, type UnitType } from "@/data/units";
-import type { FeatureIconName } from "@/components/sections/project-detail/icons";
-import ImageShowcase from "@/components/sections/project-detail/ImageShowcase";
-import AmenitiesSection from "@/components/sections/project-detail/AmenitiesSection";
+import { range, type UnitLayout, type UnitType } from "@/data/units";
 import { useT } from "@/i18n/LocaleProvider";
 
-// An icon for each feature line, by keyword (falls back to the unit's own
-// type icon).
-function featureIcon(feature: string, unit: UnitType): FeatureIconName {
-  const f = feature.toLowerCase();
-  if (/garden|terrace|park|landscap|green/.test(f)) return "leisure";
-  if (/pool|lagoon/.test(f)) return "hospitality";
-  if (/kitchen|dining/.test(f)) return "dining";
-  if (/parking|garage/.test(f)) return "office";
-  if (/gym|fitness/.test(f)) return "fitness";
-  if (/view|glazing|roof/.test(f)) return "penthouse";
-  return UNIT_CATEGORY_ICON[unit.category];
-}
+/** Rows shown before "Show all layouts". */
+const FIRST_ROWS = 10;
 
 /**
- * A single unit type: breadcrumb, name and one-line summary beside a large
- * photo, the key specs (type, bedrooms, area, bathrooms — plus the plot for
- * houses), a gallery, the description with its features, then the interest
- * form and the other unit types.
+ * A single unit type, from HAP's workbook: the way back, its name and where
+ * it is beside a photo, the key ranges (type, bedrooms, built-up area,
+ * bathrooms, layouts), then every layout with its sizes, a gallery and the
+ * interest form with the type ticked.
  */
 export default function UnitTemplate({ unit, project }: { unit: UnitType; project: ProjectDetailData }) {
   const t = useT();
   const projectName = project.name.join(" ");
-  // Neighborhoods of this project that offer the unit — "Back to" them
-  // when the visitor came from one.
+  // "Back to" the neighborhood when the visitor came from its page.
   const backTo = Object.fromEntries(
-    NEIGHBORHOODS.filter((n) => n.project.id === project.id && n.units.some((u) => u.slug === unit.slug)).map((n) => [
+    NEIGHBORHOODS.filter((n) => n.project.id === project.id && n.slug === unit.neighborhood).map((n) => [
       n.slug,
       { label: n.item.name, href: `/projects/${project.id}/neighborhoods/${n.slug}#homes` },
     ]),
   );
+  const where = [unit.neighborhoodName, projectName].filter(Boolean).map((s) => t(s!)).join(" · ");
+  const [lo, hi] = unit.area.map((n) => n.toLocaleString("en-US"));
   const specs = [
     { label: "Type", value: t(unit.category) },
-    { label: "Bedrooms", value: t("{n} Bedrooms", { n: unit.bedrooms }) },
-    { label: "Total built-up area", value: t("{area} m²", { area: unit.area }) },
-    { label: "Bathrooms", value: t("{n} Bathrooms", { n: unit.bathrooms }) },
-    ...(unit.land ? [{ label: "Land area", value: t("{land} m²", { land: unit.land }) }] : []),
+    { label: "Bedrooms", value: t("{n} Bedrooms", { n: range(unit.bedrooms) }) },
+    { label: "Total built-up area", value: t("{area} m²", { area: range(unit.area) }) },
+    { label: "Bathrooms", value: t("{n} Bathrooms", { n: range(unit.bathrooms) }) },
   ];
 
   return (
     <main>
       {/* Hero — black, so a unit reads as a secondary page of its project:
-          the way back, copy + specs on the left, the unit's photo on the right. */}
+          the way back, copy + specs on the left, a photo on the right. */}
       <section
         data-nav-theme="dark"
         className="flex flex-col gap-10 bg-brand-black px-6 pb-16 pt-28 text-brand-white md:flex-row md:items-stretch md:gap-16 md:px-16 md:pb-20 md:pt-36"
@@ -63,10 +53,17 @@ export default function UnitTemplate({ unit, project }: { unit: UnitType; projec
         <Reveal className="flex flex-col gap-8 md:w-[42%] md:justify-center">
           <UnitBackLink project={{ label: projectName, href: `${projectHref(project.id)}#homes` }} neighborhoods={backTo} />
           <div className="flex flex-col gap-5">
+            <p className="font-sans text-sm font-medium uppercase tracking-[0.12em] text-white/60">{where}</p>
             <h1 className="font-serif font-light uppercase leading-[0.95] tracking-[-0.02em] [font-size:clamp(2.75rem,6.5vw,6.5rem)]">
               {t(unit.name, { _ctx: "unit-h1" })}
             </h1>
-            <p className="max-w-[520px] font-sans text-base leading-[1.6] text-white/75 md:text-lg">{t(unit.summary)}</p>
+            <p className="max-w-[520px] font-sans text-base leading-[1.6] text-white/75 md:text-lg">
+              {unit.layouts.length === 1
+                ? t("One layout of {area} m².", { area: lo })
+                : lo === hi
+                  ? t("{n} layouts of {area} m².", { n: unit.layouts.length, area: lo })
+                  : t("{n} layouts, from {from} to {to} m².", { n: unit.layouts.length, from: lo, to: hi })}
+            </p>
           </div>
           <dl className="grid grid-cols-2 border-t border-white/15">
             {specs.map((s) => (
@@ -83,16 +80,77 @@ export default function UnitTemplate({ unit, project }: { unit: UnitType; projec
         </div>
       </section>
 
-      {/* Gallery and amenities — the project page's own sections. */}
-      <ImageShowcase full={unit.gallery[0] ?? unit.image} half={unit.gallery[1] ?? unit.image} wide={unit.gallery[2] ?? unit.image} />
-      <AmenitiesSection
-        heading={[t("Amenities"), t("& Features")]}
-        intro={unit.description}
-        items={unit.features.map((f) => ({ icon: featureIcon(f, unit), title: f, description: "" }))}
-      />
+      <Layouts layouts={unit.layouts} />
+      <ImageShowcase full={unit.gallery[0]} half={unit.gallery[1]} wide={unit.gallery[2]} />
 
-      <RequestInterestForm projectName={t("the {name}", { name: t(unit.name) })} image={unit.gallery[1] ?? unit.image} units={[unit.category]} />
+      <RequestInterestForm
+        projectName={unit.neighborhoodName || projectName.trim()}
+        image={unit.gallery[1] ?? unit.image}
+        units={[unit.category]}
+        unitOptions={[unit.category]}
+      />
       <Footer />
     </main>
+  );
+}
+
+const m2 = (n?: number, to?: number) => (n === undefined ? "" : to ? `${n}–${to}` : `${n}`);
+
+/** Every layout of the type, with only the columns HAP gives values for. */
+function Layouts({ layouts }: { layouts: UnitLayout[] }) {
+  const t = useT();
+  const [all, setAll] = useState(false);
+  const allColumns: { label: string; value: (l: UnitLayout) => string }[] = [
+    { label: "Model", value: (l) => t(l.model) },
+    { label: "Building", value: (l) => l.buildings.map((b) => t(b)).join(" · ") },
+    { label: "Bedrooms", value: (l) => `${l.bedrooms}` },
+    { label: "Bathrooms", value: (l) => `${l.bathrooms}` },
+    { label: "Built-up area (m²)", value: (l) => m2(l.area, l.areaTo) },
+    { label: "Garden (m²)", value: (l) => m2(l.garden) },
+    { label: "Roof terrace (m²)", value: (l) => m2(l.roof) },
+    { label: "Land (m²)", value: (l) => (l.land ? t(l.land) : "") },
+    { label: "Maid's room", value: (l) => (l.maid ? t("Yes") : "") },
+    { label: "Floor", value: (l) => (l.floor ? t(l.floor) : "") },
+  ];
+  const columns = allColumns.filter((c) => layouts.some((l) => c.value(l)));
+  const rows = all ? layouts : layouts.slice(0, FIRST_ROWS);
+
+  return (
+    <section data-nav-theme="light" className="flex flex-col gap-8 bg-brand-white px-6 py-16 text-brand-black md:gap-10 md:px-16 md:py-20">
+      <SectionEyebrow>{t("Layouts")}</SectionEyebrow>
+      <Reveal className="w-full overflow-x-auto">
+        <table className="w-full min-w-[640px] border-collapse text-start font-sans text-sm md:text-base">
+          <thead>
+            <tr className="border-b border-brand-black/20">
+              {columns.map((c) => (
+                <th key={c.label} scope="col" className="py-3 pe-6 text-start text-[11px] font-medium uppercase tracking-[0.12em] text-brand-black/50">
+                  {t(c.label)}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((l, i) => (
+              <tr key={i} className="border-b border-brand-black/10">
+                {columns.map((c, j) => (
+                  <td key={c.label} className={`py-3 pe-6 align-top ${j === 0 ? "font-medium" : "tabular-nums text-brand-black/80"}`}>
+                    {c.value(l) || "—"}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </Reveal>
+      {layouts.length > FIRST_ROWS && (
+        <button
+          type="button"
+          onClick={() => setAll((v) => !v)}
+          className="self-start font-sans text-sm font-medium text-brand-black/75 decoration-1 underline-offset-4 transition-colors duration-300 hover:text-brand-black hover:underline"
+        >
+          {all ? t("Show fewer layouts") : t("Show all {n} layouts", { n: layouts.length })}
+        </button>
+      )}
+    </section>
   );
 }

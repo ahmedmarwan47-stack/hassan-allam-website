@@ -3,7 +3,7 @@
 // hero (ProjectsHero). Keeping it in one place means the pins, the sidebar
 // content and the filter list stay in sync across both maps.
 
-import { LIVE_PROJECTS } from "./hapLive";
+import { PROJECTS } from "./projects";
 
 export type Category =
   | "Residential"
@@ -57,7 +57,7 @@ const FALLBACK_COORDS: Record<string, { lat: number; lng: number }> = {
   "xchange-mostakbal-city": { lat: 29.78, lng: 32.2 },
 };
 
-export const MAP_PROJECTS: MapProject[] = LIVE_PROJECTS.map((p) => {
+export const MAP_PROJECTS: MapProject[] = PROJECTS.map((p) => {
   const c = p.coordinates ?? FALLBACK_COORDS[p.slug] ?? { lat: 30, lng: 31.4 };
   const imgs = [...p.galleries.flat(), p.cover, p.thumbnail].filter((x): x is string => !!x);
   const pick = (i: number) => imgs[i % Math.max(imgs.length, 1)] ?? "/images/image 385.jpg";

@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "@/components/ProgressiveImage";
-import DownloadPdfButton from "./DownloadPdfButton";
 import { Reveal } from "@/components/Reveal";
 import GrowReveal from "@/components/GrowReveal";
 import type { NewsDetail } from "@/data/newsDetail";
@@ -38,11 +37,6 @@ export default function NewsDetailContent({ detail }: { detail: NewsDetail }) {
             <p className="font-serif font-light uppercase leading-[1.2] tracking-[-0.02em] text-brand-white [font-size:clamp(1.375rem,2.8vw,2.625rem)]">
               {t(detail.bigIntroParagraph)}
             </p>
-          </Reveal>
-
-          {/* Download PDF — the shared button, on-dark; opens print-to-PDF. */}
-          <Reveal delay={0.05}>
-            <DownloadPdfButton />
           </Reveal>
 
           {/* Two-column body copy */}

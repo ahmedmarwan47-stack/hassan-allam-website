@@ -49,6 +49,9 @@ export default function ProjectHero({ data }: { data: ProjectDetailData }) {
             </>
           )}
         </h1>
+        {data.heroTagline && (
+          <p className="max-w-[32ch] font-serif text-xl font-light leading-[1.2] text-brand-black/80 md:max-w-none md:text-3xl">{t(data.heroTagline)}</p>
+        )}
         {/* Asset classes, compact: a single line with thin dividers (as on
             the project cards); only phones too narrow for it wrap. */}
         <ul className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1.5 whitespace-nowrap font-sans text-[10px] font-medium uppercase tracking-[0.08em] text-brand-black/60 md:flex-nowrap md:text-xs">

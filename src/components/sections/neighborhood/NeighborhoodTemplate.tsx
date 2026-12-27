@@ -1,37 +1,44 @@
 "use client";
 
+import { brochuresFor } from "@/data/brochures";
 import Link from "@/components/LocaleLink";
 import Footer from "@/components/Footer";
 import SectionNav from "@/components/SectionNav";
-import ParallaxImage from "@/components/ParallaxImage";
 import { Reveal } from "@/components/Reveal";
 import { RequestInterest } from "@/components/ActionButton";
 import AmenitiesSection from "@/components/sections/project-detail/AmenitiesSection";
+import MoreGallery from "@/components/sections/project-detail/MoreGallery";
+import ProjectVideo from "@/components/sections/project-detail/ProjectVideo";
 import UnitTypesSection from "@/components/sections/project-detail/UnitTypesSection";
-import ConstructionTimeline from "@/components/sections/project-detail/ConstructionTimeline";
 import RequestInterestForm from "@/components/sections/project-detail/RequestInterestForm";
-import { projectHref } from "@/data/projectDetail";
+import { BrochureButton } from "@/components/sections/project-detail/ProjectActions";
+import { halves, projectHref } from "@/data/projectDetail";
 import type { Neighborhood } from "@/data/neighborhoods";
 import { useT } from "@/i18n/LocaleProvider";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
 /**
- * A neighborhood (village) inside a project, opened from the master plan's
- * "Discover more": its own hero, amenities, unit types and construction
- * updates, closing on the interest form — the project page's building
- * blocks, scoped to one neighborhood.
+ * A SwanLake Residences neighborhood, opened from the master plan's
+ * "Discover more" — the live hap.com.eg page's content in its own order
+ * (introduction, galleries, text, amenities, fly-through, brochure), then
+ * its unit types from HAP's workbook and the interest form.
  */
 export default function NeighborhoodTemplate({ n }: { n: Neighborhood }) {
   const t = useT();
-  const { item, project } = n;
+  const { item, project, live } = n;
   const projectName = project.name.join(" ");
+  const photos = live.blocks.flatMap((b) => (b.type === "gallery" ? b.images : []));
+  const hasAmenities = n.amenities.length > 0;
+  const firstGallery = live.blocks.findIndex((b) => b.type === "gallery");
+  const brochures = brochuresFor(`${n.project.id}--${n.slug}`, live.brochure);
 
   const sections = [
     { id: "overview", label: "Overview" },
+    ...(live.video ? [{ id: "video", label: "Video" }] : []),
+    ...(photos.length ? [{ id: "gallery", label: "Gallery" }] : []),
+    ...(hasAmenities ? [{ id: "amenities", label: "Amenities" }] : []),
     ...(n.units.length ? [{ id: "homes", label: "Unit Types" }] : []),
-    { id: "amenities", label: "Amenities" },
-    { id: "construction-updates", label: "Construction Updates" },
     { id: "request-interest", label: "Request Interest" },
   ].map((s) => ({ ...s, label: t(s.label, { _ctx: "section-nav" }) }));
 
@@ -63,17 +70,54 @@ export default function NeighborhoodTemplate({ n }: { n: Neighborhood }) {
         </Reveal>
       </section>
 
-      {/* Overview — the drawer's blurb as the lead, then a wide photo. */}
-      <section id="overview" data-nav-theme="light" className="flex flex-col gap-10 bg-brand-white px-6 py-16 md:gap-16 md:px-16 md:py-20">
-        <Reveal className="md:ms-auto md:w-[66.16%]">
-          <p className="font-serif font-light rtl:max-w-[88%] leading-[1.2] tracking-[-0.02em] [font-size:clamp(1.5rem,3.2vw,3rem)]">
-            {t(item.blurb)}
-          </p>
-        </Reveal>
-        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[2px] md:aspect-[1312/700]">
-          <ParallaxImage src={item.image} alt={t(item.name)} sizes="100vw" quality={90} />
+      {/* Overview — the live page's introduction, in the project intro's
+          two columns, with the brochure when there is one. */}
+      <section id="overview" data-nav-theme="light" className="flex flex-col gap-10 bg-brand-white px-6 py-16 text-brand-black md:px-16 md:py-20">
+        <div className="grid gap-8 font-sans text-base leading-[1.4] md:ms-auto md:w-[66.16%] md:grid-cols-[372fr_424fr] md:gap-x-[72px]">
+          {live.intro.map((p, i) => (
+            <Reveal key={i} delay={0.1 + i * 0.08}>
+              <p>{t(p)}</p>
+            </Reveal>
+          ))}
         </div>
+        {brochures.length > 0 && (
+          <Reveal className="md:ms-auto md:w-[66.16%]">
+            <BrochureButton label={live.brochure?.label ?? "Download our brochure"} brochures={brochures} />
+          </Reveal>
+        )}
       </section>
+
+      {live.video && <ProjectVideo id="video" src={live.video} poster={photos[0] ?? item.image} />}
+
+      {/* The live page's blocks, in order. */}
+      {live.blocks.map((b, i) => {
+        if (b.type === "gallery") return <MoreGallery key={i} id={i === firstGallery ? "gallery" : undefined} images={b.images} />;
+        if (b.type === "paragraphs")
+          return (
+            <section key={i} data-nav-theme="light" className="bg-brand-white px-6 py-16 text-brand-black md:px-16 md:py-20">
+              <div className="flex flex-col gap-6 md:ms-auto md:w-[66.16%]">
+                {b.text.map((p, j) => (
+                  <Reveal key={j} delay={j * 0.06}>
+                    <p
+                      className={
+                        j === 0
+                          ? "font-serif font-light leading-[1.2] tracking-[-0.02em] [font-size:clamp(1.375rem,2.6vw,2.25rem)]"
+                          : "font-sans text-base leading-[1.5] md:text-lg"
+                      }
+                    >
+                      {t(p)}
+                    </p>
+                  </Reveal>
+                ))}
+              </div>
+            </section>
+          );
+        return hasAmenities ? <AmenitiesSection key={i} id="amenities" heading={halves(n.amenitiesHeading)} items={n.amenities} /> : null;
+      })}
+      {/* Amenities from the workbook where the live page has no list. */}
+      {hasAmenities && !live.blocks.some((b) => b.type === "list") && (
+        <AmenitiesSection id="amenities" heading={halves(n.amenitiesHeading)} items={n.amenities} />
+      )}
 
       {n.units.length > 0 && (
         <UnitTypesSection
@@ -85,10 +129,11 @@ export default function NeighborhoodTemplate({ n }: { n: Neighborhood }) {
         />
       )}
 
-      <AmenitiesSection id="amenities" heading={[t("Amenities"), t("at {name}", { name: t(item.name) })]} items={n.amenities} />
-
-      <ConstructionTimeline data={project.construction} />
-      <RequestInterestForm projectName={item.name} image={item.image} />
+      <RequestInterestForm
+        projectName={item.name}
+        image={photos[0] ?? item.image}
+        unitOptions={[...new Set(n.units.map((u) => u.category))]}
+      />
       <Footer />
       <SectionNav items={sections} back={{ label: t(projectName), href: projectHref(project.id) }} />
     </main>

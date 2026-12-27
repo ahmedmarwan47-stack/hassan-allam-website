@@ -1,6 +1,10 @@
 import type { FeatureIconName } from "@/components/sections/project-detail/icons";
 import { CATEGORY_LABEL, type Category } from "./mapProjects";
-import { LIVE_PROJECTS, type LiveProject } from "./hapLive";
+import { PROJECTS, type ProjectSource } from "./projects";
+import { brochuresFor, type Brochure } from "./brochures";
+import { LIVE_NEIGHBORHOODS } from "./hapNeighborhoods";
+import { mergeAmenities, sheetAmenities } from "./amenities";
+import { unitsOf } from "./units";
 
 export interface RichSegment {
   text: string;
@@ -17,11 +21,17 @@ export interface FeatureItem {
 export interface MasterPlanItem {
   number: number;
   name: string;
-  /** Short description for the neighborhood drawer (placeholder copy). */
+  /** The drawer's text: the live neighborhood page's opening paragraph. */
   blurb: string;
   image: string;
   /** Live site slug (its neighborhood page uses it). */
   slug?: string;
+  /** False for plots with no page on hap.com.eg (the parcels): a pin and a
+   *  list row only, no drawer. */
+  interactive: boolean;
+  /** The neighborhood's brochure, when it has exactly one (the drawer's
+   *  link); several are offered on the neighborhood page instead. */
+  brochureUrl?: string;
   /** Pin position, % of the master plan image. */
   left?: number;
   top?: number;
@@ -63,7 +73,9 @@ export interface ProjectDetailData {
    *  (XCHANGE's "THE INVISIBLE TRADE…"). */
   communityTagline?: string;
   brochureLabel: string;
-  /** The live brochure file (hap.com.eg CDN), when there is one. */
+  /** Every brochure (hosted PDFs or the live link); empty when none. */
+  brochures: Brochure[];
+  /** The brochure when there is exactly one (the map drawer's link). */
   brochureUrl?: string;
   /** The live fly-through video (hap.com.eg CDN), when there is one. */
   videoUrl?: string;
@@ -91,89 +103,24 @@ export interface ProjectDetailData {
   storyHeading: string;
   storyParagraphs: string[];
 
-  productsImages: {
-    half: string;
-    wide: string;
-  };
   productsHeading: string;
-  products: FeatureItem[];
-  /** Home types only on residential projects (not XCHANGE). */
+  /** Unit types only where HAP's workbook lists them. */
   hasHomes?: boolean;
 
-  construction: ConstructionUpdates;
+  /** Construction progress — only once HAP supplies real updates. */
+  construction?: ConstructionUpdates;
+  /** A commercial project (XCHANGE, am:pm Verde): the interest form isn't
+   *  about finding a home. */
+  commercial?: boolean;
+  /** One line under the name in the hero. */
+  heroTagline?: string;
+  /** Where it is: heading, paragraph and drive times (am:pm Verde). */
+  location?: { title: string; text: string; times: { place: string; minutes: number }[] };
 
   ctaHeading: string;
   ctaParagraph: string;
   ctaButtonLabel: string;
 }
-
-// Home types on offer, shared by every project page (placeholder copy) —
-// distinct from the amenities.
-const HOME_TYPES: FeatureItem[] = [
-  { icon: "apartment", title: "Apartments", description: "Light-filled one to three-bedroom homes overlooking the landscaped gardens." },
-  { icon: "duplex", title: "Duplexes", description: "Two levels of living with private terraces and generous family space." },
-  { icon: "penthouse", title: "Penthouses", description: "Top-floor homes with roof terraces and open views across the community." },
-  { icon: "townhouse", title: "Townhouses", description: "Garden-fronted homes on quiet streets, made for growing families." },
-  { icon: "twinhouse", title: "Twin Houses", description: "Semi-detached villas pairing privacy with a shared, green setting." },
-  { icon: "villa", title: "Standalone Villas", description: "Detached villas on generous plots, each with a private garden and pool." },
-];
-
-// Placeholder construction timeline (dummy dates and images) until
-// real site updates are available.
-const SAMPLE_CONSTRUCTION: ConstructionUpdates = {
-  updated: "October 2026",
-  phases: [
-    {
-      title: "Groundbreaking & Site Preparation",
-      period: "Q1 2023 — Q3 2023",
-      status: "Completed",
-      text: "Site clearing, levelling and the main access roads, laying out the masterplan's first neighborhoods.",
-      image: "/images/image 386.jpg",
-    },
-    {
-      title: "Infrastructure & Utilities",
-      period: "Q3 2023 — Q2 2024",
-      status: "Completed",
-      text: "Water, power and drainage networks across the site, with the central landscape spine taking shape.",
-      image: "/images/image 402.jpg",
-    },
-    {
-      title: "Structural Works",
-      period: "Q2 2024 — Q1 2026",
-      status: "In progress",
-      text: "Concrete frames are complete in The Selina and The Giselle, with The Scarlet's buildings rising floor by floor.",
-      image: "/images/image 388.jpg",
-    },
-    {
-      title: "Facades & Finishing",
-      period: "Q4 2025 — Q4 2026",
-      status: "In progress",
-      text: "Stone facades, glazing and interior finishing are under way in the first delivered buildings.",
-      image: "/images/image 384.jpg",
-    },
-    {
-      title: "Landscaping & Handover",
-      period: "Q3 2026 — Q2 2027",
-      status: "Upcoming",
-      text: "Gardens, pools and amenities are completed ahead of the first handovers to homeowners.",
-      image: "/images/image 385.jpg",
-    },
-  ],
-};
-
-// Drawer copy for the master plan's neighborhoods (placeholder — the live
-// site has none yet), by name.
-const NEIGHBORHOOD_BLURBS: Record<string, string> = {
-  "The Selina": "Low-rise residences wrapped around landscaped courtyards, where every home opens onto green and the walk to the central park takes minutes.",
-  "The Giselle": "Contemporary apartments with generous terraces, set along quiet tree-lined promenades close to the retail hub.",
-  "The Scarlet": "A boutique collection of homes around a private pool garden, designed for families who value calm and privacy.",
-  "The Amaia": "Elegant duplexes and penthouses with open views across SLR's landscaped spine.",
-  "The Phoenix": "Refined residences with stone facades and double-height lobbies, a short stroll from the clubhouse.",
-  "The Iris": "Resort-style living around a sunlit pool deck, with shaded cabanas and gardens between every building.",
-  "Villas Residences": "Villas on generous plots facing the green corridors, each with a private garden.",
-  "Apartments Residences": "Light-filled apartments set among the masterplan's landscaped courtyards.",
-  "Kode Sports Club": "KODE, a state-of-the-art sports club with courts, a fitness centre and family pools, at the heart of community life.",
-};
 
 /** Two display lines: the first word, then the rest (e.g. SwanLake / West). */
 function nameLines(name: string): [string, string] {
@@ -182,7 +129,7 @@ function nameLines(name: string): [string, string] {
 }
 
 /** A heading split into two balanced lines at the word nearest the middle. */
-function halves(title: string): [string, string] {
+export function halves(title: string): [string, string] {
   const words = title.split(" ");
   let best = 1;
   for (let i = 1; i < words.length; i++) {
@@ -207,10 +154,13 @@ const FILLER_IMAGES = [
  * A project page from the live site's content (src/data/hapLive.ts, generated
  * from hap.com.eg): real name, asset classes, intro, overview, galleries,
  * amenities, story block, brochure, fly-through and — for SwanLake Residences
- * — the master plan with its neighborhoods at their real positions. The
- * construction timeline and unit types are still placeholder content.
+ * — the master plan with its neighborhoods at their real positions. Unit
+ * types and extra amenities come from HAP's workbook (src/data/hapSheet.ts).
  */
-function fromLive(p: LiveProject): ProjectDetailData {
+/** A brochure link for places with room for one (drawers, map sidebar). */
+const single = (list: Brochure[]) => (list.length === 1 ? list[0].url : undefined);
+
+function fromLive(p: ProjectSource): ProjectDetailData {
   // The project's own photos first (galleries, amenity photos, cover, card),
   // topped up with existing renders so no photo repeats on the page.
   const own = [
@@ -250,7 +200,9 @@ function fromLive(p: LiveProject): ProjectDetailData {
     communityHeading: [{ text: (p.overview.length ? p.overview.slice(0, 1) : p.intro).join(" ") }],
     communityTagline: p.overview.slice(1).join(" ") || undefined,
     brochureLabel: p.brochure?.label ?? "Download our brochure",
-    brochureUrl: p.brochure?.url,
+    // Live CDN links as they are; files hosted with the site get the base path.
+    brochures: brochuresFor(p.slug, p.brochure),
+    brochureUrl: single(brochuresFor(p.slug, p.brochure)),
     videoUrl: p.video ?? undefined,
     // Still for the video before it plays: the project's intro photo.
     videoPoster: p.cover ?? pick(1),
@@ -259,15 +211,21 @@ function fromLive(p: LiveProject): ProjectDetailData {
       ? {
           mapImage: plan.map,
           aspect: plan.width / plan.height,
-          items: plan.items.map((it, i) => ({
-            number: i + 1,
-            name: it.parcel ? `${it.name} · Parcel ${it.parcel}` : it.name,
-            slug: it.slug.replace(`-${p.slug}`, ""),
-            left: it.left,
-            top: it.top,
-            blurb: NEIGHBORHOOD_BLURBS[it.name] ?? `A neighborhood within ${p.name}.`,
-            image: pick(i + 2),
-          })),
+          items: plan.items.map((it, i) => {
+            const slug = it.slug.replace(`-${p.slug}`, "");
+            const page = LIVE_NEIGHBORHOODS.find((n) => n.slug === slug);
+            return {
+              number: i + 1,
+              name: it.parcel ? `${it.name} · Parcel ${it.parcel}` : it.name,
+              slug,
+              left: it.left,
+              top: it.top,
+              interactive: !!page,
+              blurb: page?.intro[0] ?? "",
+              image: page?.thumbnail ?? pick(i + 2),
+              brochureUrl: single(brochuresFor(`${p.slug}--${slug}`, page?.brochure)),
+            };
+          }),
         }
       : undefined,
 
@@ -275,7 +233,11 @@ function fromLive(p: LiveProject): ProjectDetailData {
 
     amenitiesHeading: list?.title ? halves(list.title) : ["Exceptional Amenities for", "a Unique Living Experience"],
     // Only the live site's amenities; none listed → the section is hidden.
-    amenities: (list?.items ?? []).map((i) => ({ icon: i.icon, title: i.label, description: i.description })),
+    // The live list (with its copy), then the rest from HAP's workbook.
+    amenities: mergeAmenities(
+      (list?.items ?? []).map((i) => ({ icon: i.icon, title: i.label, description: i.description })),
+      p.curatedAmenities ? [] : sheetAmenities(p.slug),
+    ),
 
     storyImages: [gp(3), gp(4)],
     // The live gallery's remaining photos (usually 3), after the story.
@@ -284,12 +246,11 @@ function fromLive(p: LiveProject): ProjectDetailData {
     storyHeading: p.diptych?.title ?? "",
     storyParagraphs: p.diptych?.text ?? [],
 
-    productsImages: { half: pick(7), wide: pick(8) },
     productsHeading: "Homes to Choose From",
-    products: HOME_TYPES,
-    hasHomes: p.types.includes("Residential"),
-
-    construction: SAMPLE_CONSTRUCTION,
+    hasHomes: unitsOf(p.slug).length > 0,
+    commercial: !p.types.includes("Residential"),
+    heroTagline: p.heroTagline,
+    location: p.location,
 
     ctaHeading: "A HAP Resale Expert Can Help You",
     ctaParagraph:
@@ -300,7 +261,7 @@ function fromLive(p: LiveProject): ProjectDetailData {
 
 /** Every live project, keyed by its hap.com.eg slug. */
 export const PROJECT_DETAILS: Record<string, ProjectDetailData> = Object.fromEntries(
-  LIVE_PROJECTS.map((p) => [p.slug, fromLive(p)]),
+  PROJECTS.map((p) => [p.slug, fromLive(p)]),
 );
 
 export function getProjectDetail(slug: string): ProjectDetailData | undefined {

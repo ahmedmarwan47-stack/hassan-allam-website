@@ -41,8 +41,8 @@ export default function NeighborhoodDrawer({
   onIndex: (i: number) => void;
   /** The neighborhood page for a list number, when there is one. */
   discoverHref?: (number: number) => string | undefined;
-  /** The neighborhood's brochure PDF. */
-  brochureHref?: (number: number) => string;
+  /** The neighborhood's brochure, when it has one. */
+  brochureHref?: (number: number) => string | undefined;
 }) {
   const reduce = useReducedMotion();
   const t = useT();
@@ -218,7 +218,7 @@ export default function NeighborhoodDrawer({
                   <ActionButton label="Discover more" tone="light" size="sm" href={discoverHref(item.number)} />
                 )}
               </div>
-              {brochureHref && (
+              {brochureHref?.(item.number) && (
                 <a
                   href={brochureHref(item.number)}
                   target="_blank"

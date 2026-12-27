@@ -7,15 +7,12 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import type { MapProject } from "@/data/mapProjects";
 import { PROJECT_DETAILS, projectHref } from "@/data/projectDetail";
-import { withBasePath } from "@/lib/basePath";
 import SliderArrow from "@/components/SliderArrow";
 import { useRtl, useT } from "@/i18n/LocaleProvider";
 
-/** The project's brochure: the live hap.com.eg PDF where there is one,
- *  otherwise a reserved file in /public/brochures/<project-id>.pdf (to be
- *  added when the client supplies it). */
+/** The project's brochure, only when it has one (no file → no link). */
 function brochureHref(id: string) {
-  return PROJECT_DETAILS[id]?.brochureUrl ?? withBasePath(`/brochures/${id}.pdf`);
+  return PROJECT_DETAILS[id]?.brochureUrl;
 }
 
 /**
@@ -135,17 +132,19 @@ export default function ProjectSidebar({
               </div>
               {/* Tertiary, at the end of the row: the project's brochure PDF —
                   on its own centred line on phones. */}
-              <a
-                href={brochureHref(project.id)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group/brochure inline-flex w-full items-center justify-center gap-2 font-sans text-sm sm:w-auto sm:justify-start font-medium text-brand-black/75 decoration-1 underline-offset-4 transition-colors duration-300 hover:text-brand-black hover:underline"
-              >
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden className="transition-transform duration-300 group-hover/brochure:translate-y-0.5">
-                  <path d="M7 1v8m0 0L3.5 5.5M7 9l3.5-3.5M2 12.5h10" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-                {t("Download brochure")}
-              </a>
+              {brochureHref(project.id) && (
+                <a
+                  href={brochureHref(project.id)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group/brochure inline-flex w-full items-center justify-center gap-2 font-sans text-sm sm:w-auto sm:justify-start font-medium text-brand-black/75 decoration-1 underline-offset-4 transition-colors duration-300 hover:text-brand-black hover:underline"
+                >
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden className="transition-transform duration-300 group-hover/brochure:translate-y-0.5">
+                    <path d="M7 1v8m0 0L3.5 5.5M7 9l3.5-3.5M2 12.5h10" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                  {t("Download brochure")}
+                </a>
+              )}
             </div>
             {/* Footer: track + arrows — the homepage slider style, compact. */}
             <div className="flex items-center gap-5 px-6 pb-5 pt-3">

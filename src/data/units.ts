@@ -1,11 +1,17 @@
 import type { FeatureIconName } from "@/components/sections/project-detail/icons";
+import { SHEET_UNIT_TYPES, type SheetLayout } from "./hapSheet";
+import { LIVE_PROJECTS } from "./hapLive";
+import { LIVE_NEIGHBORHOODS } from "./hapNeighborhoods";
 
 /**
- * Unit types — the homes on offer, listed on each project and neighborhood
- * page and each with its own page (/projects/<project>/units/<unit>).
+ * Unit types — the homes on offer, from HAP's "Unit Types" workbook
+ * (src/data/hapSheet.ts): one card per project / neighborhood / type, with
+ * the bedroom, bathroom and area ranges, and one page each
+ * (/projects/<project>/units/<unit>) listing its layouts.
  *
- * PLACEHOLDER content (names, sizes, copy, images) until HAP supplies the
- * real unit schedule; every project currently shares this one set.
+ * Projects with no rows in the workbook have no Homes section and no unit
+ * pages. Photos are the project's (or neighborhood's) own — the workbook has
+ * no per-type renders.
  */
 export type UnitCategory = "Apartment" | "Duplex" | "Penthouse" | "Townhouse" | "Twin House" | "Villa";
 
@@ -18,130 +24,90 @@ export const UNIT_CATEGORY_ICON: Record<UnitCategory, FeatureIconName> = {
   Villa: "villa",
 };
 
+export type Range = [number, number];
+
+export interface UnitLayout extends SheetLayout {
+  /** Every building or cluster offering this same layout. */
+  buildings: string[];
+}
+
 export interface UnitType {
   slug: string;
+  projectId: string;
+  /** Neighborhood page slug, when the unit sits in one (SwanLake Residences). */
+  neighborhood: string | null;
+  /** Neighborhood or building group as HAP names it ("The Great Lawn"). */
+  neighborhoodName: string | null;
   name: string;
   category: UnitCategory;
-  bedrooms: number;
-  bathrooms: number;
-  /** Total built-up area, m². */
-  area: number;
-  /** Plot size for houses, m². */
-  land?: number;
-  /** One line under the name on the unit page. */
-  summary: string;
-  description: string;
-  features: string[];
+  bedrooms: Range;
+  bathrooms: Range;
+  /** Built-up area, m². */
+  area: Range;
+  layouts: UnitLayout[];
   image: string;
   gallery: string[];
 }
 
-export const UNIT_TYPES: UnitType[] = [
-  {
-    slug: "garden-apartment",
-    name: "Garden Apartment",
-    category: "Apartment",
-    bedrooms: 2,
-    bathrooms: 2,
-    area: 145,
-    summary: "A ground-floor home that opens straight onto its own private garden.",
-    description:
-      "Living and dining flow out to a landscaped garden through full-height glazing, with two bedroom suites tucked away on the quiet side of the plan.",
-    features: ["Private garden", "Open-plan living and dining", "Two en-suite bedrooms", "Floor-to-ceiling glazing", "Covered parking"],
-    image: "/images/image 384.jpg",
-    gallery: ["/images/image 384.jpg", "/images/image 385.jpg", "/images/image 388.jpg"],
-  },
-  {
-    slug: "signature-apartment",
-    name: "Signature Apartment",
-    category: "Apartment",
-    bedrooms: 3,
-    bathrooms: 3,
-    area: 185,
-    summary: "A generous three-bedroom home with long views over the landscaped spine.",
-    description:
-      "A corner layout brings light in from two sides, with a wide terrace off the living room and a master suite with its own dressing area.",
-    features: ["Wraparound terrace", "Master suite with dressing area", "Separate family room", "Maid's room", "Covered parking"],
-    image: "/images/image 388.jpg",
-    gallery: ["/images/image 388.jpg", "/images/image 386.jpg", "/images/image 387.jpg"],
-  },
-  {
-    slug: "terrace-duplex",
-    name: "Terrace Duplex",
-    category: "Duplex",
-    bedrooms: 3,
-    bathrooms: 3,
-    area: 240,
-    summary: "Two levels of living, with the bedrooms upstairs and a double-height salon.",
-    description:
-      "Entertaining spaces on the lower level open to a broad terrace, while a sculpted stair leads to three bedrooms and a family lounge above.",
-    features: ["Double-height living room", "Private terrace", "Upper-floor family lounge", "Three en-suite bedrooms", "Two parking spaces"],
-    image: "/images/image 387.jpg",
-    gallery: ["/images/image 387.jpg", "/images/image 383.jpg", "/images/image 402.jpg"],
-  },
-  {
-    slug: "sky-penthouse",
-    name: "Sky Penthouse",
-    category: "Penthouse",
-    bedrooms: 4,
-    bathrooms: 4,
-    area: 290,
-    summary: "A top-floor home crowned by a private roof terrace.",
-    description:
-      "The full top floor of its building, with a roof terrace for outdoor dining and sunset views across the community.",
-    features: ["Private roof terrace", "Panoramic views", "Four en-suite bedrooms", "Outdoor kitchen provision", "Two parking spaces"],
-    image: "/images/image 383.jpg",
-    gallery: ["/images/image 383.jpg", "/images/image 384.jpg", "/images/image 386.jpg"],
-  },
-  {
-    slug: "park-townhouse",
-    name: "Park Townhouse",
-    category: "Townhouse",
-    bedrooms: 3,
-    bathrooms: 4,
-    area: 260,
-    land: 210,
-    summary: "A garden-fronted family house on a quiet, tree-lined street.",
-    description:
-      "Three floors of family living, with a front garden, a private back garden off the kitchen and a roof terrace above.",
-    features: ["Front and back gardens", "Roof terrace", "Family kitchen", "Three en-suite bedrooms", "Private parking"],
-    image: "/images/image 390.jpg",
-    gallery: ["/images/image 390.jpg", "/images/image 391.jpg", "/images/image 398.jpg"],
-  },
-  {
-    slug: "twin-house",
-    name: "Twin House",
-    category: "Twin House",
-    bedrooms: 4,
-    bathrooms: 4,
-    area: 320,
-    land: 300,
-    summary: "A semi-detached villa pairing privacy with a shared green setting.",
-    description:
-      "Wide living spaces open to a garden on three sides, with four bedrooms upstairs and room for a pool.",
-    features: ["Garden on three sides", "Pool-ready plot", "Four en-suite bedrooms", "Guest suite", "Two parking spaces"],
-    image: "/images/image 391.jpg",
-    gallery: ["/images/image 391.jpg", "/images/image 392.jpg", "/images/image 390.jpg"],
-  },
-  {
-    slug: "standalone-villa",
-    name: "Standalone Villa",
-    category: "Villa",
-    bedrooms: 5,
-    bathrooms: 5,
-    area: 450,
-    land: 600,
-    summary: "A detached villa on a generous plot, with its own garden and pool.",
-    description:
-      "Set back from the street behind its own landscaping, with formal and family living, a private pool and five bedroom suites.",
-    features: ["Private pool", "Landscaped garden", "Five en-suite bedrooms", "Formal and family living", "Garage for two cars"],
-    image: "/images/image 398.jpg",
-    gallery: ["/images/image 398.jpg", "/images/image 392.jpg", "/images/image 401.jpg"],
-  },
-];
+const num = (n: number) => n.toLocaleString("en-US");
+/** "4" or "4–5" (an en dash, as in print); "1,126" past a thousand. */
+export const range = ([lo, hi]: Range) => (lo === hi ? num(lo) : `${num(lo)}–${num(hi)}`);
 
-export function getUnit(slug: string): UnitType | undefined {
-  return UNIT_TYPES.find((u) => u.slug === slug);
+// Names HAP uses on its pages where the workbook gives a generic type
+// (The Amaia's "Single-story villa" is its Signature Villa).
+const NAME: Record<string, string> = { "amaia-single-story-villa": "Signature Villa" };
+
+/** Same layout in several buildings (The Phoenix's clusters) → one row. */
+function mergeLayouts(layouts: SheetLayout[]): UnitLayout[] {
+  const rows = new Map<string, UnitLayout>();
+  for (const l of layouts) {
+    const { building, ...rest } = l;
+    const key = JSON.stringify(rest);
+    const row = rows.get(key);
+    if (row) {
+      if (building) row.buildings.push(building);
+    } else rows.set(key, { ...l, buildings: building ? [building] : [] });
+  }
+  return [...rows.values()];
 }
 
-export const unitHref = (projectId: string, unitSlug: string) => `/projects/${projectId}/units/${unitSlug}`;
+/** The project's (or neighborhood's) own photos, in page order. */
+function photosFor(projectId: string, neighborhood: string | null): string[] {
+  const n = neighborhood && LIVE_NEIGHBORHOODS.find((x) => x.slug === neighborhood);
+  if (n) return n.blocks.flatMap((b) => (b.type === "gallery" ? b.images : []));
+  const p = LIVE_PROJECTS.find((x) => x.slug === projectId);
+  return p ? [...new Set([...p.galleries.flat(), p.cover, p.thumbnail].filter((x): x is string => !!x))] : [];
+}
+
+export const UNIT_TYPES: UnitType[] = SHEET_UNIT_TYPES.map((u) => {
+  const photos = photosFor(u.project, u.neighborhood);
+  // Each card of a project starts on a different photo.
+  const nth = SHEET_UNIT_TYPES.filter((x) => x.project === u.project && x.neighborhood === u.neighborhood).indexOf(u);
+  const at = (i: number) => photos[(nth * 3 + i) % photos.length];
+  return {
+    slug: u.slug,
+    projectId: u.project,
+    neighborhood: u.neighborhood,
+    neighborhoodName: u.neighborhoodName,
+    name: NAME[u.slug] ?? u.type,
+    category: u.category,
+    bedrooms: u.bedrooms,
+    bathrooms: u.bathrooms,
+    area: u.area,
+    layouts: mergeLayouts(u.layouts),
+    image: at(0),
+    gallery: [at(1), at(2), at(3)],
+  };
+});
+
+export function unitsOf(projectId: string, neighborhood?: string): UnitType[] {
+  return UNIT_TYPES.filter((u) => u.projectId === projectId && (neighborhood === undefined || u.neighborhood === neighborhood));
+}
+
+export function getUnit(projectId: string, slug: string): UnitType | undefined {
+  return UNIT_TYPES.find((u) => u.projectId === projectId && u.slug === slug);
+}
+
+export function unitHref(projectId: string, unitSlug: string): string {
+  return `/projects/${projectId}/units/${unitSlug}`;
+}
