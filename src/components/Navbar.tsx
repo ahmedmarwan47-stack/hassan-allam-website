@@ -13,7 +13,7 @@ import { withBasePath } from "@/lib/basePath";
 // FAQs and Careers live in the footer only.
 const NAV_LINKS = [
   { label: "Projects", href: "/projects" },
-  { label: "The Story", href: "/story" },
+  { label: "The Story", href: "/the-story" },
   { label: "Media Center", href: "/news" },
 ];
 
@@ -21,7 +21,7 @@ const NAV_LINKS = [
 const MOBILE_LINKS = [
   { label: "Home", href: "/" },
   { label: "Projects", href: "/projects" },
-  { label: "The Story", href: "/story" },
+  { label: "The Story", href: "/the-story" },
   { label: "Media Center", href: "/news" },
   { label: "Contact", href: "/contact" },
 ];

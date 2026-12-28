@@ -13,7 +13,7 @@ function StoryCta() {
   const t = useT();
   return (
     <Link
-      href="/story"
+      href="/the-story"
       aria-label={t("Discover the story")}
       className="group relative block aspect-square w-full max-w-[454px] overflow-hidden"
     >
@@ -160,7 +160,7 @@ export default function FactsFigures() {
             </p>
           </Reveal>
           <Reveal delay={0.15}>
-            <ActionButton label={t("Discover the story")} href="/story" look="plain" />
+            <ActionButton label={t("Discover the story")} href="/the-story" look="plain" />
           </Reveal>
         </div>
 

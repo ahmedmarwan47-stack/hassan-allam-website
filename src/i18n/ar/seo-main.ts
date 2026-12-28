@@ -1,5 +1,5 @@
 // Page-scoped Arabic from the client SEO document — keys are "English@/page".
-// /projects, /story, /news, /contact, /faqs, /careers — values copied word for word.
+// /projects, /the-story, /news, /contact, /faqs, /careers — values copied word for word.
 // Story hero: the H1 is split over the hero's nowrap first line and a wrapping second line.
 const ar: Record<string, string> = {
 
@@ -15,31 +15,31 @@ const ar: Record<string, string> = {
   "Grid@/projects": "متعدد", // client: one word, "متعدد" for Grid site-wide (document: "عرض شبكي للمشاريع")
   "List@/projects": "قائمة", // one word at the client's request (document: "عرض قائمة المشاريع")
 
-  // /story
-  "META_TITLE@/story": "تاريخ شركة حسن علام | مسيرة عريقة في التطوير العقاري",
-  "META_DESC@/story": "تعرّف على تاريخ شركة حسن علام وإرثها الممتد عبر ثلاثة أجيال في بناء مجتمعات سكنية راقية ومشاريع متكاملة تصنع فارقاً حقيقياً في مصر.",
-  "INSIDE THE@/story": "إرث عريق", // "تاريخ شركة حسن علام:" removed at the client's request
-  "WORLD OF@/story": "ومجتمعات تنبض بالحياة",
-  "Our story began in the 2000s with a vision to create more than buildings, to craft purposeful places and destinations where life unfolds with care, quality, and enduring value.@/story": "بدأت حكايتنا في مطلع الألفية برؤية تتجاوز تشييد المباني، لتركز على ابتكار وجهات ذات مغزى تنبض بالجودة والاهتمام وتخلق قيمة تدوم للأجيال.",
-  "Anchored by a trusted, family-rooted legacy spanning three generations, HAP draws on over 80 years of development expertise. We blend private luxury with warm hospitality, shaping communities that go far beyond simply building homes.@/story": "انطلاقاً من إرث عائلي موثوق يمتد لثلاثة أجيال وخبرة تتجاوز 80 عاماً، تدمج حسن علام العقارية بين الخصوصية الراقية والضيافة الأصيلة، لنرتقي بتجربة السكن إلى أفق جديد يتخطى مجرد بناء المنازل.",
-  "The Birth of Hassan Allam Construction in Egypt@/story": "انطلاقة شركة حسن علام للمقاولات في مصر عام 1936",
-  "Hassan Allam lays the first stone of a family construction business in Cairo — the start of a legacy that would grow across three generations.@/story": "وضع حسن علام حجر الأساس لأعمال العائلة في قطاع الإنشاءات بالقاهرة، مدشناً مسيرة ريادية نمت وتطورت عبر ثلاثة أجيال متتالية.",
-  "“Legacy isn’t just what we build,@/story": "«الإرث الحقيقي لا يقاس بما نشيده فقط،",
-  "it’s @/story": "بل ",
-  "who we build it for.”@/story": "بمن نبني من أجلهم»",
-  "“We build as if we build for our own. There is no greater pleasure than crafting family-centric destinations where harmony and exclusivity translate into everyday life.”@/story": "«نبني كل مجتمع وكأننا نبنيه لعائلاتنا؛ فلا سعادة تضاهي صياغة وجهات مخصصة للأسرة تترجم التناغم والخصوصية إلى أسلوب حياة يومي.»",
-  "Hassan Allam Properties offers a diverse portfolio of high-end mixed-use city and coastal developments, featuring residential communities designed for families seeking exclusivity, comfort, and exceptional living experiences, all in Egypt’s most prime addresses.@/story": "تقدم شركة حسن علام العقارية مجموعة متنوعة من المشاريع متعددة الاستخدامات في أبرز المواقع الساحلية والحضرية في مصر، موفرةً مجتمعات سكنية فاخرة تلبي تطلعات العائلات الباحثة عن الراحة والتفرد وجودة المعيشة.",
-  "Mohamed Allam, CEO and Vice Chairman@/story": "محمد علام، الرئيس التنفيذي ونائب رئيس مجلس الإدارة",
-  "Our Team@/story": "فريق القيادة في حسن علام العقارية",
-  "Behind every HAP development is a dedicated team of experts; architects, planners, creatives, and visionaries, driven by a shared passion for excellence.@/story": "يقف خلف كل مشروع نخبة متميزة من المهندسين المعماريين والمخططين والمبدعين، يدفعهم شغف مشترك بالتميز والريادة.",
-  "Together, they bring our communities to life with purpose and precision, crafting lasting spaces that reflect our values, enrich lives, and carry forward the legacy we’ve built over generations.@/story": "يتعاون فريقنا لإحياء مجتمعاتنا بدقة وعناية، مصممين مساحات مستدامة تعكس قيمنا الأصيلة وتثري حياة القاطنين وتواصل مسيرة الإرث العائلي.",
-  "For three generations, the Hassan Allam Properties family has nurtured a proud legacy of shaping exclusive communities where families come together to celebrate life’s most meaningful moments, from lasting unions to new beginnings.@/story": "على مدار ثلاثة أجيال، واصلت عائلة حسن علام العقارية تعزيز إرثها في صياغة مجتمعات استثنائية تجتمع فيها العائلات للاحتفاء بأجمل لحظات العمر، من البدايات الجديدة وحتى الروابط المستدامة.",
-  "Our communities are thoughtfully built in prime locations, bringing together like-minded neighbors who naturally grow into lifelong friends. These meaningful connections and effortless lifestyles add lasting value, not just to the homes, but to daily life itself. Welcome to Hassan Allam Properties’ circle of trust, where charm, harmony, and a sense of belonging shape everyday living.@/story": "نختار مواقع مجتمعاتنا بعناية فائقة لتجمع بين جيران يشاركونك الرؤية ليصبحوا أصدقاء العمر، مما يمنح الحياة اليومية قيمة مستمرة تتجاوز جدران المنازل إلى عمق التجربة الإنسانية. مرحباً بكم في مجتمع حسن علام، حيث يلتقي التناغم والانتماء في تفاصيل كل يوم.",
-  "Nationwide mixed-use flagship developments@/story": "مشروعاً رائداً متعدد الاستخدامات على مستوى الجمهورية",
-  "Sqm@/story": "متر مربع",
-  "Commercial and Hospitality asset classes@/story": "من المساحات التجارية ومرافق الضيافة الفاخرة",
-  "Citizens@/story": "ساكن يتمتعون بحياة متكاملة في مجتمعاتنا",
-  "Crystal Lagoons@/story": "من البحيرات الكريستالية (Crystal Lagoons)",
+  // /the-story
+  "META_TITLE@/the-story": "تاريخ شركة حسن علام | مسيرة عريقة في التطوير العقاري",
+  "META_DESC@/the-story": "تعرّف على تاريخ شركة حسن علام وإرثها الممتد عبر ثلاثة أجيال في بناء مجتمعات سكنية راقية ومشاريع متكاملة تصنع فارقاً حقيقياً في مصر.",
+  "INSIDE THE@/the-story": "إرث عريق", // "تاريخ شركة حسن علام:" removed at the client's request
+  "WORLD OF@/the-story": "ومجتمعات تنبض بالحياة",
+  "Our story began in the 2000s with a vision to create more than buildings, to craft purposeful places and destinations where life unfolds with care, quality, and enduring value.@/the-story": "بدأت حكايتنا في مطلع الألفية برؤية تتجاوز تشييد المباني، لتركز على ابتكار وجهات ذات مغزى تنبض بالجودة والاهتمام وتخلق قيمة تدوم للأجيال.",
+  "Anchored by a trusted, family-rooted legacy spanning three generations, HAP draws on over 80 years of development expertise. We blend private luxury with warm hospitality, shaping communities that go far beyond simply building homes.@/the-story": "انطلاقاً من إرث عائلي موثوق يمتد لثلاثة أجيال وخبرة تتجاوز 80 عاماً، تدمج حسن علام العقارية بين الخصوصية الراقية والضيافة الأصيلة، لنرتقي بتجربة السكن إلى أفق جديد يتخطى مجرد بناء المنازل.",
+  "The Birth of Hassan Allam Construction in Egypt@/the-story": "انطلاقة شركة حسن علام للمقاولات في مصر عام 1936",
+  "Hassan Allam lays the first stone of a family construction business in Cairo — the start of a legacy that would grow across three generations.@/the-story": "وضع حسن علام حجر الأساس لأعمال العائلة في قطاع الإنشاءات بالقاهرة، مدشناً مسيرة ريادية نمت وتطورت عبر ثلاثة أجيال متتالية.",
+  "“Legacy isn’t just what we build,@/the-story": "«الإرث الحقيقي لا يقاس بما نشيده فقط،",
+  "it’s @/the-story": "بل ",
+  "who we build it for.”@/the-story": "بمن نبني من أجلهم»",
+  "“We build as if we build for our own. There is no greater pleasure than crafting family-centric destinations where harmony and exclusivity translate into everyday life.”@/the-story": "«نبني كل مجتمع وكأننا نبنيه لعائلاتنا؛ فلا سعادة تضاهي صياغة وجهات مخصصة للأسرة تترجم التناغم والخصوصية إلى أسلوب حياة يومي.»",
+  "Hassan Allam Properties offers a diverse portfolio of high-end mixed-use city and coastal developments, featuring residential communities designed for families seeking exclusivity, comfort, and exceptional living experiences, all in Egypt’s most prime addresses.@/the-story": "تقدم شركة حسن علام العقارية مجموعة متنوعة من المشاريع متعددة الاستخدامات في أبرز المواقع الساحلية والحضرية في مصر، موفرةً مجتمعات سكنية فاخرة تلبي تطلعات العائلات الباحثة عن الراحة والتفرد وجودة المعيشة.",
+  "Mohamed Allam, CEO and Vice Chairman@/the-story": "محمد علام، الرئيس التنفيذي ونائب رئيس مجلس الإدارة",
+  "Our Team@/the-story": "فريق القيادة في حسن علام العقارية",
+  "Behind every HAP development is a dedicated team of experts; architects, planners, creatives, and visionaries, driven by a shared passion for excellence.@/the-story": "يقف خلف كل مشروع نخبة متميزة من المهندسين المعماريين والمخططين والمبدعين، يدفعهم شغف مشترك بالتميز والريادة.",
+  "Together, they bring our communities to life with purpose and precision, crafting lasting spaces that reflect our values, enrich lives, and carry forward the legacy we’ve built over generations.@/the-story": "يتعاون فريقنا لإحياء مجتمعاتنا بدقة وعناية، مصممين مساحات مستدامة تعكس قيمنا الأصيلة وتثري حياة القاطنين وتواصل مسيرة الإرث العائلي.",
+  "For three generations, the Hassan Allam Properties family has nurtured a proud legacy of shaping exclusive communities where families come together to celebrate life’s most meaningful moments, from lasting unions to new beginnings.@/the-story": "على مدار ثلاثة أجيال، واصلت عائلة حسن علام العقارية تعزيز إرثها في صياغة مجتمعات استثنائية تجتمع فيها العائلات للاحتفاء بأجمل لحظات العمر، من البدايات الجديدة وحتى الروابط المستدامة.",
+  "Our communities are thoughtfully built in prime locations, bringing together like-minded neighbors who naturally grow into lifelong friends. These meaningful connections and effortless lifestyles add lasting value, not just to the homes, but to daily life itself. Welcome to Hassan Allam Properties’ circle of trust, where charm, harmony, and a sense of belonging shape everyday living.@/the-story": "نختار مواقع مجتمعاتنا بعناية فائقة لتجمع بين جيران يشاركونك الرؤية ليصبحوا أصدقاء العمر، مما يمنح الحياة اليومية قيمة مستمرة تتجاوز جدران المنازل إلى عمق التجربة الإنسانية. مرحباً بكم في مجتمع حسن علام، حيث يلتقي التناغم والانتماء في تفاصيل كل يوم.",
+  "Nationwide mixed-use flagship developments@/the-story": "مشروعاً رائداً متعدد الاستخدامات على مستوى الجمهورية",
+  "Sqm@/the-story": "متر مربع",
+  "Commercial and Hospitality asset classes@/the-story": "من المساحات التجارية ومرافق الضيافة الفاخرة",
+  "Citizens@/the-story": "ساكن يتمتعون بحياة متكاملة في مجتمعاتنا",
+  "Crystal Lagoons@/the-story": "من البحيرات الكريستالية (Crystal Lagoons)",
 
   // /news
   "META_TITLE@/news": "أخبار حسن علام | أحدث المستجدات والمشروعات",

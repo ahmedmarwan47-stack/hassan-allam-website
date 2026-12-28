@@ -11,7 +11,7 @@ import { useT } from "@/i18n/LocaleProvider";
 const NAV_LINKS: { label: string; href: string }[] = [
   { label: "Home", href: "/" },
   { label: "Projects", href: "/projects" },
-  { label: "The Story", href: "/story" },
+  { label: "The Story", href: "/the-story" },
   { label: "Media Center", href: "/news" },
   { label: "Contact", href: "/contact" },
   { label: "FAQs", href: "/faqs" },
