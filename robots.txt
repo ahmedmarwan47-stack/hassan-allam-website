@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /preview/
+Disallow: /app/
+
+Sitemap: https://ahmedmarwan47-stack.github.io/hassan-allam-website/sitemap.xml

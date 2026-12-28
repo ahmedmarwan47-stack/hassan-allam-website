@@ -1,0 +1,26 @@
+<!doctype html>
+<!-- The app QR code's link: each phone goes straight to its own store; a
+     computer gets both store links. -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HAP Family App — Hassan Allam Properties</title>
+<meta name="robots" content="noindex">
+<script>
+  var ua = navigator.userAgent;
+  var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  if (ios) location.replace("https://apps.apple.com/us/app/hassan-allam-properties-app/id1511697597");
+  else if (/Android/i.test(ua)) location.replace("https://play.google.com/store/apps/details?id=com.moonshot.hap");
+</script>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0b0b0b; color: #fff; font: 16px/1.5 system-ui, sans-serif; text-align: center; }
+  h1 { font-weight: 300; font-size: 28px; margin: 0 0 24px; }
+  a { display: inline-block; margin: 6px; padding: 12px 20px; border: 1px solid rgba(255,255,255,.5); border-radius: 4px; color: #fff; text-decoration: none; transition: background .3s, color .3s; }
+  a:hover { background: #fff; color: #000; }
+</style>
+<main>
+  <h1>Download the HAP Family App</h1>
+  <a href="https://apps.apple.com/us/app/hassan-allam-properties-app/id1511697597">App Store</a>
+  <a href="https://play.google.com/store/apps/details?id=com.moonshot.hap">Google Play</a>
+</main>
+</html>
