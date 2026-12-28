@@ -24,6 +24,7 @@ const fromDocument: Record<string, string> = { ...homeSeo, ...seoMain, ...seoPro
 // Longest first so "SwanLake Residences" wins over "SwanLake".
 const IN_SENTENCE: [RegExp, string][] = (
   [
+    ["am:pm Verde", "am:pm فيردي"],
     ["Encore SwanLake El Gouna", "إنكور سوان ليك الجونة"],
     ["Swanlake Residences El Gouna", "سوان ليك ريزيدنسز الجونة"],
     ["SwanLake Residences El Gouna", "سوان ليك ريزيدنسز الجونة"],

@@ -9,6 +9,7 @@ import GrowReveal from "@/components/GrowReveal";
 import { CATEGORY_INTRO, CATEGORY_LABEL, PROJECTS_INTRO, type Category } from "@/data/mapProjects";
 import { PROJECTS as ALL_PROJECTS } from "@/data/projects";
 import { useT } from "@/i18n/LocaleProvider";
+import KeepCase from "@/components/KeepCase";
 
 interface ProjectCard {
   id: string;
@@ -401,7 +402,7 @@ function GridView({
             </GrowReveal>
             <div className="mt-3 flex flex-col gap-1 md:mt-6">
               <p className="font-serif font-light uppercase leading-[1.1] tracking-[-0.02em] text-brand-black [font-size:clamp(1rem,1.8vw,1.625rem)]">
-                {t(p.name)}
+                <KeepCase text={t(p.name)} />
               </p>
               <TagList tags={p.tags} />
             </div>

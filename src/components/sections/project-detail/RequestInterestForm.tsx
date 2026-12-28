@@ -9,6 +9,7 @@ import { MultiSelectField, TextField, TextareaField, type SelectOption, PhoneFie
 import { FeatureIcon, type FeatureIconName } from "./icons";
 import { PREFILL_INTEREST, PREFILL_UNIT } from "./ProjectActions";
 import { useT } from "@/i18n/LocaleProvider";
+import KeepCase from "@/components/KeepCase";
 
 /**
  * Request Interest — where every "Request interest" button on the project
@@ -130,9 +131,13 @@ export default function RequestInterestForm({
             {t("Request Interest")}
           </p>
           <h2 className="font-serif font-light uppercase leading-[1.02] tracking-[-0.02em] [font-size:clamp(2.25rem,4.4vw,4.75rem)]">
-            {commercial
-              ? t("Find your space at {name}", { name: t(projectName) })
-              : t("Find your home at {name}", { name: t(projectName) })}
+            <KeepCase
+              text={
+                commercial
+                  ? t("Find your space at {name}", { name: t(projectName) })
+                  : t("Find your home at {name}", { name: t(projectName) })
+              }
+            />
           </h2>
           <p className="max-w-[460px] font-sans text-lg leading-[1.5] text-white/85">
             {t(

@@ -1,6 +1,7 @@
 // Project names in Arabic script (transliterated brand names) — merged last
 // so these win over any location-only entries elsewhere.
 const ar: Record<string, string> = {
+  "am:pm Verde": "am:pm فيردي",
   "Encore SwanLake El Gouna": "إنكور سوان ليك الجونة",
   "Haptown Mostakbal City": "تاون مستقبل سيتي",
   "KEYS 52": "كيز 52",

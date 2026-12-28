@@ -6,6 +6,7 @@ import type { ProjectDetailData } from "@/data/projectDetail";
 import { RequestInterest } from "@/components/ActionButton";
 import { CATEGORY_LABEL } from "@/data/mapProjects";
 import { useRtl, useT } from "@/i18n/LocaleProvider";
+import KeepCase from "@/components/KeepCase";
 
 export default function ProjectHero({ data }: { data: ProjectDetailData }) {
   const t = useT();
@@ -41,7 +42,7 @@ export default function ProjectHero({ data }: { data: ProjectDetailData }) {
           {/* Arabic: the full name in Arabic script on one flowing line;
               English: the two designed lines. */}
           {rtl ? (
-            <span className="block">{t(data.name.join(" ").trim(), { _ctx: "hero-h1" })}</span>
+            <span className="block"><KeepCase text={t(data.name.join(" ").trim(), { _ctx: "hero-h1" })} /></span>
           ) : (
             <>
               <span className="block">{data.name[0]}</span>
