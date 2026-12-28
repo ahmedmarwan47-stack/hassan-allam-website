@@ -16,6 +16,8 @@ export interface FeatureItem {
   icon: FeatureIconName;
   title: string;
   description: string;
+  /** The amenity's photo on hap.com.eg, when it has one. */
+  image?: string;
 }
 
 export interface MasterPlanItem {
@@ -238,7 +240,7 @@ function fromLive(p: ProjectSource): ProjectDetailData {
     // Only the live site's amenities; none listed → the section is hidden.
     // The live list (with its copy), then the rest from HAP's workbook.
     amenities: mergeAmenities(
-      (list?.items ?? []).map((i) => ({ icon: i.icon, title: i.label, description: i.description })),
+      (list?.items ?? []).map((i) => ({ icon: i.icon, title: i.label, description: i.description, image: i.thumbnail ?? undefined })),
       p.curatedAmenities ? [] : sheetAmenities(p.slug),
     ),
 

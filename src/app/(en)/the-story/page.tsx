@@ -8,6 +8,14 @@ import CeoQuote from "@/components/sections/story/CeoQuote";
 import FactsList from "@/components/sections/story/FactsList";
 import LegacySection from "@/components/sections/story/LegacySection";
 import OurTeam from "@/components/sections/story/OurTeam";
+import type { Metadata } from "next";
+import { seo } from "@/lib/seo";
+
+export const metadata: Metadata = seo("/the-story", {
+  title: "The Story — Hassan Allam Properties",
+  description:
+    "Our story began in the 2000s with a vision to create more than buildings, to craft purposeful places and destinations where life unfolds with care, quality, and enduring value.",
+});
 
 // Sections listed in the bottom navigation bar (ids match the sections).
 const SECTIONS = [

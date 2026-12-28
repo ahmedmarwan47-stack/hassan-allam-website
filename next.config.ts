@@ -32,6 +32,8 @@ const nextConfig: NextConfig = {
   env: {
     NEXT_PUBLIC_BASE_PATH: basePath,
     NEXT_PUBLIC_ASSET_BASE: assetBase,
+    // Analytics and the Pixel run on the live site only (not dev/previews).
+    NEXT_PUBLIC_TRACKING: isPagesDeploy && !process.env.PAGES_BASE_PATH ? "1" : "",
   },
 };
 

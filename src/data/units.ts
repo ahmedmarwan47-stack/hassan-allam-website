@@ -1,17 +1,18 @@
 import type { FeatureIconName } from "@/components/sections/project-detail/icons";
-import { SHEET_UNIT_TYPES, type SheetLayout } from "./hapSheet";
+import { BROCHURE_UNIT_TYPES, type BrochureLayout } from "./hapUnits";
 import { LIVE_PROJECTS } from "./hapLive";
 import { LIVE_NEIGHBORHOODS } from "./hapNeighborhoods";
 
 /**
- * Unit types — the homes on offer, from HAP's "Unit Types" workbook
- * (src/data/hapSheet.ts): one card per project / neighborhood / type, with
- * the bedroom, bathroom and area ranges, and one page each
- * (/projects/<project>/units/<unit>) listing its layouts.
+ * Unit types — the homes on offer, read from HAP's brochures
+ * (src/data/hapUnits.ts, in the order and names of HAP's "Unit Types"
+ * workbook): one card per project / neighborhood / type, with the bedroom,
+ * bathroom and area ranges, and one page each
+ * (/projects/<project>/units/<unit>) listing its layouts with each model's
+ * render and floor plans from the brochure.
  *
- * Projects with no rows in the workbook have no Homes section and no unit
- * pages. Photos are the project's (or neighborhood's) own — the workbook has
- * no per-type renders.
+ * Projects whose brochures print no floor plans have no Homes section and no
+ * unit pages. Where a brochure has no render, the project's own photos fill in.
  */
 export type UnitCategory = "Apartment" | "Duplex" | "Penthouse" | "Townhouse" | "Twin House" | "Villa";
 
@@ -26,7 +27,7 @@ export const UNIT_CATEGORY_ICON: Record<UnitCategory, FeatureIconName> = {
 
 export type Range = [number, number];
 
-export interface UnitLayout extends SheetLayout {
+export interface UnitLayout extends BrochureLayout {
   /** Every building or cluster offering this same layout. */
   buildings: string[];
 }
@@ -58,10 +59,13 @@ export const range = ([lo, hi]: Range) => (lo === hi ? num(lo) : `${num(lo)}–$
 const NAME: Record<string, string> = { "amaia-single-story-villa": "Signature Villa" };
 
 /** Same layout in several buildings (The Phoenix's clusters) → one row. */
-function mergeLayouts(layouts: SheetLayout[]): UnitLayout[] {
+function mergeLayouts(layouts: BrochureLayout[]): UnitLayout[] {
   const rows = new Map<string, UnitLayout>();
   for (const l of layouts) {
-    const { building, ...rest } = l;
+    // The same plan printed in several cluster booklets is still one layout.
+    const { building, render, plans, ...rest } = l;
+    void render;
+    void plans;
     const key = JSON.stringify(rest);
     const row = rows.get(key);
     if (row) {
@@ -79,11 +83,14 @@ function photosFor(projectId: string, neighborhood: string | null): string[] {
   return p ? [...new Set([...p.galleries.flat(), p.cover, p.thumbnail].filter((x): x is string => !!x))] : [];
 }
 
-export const UNIT_TYPES: UnitType[] = SHEET_UNIT_TYPES.map((u) => {
-  const photos = photosFor(u.project, u.neighborhood);
-  // Each card of a project starts on a different photo.
-  const nth = SHEET_UNIT_TYPES.filter((x) => x.project === u.project && x.neighborhood === u.neighborhood).indexOf(u);
-  const at = (i: number) => photos[(nth * 3 + i) % photos.length];
+export const UNIT_TYPES: UnitType[] = BROCHURE_UNIT_TYPES.map((u) => {
+  // The brochure's renders of this type first, then the project's photos.
+  const renders = [...new Set(u.layouts.map((l) => l.render).filter((r): r is string => !!r))];
+  const own = photosFor(u.project, u.neighborhood);
+  // Each card of a project starts on a different project photo.
+  const nth = BROCHURE_UNIT_TYPES.filter((x) => x.project === u.project && x.neighborhood === u.neighborhood).indexOf(u);
+  const photos = [...renders, ...own.slice(nth * 3 % Math.max(own.length, 1)), ...own];
+  const at = (i: number) => photos[i % photos.length];
   return {
     slug: u.slug,
     projectId: u.project,

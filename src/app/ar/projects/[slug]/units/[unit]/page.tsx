@@ -1,6 +1,7 @@
 // Arabic route — the English page rendered under the "ar" locale.
 import type { Metadata } from "next";
 import { arMetadata } from "@/i18n/metadata";
+import { seo } from "@/lib/seo";
 import { translate } from "@/i18n";
 import { getProjectDetail } from "@/data/projectDetail";
 import { getUnit, range } from "@/data/units";
@@ -20,7 +21,13 @@ export async function generateMetadata(props: { params: Promise<{ slug: string; 
   const where = [u.neighborhoodName, project.name.join(" ").trim()].filter((x): x is string => !!x).map(ar).join("، ");
   return {
     ...m,
-    title: `${ar(u.name)} — ${where} — ${ar("Hassan Allam Properties")}`,
-    description: `${ar(u.name)} في ${where}: غرف النوم ${range(u.bedrooms)}، الحمامات ${range(u.bathrooms)}، المساحة ${range(u.area)} م².`,
+    ...seo(
+      `/projects/${p.slug}/units/${p.unit}`,
+      {
+        title: `${ar(u.name)} — ${where} — ${ar("Hassan Allam Properties")}`,
+        description: `${ar(u.name)} في ${where}: غرف النوم ${range(u.bedrooms)}، الحمامات ${range(u.bathrooms)}، المساحة ${range(u.area)} م².`,
+      },
+      "ar",
+    ),
   };
 }

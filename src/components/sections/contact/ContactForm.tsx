@@ -8,10 +8,36 @@ import { MAP_PROJECTS } from "@/data/mapProjects";
 import { useRtl, useT } from "@/i18n/LocaleProvider";
 
 // Each subject decides what the form asks next (see `Followups` below).
-const SUBJECTS = ["Projects", "Resale", "Partnerships", "General Inquiry"] as const;
+// "Career" has no form: as on hap.com.eg, it points to careers@hap.com.eg.
+const SUBJECTS = ["Projects", "Resale", "Partnerships", "General Inquiry", "Career"] as const;
 type Subject = (typeof SUBJECTS)[number] | "";
 
-const PROJECTS = MAP_PROJECTS.map((p) => p.name);
+// The projects each subject offers, as in hap.com.eg's Project and Resale
+// tabs (on sale now / resale only), plus am:pm Verde, launched since.
+const names = (slugs: string[]) =>
+  slugs.map((slug) => MAP_PROJECTS.find((p) => p.id === slug)?.name).filter((n): n is string => !!n);
+const PROJECTS = names([
+  "haptown-mostakbal-city",
+  "park-central-mostakbal-city",
+  "the-valleys-mostakbal-city",
+  "swanlake-west",
+  "swanlake-residences-new-cairo",
+  "encore-swanlake-elgouna",
+  "ampm-verde-new-cairo",
+]);
+const RESALE_PROJECTS = names([
+  "swanlake-katameya",
+  "swanlake-october",
+  "parkview-katameya",
+  "seasons-residence",
+  "little-venice-ain-sokhna",
+  "swanlake-north-coast",
+  "swanlake-el-gouna",
+  "keys-52",
+]);
+// hap.com.eg's budget ranges and home types, word for word.
+const BUDGETS = ["15M EGP to 25M EGP", "25M EGP to 35M EGP", "35M EGP to 45M EGP", "45M EGP and above"];
+const HOME_TYPES = ["Single family homes", "Multi-family homes"];
 
 const INDUSTRIES = [
   "Construction & Engineering",
@@ -26,6 +52,9 @@ const INDUSTRIES = [
 interface FormState {
   subject: Subject;
   project: string;
+  occupation: string;
+  budget: string;
+  homeType: string;
   industry: string;
   company: string;
   firstName: string;
@@ -39,6 +68,9 @@ interface FormState {
 const INITIAL_STATE: FormState = {
   subject: "",
   project: "",
+  occupation: "",
+  budget: "",
+  homeType: "",
   industry: "",
   company: "",
   firstName: "",
@@ -88,7 +120,7 @@ export default function ContactForm() {
     setForm((f) =>
       field === "subject"
         ? // A new subject starts its follow-up fields fresh.
-          { ...f, subject: value as Subject, project: "", industry: "", company: "" }
+          { ...f, subject: value as Subject, project: "", budget: "", homeType: "", industry: "", company: "" }
         : { ...f, [field]: value },
     );
     setErrors((prev) => ({ ...prev, [field]: undefined }));
@@ -211,7 +243,7 @@ export default function ContactForm() {
                       onValueChange={choose("project")}
                       status={errors.project ? "error" : "idle"}
                       message={errors.project}
-                      options={toOptions(PROJECTS)}
+                      options={toOptions(form.subject === "Resale" ? RESALE_PROJECTS : PROJECTS)}
                     />
                   </Followup>
                 )}
@@ -229,6 +261,50 @@ export default function ContactForm() {
                 )}
               </AnimatePresence>
             </div>
+
+            {form.subject === "Career" ? (
+              // As on hap.com.eg's Career tab: no form, just where to apply.
+              <div className="flex flex-col items-start gap-3 border-t border-brand-black/10 pt-8">
+                <p className="max-w-[560px] font-sans text-lg leading-[1.4] text-brand-black">
+                  {t("To join our team, send your CV to")}
+                </p>
+                <a
+                  href="mailto:careers@hap.com.eg"
+                  className="font-sans text-2xl font-medium text-brand-black decoration-1 underline-offset-4 hover:underline md:text-[1.75rem]"
+                >
+                  <bdi>careers@hap.com.eg</bdi>
+                </a>
+              </div>
+            ) : (
+              <>
+            {/* Buying or reselling: budget and the kind of home. */}
+            <AnimatePresence initial={false}>
+              {(form.subject === "Projects" || form.subject === "Resale") && (
+                <motion.div
+                  key="budget"
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: "auto" }}
+                  exit={{ opacity: 0, height: 0 }}
+                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                  className="-mb-10 overflow-hidden"
+                >
+                  <div className="flex flex-col gap-10 pb-10 sm:flex-row sm:gap-10">
+                    <SelectField
+                      label={t("Budget")}
+                      value={form.budget}
+                      onValueChange={choose("budget")}
+                      options={toOptions(BUDGETS)}
+                    />
+                    <SelectField
+                      label={t("Type of interest")}
+                      value={form.homeType}
+                      onValueChange={choose("homeType")}
+                      options={toOptions(HOME_TYPES)}
+                    />
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
 
             <AnimatePresence initial={false}>
               {form.subject === "Partnerships" && (
@@ -273,6 +349,13 @@ export default function ContactForm() {
               />
             </div>
 
+            <TextField
+              label={t("Occupation")}
+              value={form.occupation}
+              onChange={update("occupation")}
+              autoComplete="organization-title"
+            />
+
             <PhoneField
               label={t("Phone")}
               placeholder="10 1234 5678"
@@ -307,6 +390,8 @@ export default function ContactForm() {
             />
 
             <ActionButton label={t("Send message")} type="submit" variant="solid" look="arrow" className="self-start" />
+              </>
+            )}
           </form>
         )}
       </div>

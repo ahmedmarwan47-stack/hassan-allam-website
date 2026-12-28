@@ -11,6 +11,8 @@ export interface NewsDetail {
   bigIntroParagraph: string;
   body: [string, string];
   bodyImages: [string, string];
+  /** The article's remaining photos, after the pair (hap.com.eg shows all). */
+  moreImages: string[];
 }
 
 // Detail pages for the live articles, from their published copy and photos.
@@ -27,6 +29,7 @@ const LIVE_DETAILS: Record<string, NewsDetail> = Object.fromEntries(
         bigIntroParagraph: a.paragraphs[0] ?? "",
         body: [a.paragraphs[1] ?? "", a.paragraphs[2] ?? ""],
         bodyImages: [img(1), img(2)],
+        moreImages: a.images.slice(3),
       } satisfies NewsDetail,
     ];
   }),

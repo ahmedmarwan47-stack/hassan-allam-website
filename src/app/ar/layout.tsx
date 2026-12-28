@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import HydrationMark from "@/components/HydrationMark";
 import ScrollEffects from "@/components/ScrollEffects";
 import { LocaleProvider } from "@/i18n/LocaleProvider";
+import Tracking from "@/components/Tracking";
 import { withBasePath } from "@/lib/basePath";
 
 // Arabic site: right-to-left, set in Alexandria (headlines and body). Manrope
@@ -43,6 +44,7 @@ export default function ArabicLayout({ children }: Readonly<{ children: React.Re
           <Navbar />
           {children}
         </LocaleProvider>
+        <Tracking />
       </body>
     </html>
   );

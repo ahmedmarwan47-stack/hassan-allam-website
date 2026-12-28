@@ -1,5 +1,5 @@
 /**
- * Facts and Figures — wording and values as on hap.com.eg. Shared by the
+ * Facts and Figures — wording, values and photos as on hap.com.eg. Shared by the
  * homepage and Our Story. hap.com.eg itself gives two values for the
  * commercial figure: 1,000,000 Sqm on its homepage and 980,000 Sqm on its
  * Story page. Each page follows its live counterpart (STORY_FACTS below)
@@ -16,20 +16,20 @@ export const FACTS: Fact[] = [
   {
     label: "Nationwide mixed-use flagship developments",
     value: "25",
-    image: "/images/commercial-real-estate.jpg",
+    image: "/images/hap/home/facts-and-figures/01-nationwide-mixed-use-flagship-developments.jpg",
   },
   {
     label: "Commercial and Hospitality asset classes",
     value: "1,000,000",
     unit: "Sqm",
-    image: "/images/hospitality.jpg",
+    image: "/images/hap/home/facts-and-figures/02-commercial-and-hospitality-asset-classes.jpg",
   },
-  { label: "Citizens", value: "24,000", image: "/images/story-hands.jpg" },
+  { label: "Citizens", value: "24,000", image: "/images/hap/home/facts-and-figures/03-citizens.jpg" },
   {
     label: "Crystal Lagoons",
     value: "100,000",
     unit: "Sqm",
-    image: "/images/SLG-17 1.jpg",
+    image: "/images/hap/home/facts-and-figures/04-crystal-lagoons.jpg",
   },
 ];
 

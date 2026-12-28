@@ -9,10 +9,11 @@ import { useRtl, useT } from "@/i18n/LocaleProvider";
 // The HAP app in the stores (as linked on hap.com.eg).
 const APP_STORE_URL = "https://apps.apple.com/us/app/hassan-allam-properties-app/id1511697597";
 const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.moonshot.hap";
-// Where "Scan to download" (desktop QR) leads. Placeholder until there is one
-// link that sends each phone to its store — regenerate the QR with
-// `npm run qr -- "<url>"` when this changes.
-const APP_DOWNLOAD_URL = "https://google.com";
+// Where "Scan to download" (desktop QR) leads: public/app/, which sends each
+// phone to its own store (both links on a computer). The QR holds the full
+// address, so regenerate it if the site moves to another domain:
+//   npm run qr -- "https://<domain>/app/"
+const APP_DOWNLOAD_URL = withBasePath("/app/");
 /** "Download app" on a phone: its own store. */
 const openStore = () => window.open(/android/i.test(navigator.userAgent) ? PLAY_STORE_URL : APP_STORE_URL, "_blank", "noopener");
 

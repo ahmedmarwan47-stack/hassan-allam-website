@@ -6,6 +6,7 @@ import HydrationMark from "@/components/HydrationMark";
 import ScrollEffects from "@/components/ScrollEffects";
 import { withBasePath } from "@/lib/basePath";
 import { LocaleProvider } from "@/i18n/LocaleProvider";
+import Tracking from "@/components/Tracking";
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -57,6 +58,7 @@ export default function RootLayout({
           <Navbar />
           {children}
         </LocaleProvider>
+        <Tracking />
       </body>
     </html>
   );

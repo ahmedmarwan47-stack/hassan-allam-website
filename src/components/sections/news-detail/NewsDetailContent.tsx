@@ -80,6 +80,17 @@ export default function NewsDetailContent({ detail }: { detail: NewsDetail }) {
           />
         </GrowReveal>
       </div>
+
+      {/* ── The article's other photos, full width ───────────────────────── */}
+      {detail.moreImages.map((src) => (
+        <GrowReveal
+          key={src}
+          axis="width"
+          className="relative aspect-[16/10] w-full overflow-hidden rounded-[2px] md:aspect-[1312/820]"
+        >
+          <Image src={src} alt="" fill sizes="100vw" quality={90} className="object-cover" />
+        </GrowReveal>
+      ))}
     </section>
   );
 }

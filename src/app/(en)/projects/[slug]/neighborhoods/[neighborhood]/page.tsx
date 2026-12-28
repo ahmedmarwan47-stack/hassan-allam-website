@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import NeighborhoodTemplate from "@/components/sections/neighborhood/NeighborhoodTemplate";
 import { getNeighborhood, NEIGHBORHOODS } from "@/data/neighborhoods";
+import { seo, snippet } from "@/lib/seo";
 
 export function generateStaticParams() {
   return NEIGHBORHOODS.map((n) => ({ slug: n.project.id, neighborhood: n.slug }));
@@ -15,7 +16,10 @@ export async function generateMetadata({
   const { slug, neighborhood } = await params;
   const n = getNeighborhood(slug, neighborhood);
   return n
-    ? { title: `${n.item.name} — ${n.project.name.join(" ")} — Hassan Allam Properties`, description: n.item.blurb }
+    ? seo(`/projects/${slug}/neighborhoods/${neighborhood}`, {
+        title: `${n.item.name} — ${n.project.name.join(" ")} — Hassan Allam Properties`,
+        description: snippet(n.item.blurb),
+      })
     : {};
 }
 

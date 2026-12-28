@@ -9,6 +9,7 @@ import RequestInterestForm from "@/components/sections/project-detail/RequestInt
 import ImageShowcase from "@/components/sections/project-detail/ImageShowcase";
 import SectionEyebrow from "@/components/SectionEyebrow";
 import UnitBackLink from "./UnitBackLink";
+import FloorPlans from "./FloorPlans";
 import { NEIGHBORHOODS } from "@/data/neighborhoods";
 import { projectHref, type ProjectDetailData } from "@/data/projectDetail";
 import { range, type UnitLayout, type UnitType } from "@/data/units";
@@ -18,13 +19,14 @@ import { useT } from "@/i18n/LocaleProvider";
 const FIRST_ROWS = 10;
 
 /**
- * A single unit type, from HAP's workbook: the way back, its name and where
- * it is beside a photo, the key ranges (type, bedrooms, built-up area,
- * bathrooms, layouts), then every layout with its sizes, a gallery and the
- * interest form with the type ticked.
+ * A single unit type, from HAP's brochures: the way back, its name and where
+ * it is beside its render, the key ranges (type, bedrooms, built-up area,
+ * bathrooms, layouts), then every layout with its sizes, the brochure's
+ * floor plans, a gallery and the interest form with the type ticked.
  */
 export default function UnitTemplate({ unit, project }: { unit: UnitType; project: ProjectDetailData }) {
   const t = useT();
+  const [plan, setPlan] = useState(0);
   const projectName = project.name.join(" ");
   // "Back to" the neighborhood when the visitor came from its page.
   const backTo = Object.fromEntries(
@@ -80,7 +82,14 @@ export default function UnitTemplate({ unit, project }: { unit: UnitType; projec
         </div>
       </section>
 
-      <Layouts layouts={unit.layouts} />
+      <Layouts
+        layouts={unit.layouts}
+        onPlan={(i) => {
+          setPlan(i);
+          document.getElementById("floor-plans")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }}
+      />
+      <FloorPlans layouts={unit.layouts} selected={plan} onSelect={setPlan} />
       <ImageShowcase full={unit.gallery[0]} half={unit.gallery[1]} wide={unit.gallery[2]} />
 
       <RequestInterestForm
@@ -97,7 +106,7 @@ export default function UnitTemplate({ unit, project }: { unit: UnitType; projec
 const m2 = (n?: number, to?: number) => (n === undefined ? "" : to ? `${n}–${to}` : `${n}`);
 
 /** Every layout of the type, with only the columns HAP gives values for. */
-function Layouts({ layouts }: { layouts: UnitLayout[] }) {
+function Layouts({ layouts, onPlan }: { layouts: UnitLayout[]; onPlan: (i: number) => void }) {
   const t = useT();
   const [all, setAll] = useState(false);
   const allColumns: { label: string; value: (l: UnitLayout) => string }[] = [
@@ -106,13 +115,15 @@ function Layouts({ layouts }: { layouts: UnitLayout[] }) {
     { label: "Bedrooms", value: (l) => `${l.bedrooms}` },
     { label: "Bathrooms", value: (l) => `${l.bathrooms}` },
     { label: "Built-up area (m²)", value: (l) => m2(l.area, l.areaTo) },
-    { label: "Garden (m²)", value: (l) => m2(l.garden) },
+    { label: "Garden (m²)", value: (l) => m2(l.garden, l.gardenTo) },
     { label: "Roof terrace (m²)", value: (l) => m2(l.roof) },
+    { label: "Terrace (m²)", value: (l) => m2(l.terrace) },
     { label: "Land (m²)", value: (l) => (l.land ? t(l.land) : "") },
     { label: "Maid's room", value: (l) => (l.maid ? t("Yes") : "") },
     { label: "Floor", value: (l) => (l.floor ? t(l.floor) : "") },
   ];
   const columns = allColumns.filter((c) => layouts.some((l) => c.value(l)));
+  const hasPlans = layouts.some((l) => l.plans.length);
   const rows = all ? layouts : layouts.slice(0, FIRST_ROWS);
 
   return (
@@ -127,6 +138,11 @@ function Layouts({ layouts }: { layouts: UnitLayout[] }) {
                   {t(c.label)}
                 </th>
               ))}
+              {hasPlans && (
+                <th scope="col" className="py-3 text-end text-[11px] font-medium uppercase tracking-[0.12em] text-brand-black/50">
+                  <span className="sr-only">{t("Floor plan")}</span>
+                </th>
+              )}
             </tr>
           </thead>
           <tbody>
@@ -137,6 +153,19 @@ function Layouts({ layouts }: { layouts: UnitLayout[] }) {
                     {c.value(l) || "—"}
                   </td>
                 ))}
+                {hasPlans && (
+                  <td className="py-3 text-end align-top">
+                    {l.plans.length > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => onPlan(i)}
+                        className="whitespace-nowrap font-sans text-sm font-medium text-brand-black decoration-1 underline-offset-4 hover:underline"
+                      >
+                        {t("View plan")}
+                      </button>
+                    )}
+                  </td>
+                )}
               </tr>
             ))}
           </tbody>

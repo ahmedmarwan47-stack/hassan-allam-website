@@ -87,7 +87,7 @@ export const LIVE_PROJECTS: LiveProject[] = [
           {
             "label": "F&B",
             "description": "",
-            "icon": "dining",
+            "icon": "culinary",
             "thumbnail": null
           }
         ]
@@ -226,7 +226,7 @@ export const LIVE_PROJECTS: LiveProject[] = [
           {
             "label": "Housekeeping",
             "description": "",
-            "icon": "leisure",
+            "icon": "flower",
             "thumbnail": null
           },
           {
@@ -238,7 +238,7 @@ export const LIVE_PROJECTS: LiveProject[] = [
           {
             "label": "Cold Kitchen",
             "description": "",
-            "icon": "dining",
+            "icon": "culinary",
             "thumbnail": null
           },
           {
@@ -658,7 +658,7 @@ export const LIVE_PROJECTS: LiveProject[] = [
           {
             "label": "Fine Dining",
             "description": "Kazoku<br />Little Lexie's",
-            "icon": "dining",
+            "icon": "culinary",
             "thumbnail": "/images/hap/projects/swanlake-katameya/amenities/swanlake-katameya-fine-dining.jpg"
           },
           {
