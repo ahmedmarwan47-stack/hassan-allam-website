@@ -67,9 +67,6 @@ const ar: Record<string, string> = {
   "To join our team, send your CV to": "للانضمام إلى فريقنا، أرسل سيرتك الذاتية إلى",
 
   // Unit pages: the brochures' floor plans, and SwanLake North Coast Phase 4.
-  // Brochures popup (several brochures).
-  Brochures: "الكتيبات",
-  "Pick one to open it in a new tab.": "اختر كتيبًا لفتحه في علامة تبويب جديدة.",
   "Floor plans": "المساقط الأفقية",
   "Floor plan": "المسقط الأفقي",
   "View plan": "عرض المسقط",
