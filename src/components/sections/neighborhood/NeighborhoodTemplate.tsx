@@ -14,7 +14,9 @@ import RequestInterestForm from "@/components/sections/project-detail/RequestInt
 import { BrochureButton } from "@/components/sections/project-detail/ProjectActions";
 import { halves, projectHref } from "@/data/projectDetail";
 import type { Neighborhood } from "@/data/neighborhoods";
-import { useT } from "@/i18n/LocaleProvider";
+import { useRtl, useT } from "@/i18n/LocaleProvider";
+import KeepCase from "@/components/KeepCase";
+import { arOrdinal } from "@/i18n/ar/ordinals";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -26,12 +28,18 @@ const pad = (n: number) => String(n).padStart(2, "0");
  */
 export default function NeighborhoodTemplate({ n }: { n: Neighborhood }) {
   const t = useT();
+  const rtl = useRtl();
   const { item, project, live } = n;
   const projectName = project.name.join(" ");
   const photos = live.blocks.flatMap((b) => (b.type === "gallery" ? b.images : []));
   const hasAmenities = n.amenities.length > 0;
   const firstGallery = live.blocks.findIndex((b) => b.type === "gallery");
   const brochures = brochuresFor(`${n.project.id}--${n.slug}`, live.brochure);
+  // A commercial village (am:pm): offices and shops, not homes, so the form
+  // asks about its asset classes ("Find your space at").
+  const assetClasses = item.types ?? [];
+  const commercial =
+    !n.units.length && !assetClasses.includes("Residential") && assetClasses.some((c) => c === "Retail" || c === "Office Space");
 
   const sections = [
     { id: "overview", label: "Overview" },
@@ -61,10 +69,10 @@ export default function NeighborhoodTemplate({ n }: { n: Neighborhood }) {
             {t(projectName)}
           </Link>
           <h1 className="font-serif font-light uppercase leading-[0.95] tracking-[-0.02em] text-brand-white [font-size:clamp(2.75rem,12vw,8.25rem)] md:[font-size:clamp(2.75rem,8vw,8.25rem)]">
-            {t(item.name)}
+            <KeepCase text={t(item.name)} />
           </h1>
           <p className="font-sans text-sm font-medium uppercase tracking-[0.12em] text-white/50">
-            {t("Neighborhood {n}", { n: pad(item.number) })}
+            {t("Neighborhood {n}", { n: rtl ? arOrdinal(item.number) : pad(item.number) })}
           </p>
           <RequestInterest tone="light" className="mt-2" />
         </Reveal>
@@ -132,7 +140,8 @@ export default function NeighborhoodTemplate({ n }: { n: Neighborhood }) {
       <RequestInterestForm
         projectName={item.name}
         image={photos[0] ?? item.image}
-        unitOptions={[...new Set(n.units.map((u) => u.category))]}
+        commercial={commercial}
+        unitOptions={commercial ? assetClasses : [...new Set(n.units.map((u) => u.category))]}
       />
       <Footer />
       <SectionNav items={sections} back={{ label: t(projectName), href: projectHref(project.id) }} />

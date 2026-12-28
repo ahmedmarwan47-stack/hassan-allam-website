@@ -379,6 +379,56 @@ export const LIVE_NEIGHBORHOODS: LiveNeighborhood[] = [
   "video": null
  },
  {
+  "slug": "ampm",
+  "liveSlug": "ampm-swanlake-residences-new-cairo",
+  "name": "am:pm",
+  "title": "am:pm",
+  "intro": [
+   "Located in the heart of SwanLake Residences New Cairo, am:pm is the ultimate destination for fashion, entertainment, fine dining, and curated art.",
+   "This premium hub seamlessly blends form and function to cater to modern lifestyles, offering a vibrant space where moments flow effortlessly from morning to night."
+  ],
+  "thumbnail": "/images/hap/projects/swanlake-residences-new-cairo/neighborhoods/ampm/ampm-01.jpg",
+  "blocks": [
+   {
+    "type": "gallery",
+    "images": [
+     "/images/hap/projects/swanlake-residences-new-cairo/neighborhoods/ampm/ampm-01.jpg",
+     "/images/hap/projects/swanlake-residences-new-cairo/neighborhoods/ampm/ampm-02.jpg"
+    ]
+   },
+   {
+    "type": "paragraphs",
+    "text": [
+     "From sunrise to sunset, am:pm is alive with activity, whether for work, leisure, dining, or nightlife. It is a dynamic address where every hour is filled with energy, experiences, and style, creating a place where no time is ever simply enough."
+    ]
+   },
+   {
+    "type": "gallery",
+    "images": [
+     "/images/hap/projects/swanlake-residences-new-cairo/neighborhoods/ampm/ampm-03.jpg",
+     "/images/hap/projects/swanlake-residences-new-cairo/neighborhoods/ampm/ampm-04.jpg",
+     "/images/hap/projects/swanlake-residences-new-cairo/neighborhoods/ampm/ampm-05.jpg"
+    ]
+   },
+   {
+    "type": "list",
+    "title": "Exceptional Amenities for a Unique Living Experience",
+    "items": [
+     {
+      "label": "Retail - Offices - Dining - Hospitality",
+      "description": "",
+      "icon": "retail"
+     }
+    ]
+   }
+  ],
+  "brochure": {
+   "label": "Download our brochure",
+   "url": "https://hap-medias.lon1.digitaloceanspaces.com/ampm_Brochure_244696f2bc.pdf"
+  },
+  "video": "https://lon1.digitaloceanspaces.com/hap-medias/ampm_Fly_Through_Without_Credits_1_22c7db013e.mp4"
+ },
+ {
   "slug": "kode",
   "liveSlug": "kode-swanlake-residences-new-cairo",
   "name": "Kode Sports Club",

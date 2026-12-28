@@ -132,6 +132,15 @@ const ar: Record<string, string> = {
   "Comprising ten elegant buildings, The Iris is the first luxury apartment community in SwanLake Residences New Cairo to deliver an elevated residential experience. Grand entrances, stately lobbies, and sophisticated interior details create an impressive sense of arrival, while spacious contemporary layouts overlook verdant landscapes and a vibrant commercial boulevard. Designed to blend chic elegance with lasting comfort, The Iris offers families a timeless sense of exclusivity and exceptional apartment living.":
     "بعشرة مبانٍ أنيقة، يأتي ذا أيريس أول مجتمع شقق فاخرة في سوان ليك ريزيدنسز القاهرة الجديدة يقدّم تجربة سكنية راقية. وتصنع المداخل الفخمة والردهات المهيبة والتفاصيل الداخلية الراقية إحساسًا مبهرًا بالوصول، بينما تطل التصميمات العصرية الواسعة على مناظر خضراء وبوليفارد تجاري نابض بالحياة. صُمّم ليجمع بين الأناقة العصرية والراحة الدائمة، فيمنح ذا أيريس العائلات إحساسًا خالدًا بالحصرية وحياة شقق استثنائية.",
 
+  // am:pm (SwanLake Residences New Cairo)
+  "Located in the heart of SwanLake Residences New Cairo, am:pm is the ultimate destination for fashion, entertainment, fine dining, and curated art.":
+    "في قلب سوان ليك ريزيدنسز القاهرة الجديدة، يقع am:pm، الوجهة الأمثل للأزياء والترفيه والمطاعم الراقية والفنون المختارة بعناية.",
+  "This premium hub seamlessly blends form and function to cater to modern lifestyles, offering a vibrant space where moments flow effortlessly from morning to night.":
+    "يمزج هذا المركز الراقي بسلاسة بين الشكل والوظيفة ليلبّي أساليب الحياة العصرية، ويقدّم مساحة نابضة بالحياة تنساب فيها اللحظات بسهولة من الصباح حتى المساء.",
+  "From sunrise to sunset, am:pm is alive with activity, whether for work, leisure, dining, or nightlife. It is a dynamic address where every hour is filled with energy, experiences, and style, creating a place where no time is ever simply enough.":
+    "من شروق الشمس حتى غروبها، ينبض am:pm بالحركة، للعمل أو الترفيه أو تناول الطعام أو السهر. إنه عنوان حيوي تمتلئ فيه كل ساعة بالطاقة والتجارب والأناقة، ليصبح مكانًا لا يكفي فيه الوقت أبدًا.",
+  "Retail - Offices - Dining - Hospitality": "متاجر - مكاتب - مطاعم - ضيافة",
+
   // KODE
   "Artfully crafted to harmonize wellbeing and lifestyle, KODE is a world-class sports hub at SwanLake Residences New Cairo, spanning over 68,000 sqm of premium fitness facilities.":
     "صُمّم KODE بإتقان ليوازن بين الصحة وأسلوب الحياة، وهو مركز رياضي عالمي المستوى في سوان ليك ريزيدنسز القاهرة الجديدة، يمتد على أكثر من 68,000 م² من المرافق الرياضية المتميزة.",
@@ -177,6 +186,9 @@ const ar: Record<string, string> = {
   "Central park": "حديقة مركزية",
   "More than 129,500 m² for recreation and walking": "أكثر من 129,500 م² للترفيه والمشي",
   "Promenade": "ممشى",
+  "Shops, restaurants and cafes": "متاجر ومطاعم ومقاهٍ",
+  "Business park": "مجمع أعمال",
+  "Healthcare and fitness facilities": "مرافق للرعاية الصحية واللياقة البدنية",
   "4 km": "4 كم",
   "Pocket parks and water features": "حدائق صغيرة ومسطحات مائية",
   "Outdoor courts": "ملاعب مفتوحة",

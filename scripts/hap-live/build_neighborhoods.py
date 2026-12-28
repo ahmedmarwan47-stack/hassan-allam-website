@@ -18,7 +18,7 @@ sys.path.insert(0, HERE)
 from crawl_lib import get, decode  # noqa: E402
 
 PROJECT = "swanlake-residences-new-cairo"
-SLUGS = ["selina", "giselle", "scarlet", "amaia", "phoenix", "iris", "kode"]
+SLUGS = ["selina", "giselle", "scarlet", "amaia", "phoenix", "iris", "ampm", "kode"]
 IMG_DIR = os.path.join(ROOT, "public", "images", "hap", "projects", PROJECT, "neighborhoods")
 OUT = os.path.join(ROOT, "src", "data", "hapNeighborhoods.ts")
 ICON = {"fitness": "fitness", "market": "retail", "restaurant": "dining", "hotel": "hospitality"}

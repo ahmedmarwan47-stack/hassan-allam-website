@@ -25,7 +25,7 @@ const ar: Record<string, string> = {
   // Master plan + drawer
   "{name} master plan": "المخطط العام لمشروع {name}",
   "{name} — view details": "{name} — عرض التفاصيل",
-  "Neighborhood {n}": "الحي {n}",
+  "Neighborhood {n}": "المجاورة {n}",
   "I’m interested in {name}.": "أنا مهتم بـ {name}.",
   Close: "إغلاق",
   Previous: "السابق",

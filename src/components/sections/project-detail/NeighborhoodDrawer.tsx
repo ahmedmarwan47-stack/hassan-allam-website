@@ -8,6 +8,8 @@ import ActionButton from "@/components/ActionButton";
 import type { MasterPlanItem } from "@/data/projectDetail";
 import { PREFILL_INTEREST } from "./ProjectActions";
 import { useRtl, useT } from "@/i18n/LocaleProvider";
+import KeepCase from "@/components/KeepCase";
+import { arOrdinal } from "@/i18n/ar/ordinals";
 
 /**
  * NeighborhoodDrawer — the master plan's side drawer, in the same black
@@ -161,7 +163,7 @@ export default function NeighborhoodDrawer({
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0, transition: { duration: dur(0.6), ease: SOFT, delay: dur(0.55) } }}
                       >
-                        {t("Neighborhood {n}", { n: pad(item.number) })}
+                        {t("Neighborhood {n}", { n: rtl ? arOrdinal(item.number) : pad(item.number) })}
                       </motion.span>
                       <h3 className="overflow-hidden pb-[0.08em] font-serif font-light uppercase leading-none tracking-[-0.02em] [font-size:clamp(2rem,3vw,3.25rem)]">
                         <motion.span
@@ -169,7 +171,7 @@ export default function NeighborhoodDrawer({
                           initial={{ y: reduce ? 0 : "105%" }}
                           animate={{ y: "0%", transition: { duration: dur(0.9), ease: SOFT, delay: dur(0.5) } }}
                         >
-                          {t(item.name)}
+                          <KeepCase text={t(item.name)} />
                         </motion.span>
                       </h3>
                     </div>
@@ -200,7 +202,9 @@ export default function NeighborhoodDrawer({
                 the brochure link at the end (own centred line on phones). */}
             <div aria-hidden className="mx-6 h-px bg-white/10" />
             <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 px-6 pb-5 pt-5">
-              <div className="flex flex-wrap gap-2.5">
+              {/* Phones: the two buttons share the full width, the brochure
+                  link centred on its own line under them. */}
+              <div className="grid w-full auto-cols-fr grid-flow-col gap-2.5 sm:flex sm:w-auto sm:flex-wrap">
                 {/* To the neighborhood's own interest form when it has a
                     page; otherwise the project's form on this page. */}
                 {discoverHref?.(item.number) ? (
@@ -210,12 +214,29 @@ export default function NeighborhoodDrawer({
                     variant="solid"
                     size="sm"
                     href={`${discoverHref(item.number)}#request-interest`}
+                    className="justify-center sm:justify-start"
+                    noPageCopy
                   />
                 ) : (
-                  <ActionButton label="Request interest" tone="light" variant="solid" size="sm" onClick={requestInterest} />
+                  <ActionButton
+                    label="Request interest"
+                    tone="light"
+                    variant="solid"
+                    size="sm"
+                    onClick={requestInterest}
+                    className="justify-center sm:justify-start"
+                    noPageCopy
+                  />
                 )}
                 {discoverHref?.(item.number) && (
-                  <ActionButton label="Discover more" tone="light" size="sm" href={discoverHref(item.number)} />
+                  <ActionButton
+                    label="Discover more"
+                    tone="light"
+                    size="sm"
+                    href={discoverHref(item.number)}
+                    className="justify-center sm:justify-start"
+                    noPageCopy
+                  />
                 )}
               </div>
               {brochureHref?.(item.number) && (
@@ -274,7 +295,7 @@ export default function NeighborhoodDrawer({
                         {step < 0 ? t("Previous") : t("Next")}
                       </span>
                       <span className="truncate font-sans text-[11px] font-medium uppercase tracking-[0.06em] text-black/70 transition-colors duration-300 group-hover:text-black">
-                        <RollText>{t(items[target].name)}</RollText>
+                        <RollText><KeepCase text={t(items[target].name)} /></RollText>
                       </span>
                     </span>
                     {step > 0 && chevron}

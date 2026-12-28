@@ -129,9 +129,6 @@ def project(slug):
             b = c["coordinates"]
             items = []
             for it in c.get("items") or []:
-                # The client asked for am:pm to come off the master plan.
-                if it["slug"].startswith("ampm"):
-                    continue
                 ll = it["coordinates"]
                 items.append({
                     "slug": it["slug"],

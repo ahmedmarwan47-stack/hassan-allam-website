@@ -950,6 +950,18 @@ export const LIVE_PROJECTS: LiveProject[] = [
           "types": []
         },
         {
+          "slug": "ampm-swanlake-residences-new-cairo",
+          "name": "am:pm",
+          "parcel": null,
+          "left": 32.78,
+          "top": 23.92,
+          "types": [
+            "Retail",
+            "Hospitality & Leisure",
+            "Office Space"
+          ]
+        },
+        {
           "slug": "villas-residences-parcel8",
           "name": "Villas Residences",
           "parcel": "8",

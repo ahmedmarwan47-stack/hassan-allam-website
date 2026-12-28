@@ -40,6 +40,7 @@ export default function ActionButton({
   look = "arrow",
   className = "",
   expanded,
+  noPageCopy = false,
 }: {
   label: string;
   tone?: "dark" | "light";
@@ -52,6 +53,10 @@ export default function ActionButton({
   className?: string;
   /** For a button that shows/hides something (aria-expanded). */
   expanded?: boolean;
+  /** Arabic: the site-wide wording, not the page's own SEO wording (e.g.
+   *  a village drawer's "سجّل اهتمامك" on a project page whose hero says
+   *  "سجّل اهتمامك بالوحدات"). */
+  noPageCopy?: boolean;
 }) {
   const t = useT();
   const dark = tone === "dark";
@@ -123,7 +128,7 @@ export default function ActionButton({
         className={`relative z-10 whitespace-nowrap font-sans font-medium transition-colors duration-500 ${sm ? "text-sm md:text-base" : "text-base md:text-lg"} ${fg}`}
       >
         {/* t() is a no-op on English and on already-translated labels. */}
-        <RollText>{t(label)}</RollText>
+        <RollText>{t(label, noPageCopy ? { _noPage: 1 } : undefined)}</RollText>
       </span>
       {look === "arrow" && (
         // ↗ that turns a quarter-of-a-turn to → on hover; mirrored on the

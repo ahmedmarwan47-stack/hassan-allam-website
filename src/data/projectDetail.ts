@@ -35,6 +35,8 @@ export interface MasterPlanItem {
   /** Pin position, % of the master plan image. */
   left?: number;
   top?: number;
+  /** Its asset classes on hap.com.eg (e.g. am:pm: Retail, Office Space). */
+  types?: string[];
 }
 
 export interface ConstructionPhase {
@@ -220,6 +222,7 @@ function fromLive(p: ProjectSource): ProjectDetailData {
               slug,
               left: it.left,
               top: it.top,
+              types: it.types,
               interactive: !!page,
               blurb: page?.intro[0] ?? "",
               image: page?.thumbnail ?? pick(i + 2),
